@@ -559,7 +559,7 @@ def landing(config, asset):
             f'<link rel="stylesheet" href="{style}" media="print" id="below-css">'
             f'<noscript><link rel="stylesheet" href="{style}"></noscript>'
             f'{"".join(preloads)}'
-            f'<script defer src="{field}" id="field-js"></script>'
+            f'<script defer src="{field}" id="field-js" fetchpriority="high"></script>'
             f'<script defer src="{page}"></script>'
             f'<script>{intro}</script>'
             f'</head><body>{body.strip()}</body></html>\n')

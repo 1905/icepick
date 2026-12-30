@@ -87,138 +87,160 @@ function contact() {
 }
 // Synthetic tensor section. Each row follows a different depth through the field.
 // Store the row's inner product with the unit direction r alongside each sample.
-function samples() {
-  const {sin,cos,exp,pow,sqrt} = Math;
-  const colX = new Float64Array(columns), r = new Float64Array(columns), row = new Float64Array(columns);
-  const foldWeight = new Float64Array(columns);
-  const stepX = 2.68/(columns-1), inv29 = 1/.29, inv245 = 1/.245, halfCol = columns >> 1;
+async function samples(gpuPending) {
+  let channel;
+  const nextTurn = () => new Promise(resolve => {
+    channel ||= new MessageChannel();
+    channel.port1.onmessage = resolve;
+    channel.port2.postMessage(0);
+  });
+  let sliceStart = performance.now();
+  const {sin,cos,exp,log} = Math;
+  const bell = x => exp(-x*x);
+  const column = () => new Float64Array(columns);
+  const r = column(), row = column(), weight = column();
+  // Split the four mixed angles into column tables and per-row factors.
+  const sin2 = column(), cos2 = column(), sin4 = column(), cos4 = column();
+  const sin18 = column(), cos18 = column(), sin12 = column(), cos12 = column();
+  const stepX = 2.68/(columns-1);
+  const inv32 = 1/4294967296;
   let seed = 542, norm = 0;
   for (let i=0; i<columns; i++) {
-    const x = (i/(columns-1) - .5)*2.68;
-    colX[i] = x;
-    const ax = x < 0 ? -x : x;
-    foldWeight[i] = .16 + .84*(ax*2.9 < 1 ? ax*2.9 : 1);
-    const t1 = x/.022, t2 = x/.074;
-    const ri = .69*exp(-t1*t1) + .31*exp(-t2*t2);
+    const x = i*stepX - 1.34;
+    const s2 = sin(2*x), c2 = cos(2*x);
+    sin2[i] = s2; cos2[i] = c2;
+    sin4[i] = 2*s2*c2; cos4[i] = c2*c2 - s2*s2;
+    sin18[i] = sin(18*x); cos18[i] = cos(18*x);
+    sin12[i] = sin(12*x); cos12[i] = cos(12*x);
+    weight[i] = .16 + .84*Math.min(1,Math.abs(x)*2.9);
+    const ri = .69*bell(x/.022) + .31*bell(x/.074);
     r[i] = ri;
     norm += ri*ri;
   }
-  const rootNorm = sqrt(norm), invNorm = 1/rootNorm;
-  for (let i=0; i<columns; i++) r[i] *= invNorm;
+  const rootNorm = Math.sqrt(norm);
+  for (let i=0; i<columns; i++) r[i] /= rootNorm;
 
-  let cap = 113000*12, data = new Float32Array(cap), p = 0;
-  const grow = need => {
-    cap = Math.max(cap*2, p + need);
-    const next = new Float32Array(cap);
-    next.set(data.subarray(0, p));
-    data = next;
-  };
+  // The fixed grid and seed emit 112,243 particles.
+  const data = new Float32Array(113000*12);
+  const dxScale = (columns-1)/2.68, dxMid = dxScale/14;
+  // Patch the stock and removed gradients as soon as the lower neighbor exists.
+  const rowStart = new Int32Array(rows+1);
+  function gradients(j) {
+    const base = j*columns, u = j<3 ? base : base-3*columns, d = j+3<rows ? base+3*columns : base;
+    const dz = (rows-1)*columns/2/(d-u);
+    for (let q=rowStart[j]+8; q<rowStart[j+1]; q+=12) {
+      const i = data[q] | 0;
+      const l = i<7 ? base : base+i-7, rgt = i+7<columns ? base+i+7 : base+columns-1;
+      const dx = rgt-l === 14 ? dxMid : dxScale/(rgt-l);
+      data[q] = (heights[rgt]-heights[l])*dx;
+      data[q+1] = (heights[d+i]-heights[u+i])*dz;
+      data[q+2] = (removed[rgt]-removed[l])*dx;
+      data[q+3] = (removed[d+i]-removed[u+i])*dz;
+    }
+  }
 
-  for (let j=0; j<rows; j++) {
+  function sampleRow(j,seed) {
     const z = 2*j/(rows-1)-1;
-    const za = (z-.13)/.87, zb = (z+.32)/.8, zr = z/.6;
-    const az = .235*exp(-za*za), bz = .31*exp(-zb*zb);
-    const ridgeScale = (.32*exp(-zr*zr) + .025*sin(13*z) + .044)*rootNorm;
-    const z29 = 2.9*z, z3 = 3*z, z5 = 5*z, z7 = 7*z, z8 = 8*z, z4 = 4*z;
+    const az = .235*bell((z-.13)/.87), bz = .31*bell((z+.32)/.8);
+    const ridgeScale = (.32*bell(z/.6) + .025*sin(13*z) + .044)*rootNorm;
+    const s29 = sin(2.9*z), c29 = cos(2.9*z), s5 = sin(5*z), c5 = cos(5*z);
+    const s7 = sin(7*z), c7 = cos(7*z), s4 = sin(4*z), c4 = cos(4*z);
     let dot = 0;
     for (let i=0; i<columns; i++) {
-      const x = colX[i], u = x + .12*sin(z29 + 2*x);
-      const ua = (u+.74)*inv29, ub = (u-.67)*inv245;
-      const a = az*exp(-ua*ua), b = bz*exp(-ub*ub);
-      const fold = .065*sin(11*u - z3 + .9*sin(z5 + 4*x)) + .028*cos(18*x + z7);
+      const x = i*stepX - 1.34, u = x + .12*(s29*cos2[i] + c29*sin2[i]);
+      const ua2 = ((u+.74)*(1/.29))**2, ub2 = ((u-.67)*(1/.245))**2;
+      const a = ua2 < 20 ? az*exp(-ua2) : 0, b = ub2 < 20 ? bz*exp(-ub2) : 0;
+      const fold = .065*sin(11*u - 3*z + .9*(s5*cos4[i] + c5*sin4[i]))
+        + .028*(cos18[i]*c7 - sin18[i]*s7);
       seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-      const fine = .009*sin(49*u + z8)*sin(12*x - z4) + .003*(seed/4294967296 - .5);
-      const ri = r[i];
-      const val = a + b + foldWeight[i]*fold + fine + ridgeScale*ri;
-      row[i] = val;
-      dot += val*ri;
+      const fine = .009*sin(49*u + 8*z)*(sin12[i]*c4 - cos12[i]*s4) + .003*(seed*inv32 - .5);
+      row[i] = a + b + weight[i]*fold + fine + ridgeScale*r[i];
+      dot += row[i]*r[i];
     }
-    const rowBase = j*columns, j9 = j%9===0, j24 = j%24===0, j2 = j%2===0, j3 = j%3===0;
+    return emitRow(j,z,dot,seed);
+  }
+
+  function emitRow(j,z,dot,seed) {
+    let p = rowStart[j];
+    // Each particle keeps its column in the first slope slot until gradients are ready.
+    const j9 = j%9===0, j24 = j%24===0;
     for (let i=0; i<columns; i++) {
-      const x = colX[i], ri = r[i], ry = row[i], index = rowBase + i;
+      const x = i*stepX - 1.34, ri = r[i], ry = row[i], n = j*columns+i;
       seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-      const mag = seed/4294967296;
+      const mag = seed*inv32;
       seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-      const noise = seed/4294967296;
-      heights[index] = ry;
-      removed[index] = dot*ri;
-      if (p + 1260 > cap) grow(1260);
+      const noise = seed*inv32;
+      heights[n] = ry;
+      removed[n] = dot*ri;
       const m2 = mag*mag, m4 = m2*m2;
       // Regular lattice, brilliant contour rows, drifting outliers and soft light.
-      const line = j9 || i%48===0;
       data[p]=x; data[p+1]=z; data[p+2]=ry; data[p+3]=dot; data[p+4]=ri; data[p+5]=0;
-      data[p+6]=(line ? 1.25 : .32)+m4*1.6; data[p+7]=noise; data[p+8]=index; p+=12;
+      data[p+6]=(j9 || i%48===0 ? 1.25 : .32)+m4*1.6; data[p+7]=noise; data[p+8]=i; p+=12;
       if (j9) {
         const diff = (i+1<columns ? row[i+1] : ry) - ry;
         for (let k=1; k<4; k++) {
           const t = k*.25;
           data[p]=x+t*stepX; data[p+1]=z; data[p+2]=ry+t*diff; data[p+3]=dot; data[p+4]=ri;
-          data[p+5]=0; data[p+6]=.5; data[p+7]=noise; data[p+8]=index; p+=12;
+          data[p+5]=0; data[p+6]=.5; data[p+7]=noise; data[p+8]=i; p+=12;
         }
       }
       seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-      if (seed/4294967296 < .21) {
+      if (seed*inv32 < .21) {
         seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-        const r1 = seed/4294967296;
+        const r1 = seed*inv32;
         seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-        const r2 = seed/4294967296;
+        const r2 = seed*inv32;
         seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-        const r3 = seed/4294967296;
+        const r3 = seed*inv32;
         seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-        const r4 = seed/4294967296;
-        data[p]=x+.017*(r1-.5); data[p+1]=z+.04*(r2-.5); data[p+2]=ry+(r3-.43)*.49*pow(r4,1.4);
+        const r4 = seed*inv32;
+        data[p]=x+.017*(r1-.5); data[p+1]=z+.04*(r2-.5); data[p+2]=ry+(r3-.43)*.49*exp(1.4*log(r4));
         data[p+3]=dot; data[p+4]=ri; data[p+5]=1; data[p+6]=.24+2.8*m4*m2*mag;
-        data[p+7]=noise; data[p+8]=index; p+=12;
+        data[p+7]=noise; data[p+8]=i; p+=12;
       }
       if (j24 && i%7===0) {
         for (let h=1; h<14; h++) {
           data[p]=x; data[p+1]=z; data[p+2]=ry-h*.009; data[p+3]=dot; data[p+4]=ri;
-          data[p+5]=5; data[p+6]=.74-.045*h; data[p+7]=noise; data[p+8]=index; p+=12;
+          data[p+5]=5; data[p+6]=.74-.045*h; data[p+7]=noise; data[p+8]=i; p+=12;
         }
       }
       seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
-      if (seed/4294967296 < .034) {
+      if (seed*inv32 < .034) {
         data[p]=x; data[p+1]=z; data[p+2]=ry; data[p+3]=dot; data[p+4]=ri;
-        data[p+5]=2; data[p+6]=.12+.6*mag; data[p+7]=noise; data[p+8]=index; p+=12;
+        data[p+5]=2; data[p+6]=.12+.6*mag; data[p+7]=noise; data[p+8]=i; p+=12;
       }
       if (x > -.15 && x < .15) {
         data[p]=x; data[p+1]=z; data[p+2]=ry; data[p+3]=dot; data[p+4]=ri;
-        data[p+5]=3; data[p+6]=.38+1.55*m2*mag; data[p+7]=noise; data[p+8]=index; p+=12;
-        if (i===halfCol && j2) {
+        data[p+5]=3; data[p+6]=.38+1.55*m2*mag; data[p+7]=noise; data[p+8]=i; p+=12;
+        if (i===columns/2 && j%2===0) {
           for (let h=0; h<84; h++) {
             data[p]=x; data[p+1]=z; data[p+2]=h/84; data[p+3]=dot; data[p+4]=ri;
-            data[p+5]=6; data[p+6]=mag; data[p+7]=noise; data[p+8]=index; p+=12;
+            data[p+5]=6; data[p+6]=mag; data[p+7]=noise; data[p+8]=i; p+=12;
           }
         }
-        if (i%4===0 && j3) {
+        if (i%4===0 && j%3===0) {
           data[p]=x; data[p+1]=z; data[p+2]=ry; data[p+3]=dot; data[p+4]=ri;
-          data[p+5]=4; data[p+6]=.11+.48*mag; data[p+7]=noise; data[p+8]=index; p+=12;
+          data[p+5]=4; data[p+6]=.11+.48*mag; data[p+7]=noise; data[p+8]=i; p+=12;
         }
       }
     }
+    rowStart[j+1] = p;
+    return seed;
   }
-  // Gradients of the stock surface and the removed component interpolate with the toggle.
-  const total = columns*rows, dxScale = (columns-1)/2.68, dzScale = (rows-1)*columns/2;
-  const gxH = new Float32Array(total), gzH = new Float32Array(total);
-  const gxR = new Float32Array(total), gzR = new Float32Array(total);
-  for (let n=0; n<total; n++) {
-    const col = n%columns;
-    const l = n - (col<7 ? col : 7), rgt = n + (columns-col-1<7 ? columns-col-1 : 7);
-    const u = n>=3*columns ? n-3*columns : n, d = n+3*columns<total ? n+3*columns : n;
-    const dx = dxScale/(rgt-l), dz = dzScale/(d-u);
-    gxH[n] = (heights[rgt]-heights[l])*dx;
-    gzH[n] = (heights[d]-heights[u])*dz;
-    gxR[n] = (removed[rgt]-removed[l])*dx;
-    gzR[n] = (removed[d]-removed[u])*dz;
+  for (let j=0; j<rows; j++) {
+    seed = sampleRow(j,seed);
+    if (j >= 3) gradients(j-3);
+    // Give GPU setup an early turn, then leave room for input and paint.
+    if (j+1 < rows && ((gpuPending && j === 3) || performance.now()-sliceStart >= 28)) {
+      await nextTurn();
+      gpuPending = false;
+      sliceStart = performance.now();
+    }
   }
-  for (let q=8; q<p; q+=12) {
-    const n = data[q] | 0;
-    data[q]   = gxH[n];
-    data[q+1] = gzH[n];
-    data[q+2] = gxR[n];
-    data[q+3] = gzR[n];
-  }
-  return data.subarray(0, p);
+  for (let j=rows-3; j<rows; j++) gradients(j);
+  channel?.port1.close();
+  channel?.port2.close();
+  return data.subarray(0,rowStart[rows]);
 }
 
 // Both backends use this same math. Only the type names and local declarations differ.
@@ -266,116 +288,126 @@ const transform = `
     size *= 1.2;
     light *= (.34+.24*sin(seed*90.0+t))*(.35+.65*smoothstep(.3,.54,abs(x)));
   }
-  // The wake pulls along the tangent and rebounds on the local surface normal.
-  vec2 delta = a.xy-tip.xy;
-  float r2 = dot(delta,delta);
-  float focus = tip.z*exp(-r2*39.0);
-  float wake = 0.0;
-  float recoil = 0.0;
-  float rowsLit = 0.0;
-  float colsLit = 0.0;
-  // Two narrow traveling traces stay locked to the nearest row and column.
-  vec2 axes = abs(a.xy-tip.xy);
-  float route = max(axes.x,axes.y);
-  float beam = tip.z*(1.0-smoothstep(.0,.95,route))*(.64+.36*cos(13.0*route-9.0*t));
-  rowsLit = beam*(1.0-smoothstep(.008,.026,axes.y));
-  colsLit = beam*(1.0-smoothstep(.005,.016,axes.x));
-  float front = 0.0;
-  float ring = 0.0;
-  float probe = 0.0;
-  float ping = 0.0;
-  for (int i = 0; i < ${trailCount}; i++) {
-    vec4 p = params[5+i];
-    if (p.w > 0.0) {
-      vec2 d = abs(a.xy-p.xy);
-      float age = p.z;
-      float fade = p.w*(1.0-age*1.65);
-      float wakeR = dot(d,d);
-      float local = max(0.0,1.0-wakeR*14.0)*fade;
-      wake = max(wake,local*local);
-      recoil += local*local*sin(age*15.0-wakeR*95.0);
-      float path = max(d.x,d.y);
-      float crest = abs(path-age*2.8);
-      float signal = fade*(1.0-smoothstep(.025,.31,crest));
-      rowsLit = max(rowsLit,signal*(1.0-smoothstep(.006,.035,d.y)));
-      colsLit = max(colsLit,signal*(1.0-smoothstep(.003,.017,d.x)));
-    }
-  }
-  for (int i = 0; i < ${pulseCount}; i++) {
-    vec4 p = params[${5+trailCount}+i];
-    if (p.w > 0.0) {
-      vec2 d = abs(a.xy-p.xy);
-      float age = p.z;
-      float radius = length(d);
-      float phase = radius-1.42*age;
-      float fade = 1.0-smoothstep(.18,1.34,age);
-      float band = exp(-phase*phase*74.0)*fade;
-      ring += band*cos(phase*23.0);
-      front += fade*exp(-phase*phase*1100.0);
-      float spark = fade*(1.0-smoothstep(.0,.48,abs(radius-2.42*age)));
-      rowsLit += spark*(1.0-smoothstep(.006,.05,d.y));
-      colsLit += spark*(1.0-smoothstep(.004,.025,d.x));
-      probe += exp(-dot(d,d)*18.0-age*4.0);
-      // A pulse travels back to the extracted direction, localized to the struck rows.
-      float delay = age-.26*abs(p.x);
-      ping += exp(-3.8*delay*delay-3.0*d.y*d.y)*smoothstep(-.06,.12,delay);
-    }
-  }
-  ping = min(1.2,ping);
-  probe = min(1.0,probe);
-  float streak = min(1.5,rowsLit+colsLit);
-  float liftWave = .105*focus+.03*wake+.021*recoil+.084*ring+.009*streak;
-  float rest = lift;
-  if (kind == 3.0 || kind == 4.0 || kind == 6.0) {
-    lift += .09*ping+.035*sin(8.0*z-5.0*t)*ping+.022*focus;
-    light *= 1.0+1.15*ping;
+  // Both backends must overwrite the previous frame, even for invisible points.
+  float sx = 9.0;
+  float sy = 9.0;
+  vec3 color = vec3(0.0);
+  if (light <= 0.0) {
+    size = 0.0;
   } else {
-    vec2 grad = slope.xy-k*slope.zw;
-    vec3 normal = normalize(vec3(-grad.x,1.0,-grad.y));
-    vec3 tangent = vec3(speed.x,dot(grad,speed),speed.y);
-    vec3 flow = tangent/max(1.0,length(tangent));
-    vec3 up = mix(normal,vec3(.0,1.0,.0),.62);
-    vec3 offset = up*clamp(liftWave,-.07,.22)+flow*(.04*focus+.026*wake);
-    x += offset.x;
-    z += offset.z;
-    lift += offset.y+.074*probe+.06*ping*hue;
-    if (kind == 1.0 || kind == 5.0) {
-      lift += probe*(.10+.125*seed);
+    float focus = 0.0;
+    float wake = 0.0;
+    float recoil = 0.0;
+    float rowsLit = 0.0;
+    float colsLit = 0.0;
+    // Two narrow traveling traces stay locked to the nearest row and column.
+    if (tip.z > 0.0) {
+      vec2 axes = abs(a.xy-tip.xy);
+      focus = tip.z*exp(-dot(axes,axes)*39.0);
+      float route = max(axes.x,axes.y);
+      float beam = tip.z*(1.0-smoothstep(.0,.95,route))*(.64+.36*cos(13.0*route-9.0*t));
+      rowsLit = beam*(1.0-smoothstep(.008,.026,axes.y));
+      colsLit = beam*(1.0-smoothstep(.005,.016,axes.x));
     }
-    hue = max(hue,min(1.0,probe+.48*ping*(1.0-k)*smoothstep(.001,.045,component)));
-  }
-  // Soften the impulse at the highest crests to preserve space below the lettering.
-  lift = mix(lift,rest,.82*smoothstep(.15,.32,w-.135*z));
-  // Projection happens only after the displacement and camera motion.
-  float cameraX = camera.x*x+camera.y*z-camera.w;
-  float cameraZ = camera.x*z-camera.y*x;
-  float depth = 1.0/(1.0-.18*cameraZ);
-  float y = (w+lift-.098-cameraZ*camera.z-screen.w)*depth;
-  float sx = (cameraX+cameraZ*view.z)*depth+y*.26;
-  float sy = y*1.69;
-  float pulse = pow(.5+.5*cos(6.0*x+z*2.0-t*.88),12.0);
-  float amount = (.74+.16*z+.48*pulse);
-  vec3 c = mix(vec3(.06,.28,.54),vec3(.22,.988,1.0),smoothstep(.05,1.55,light));
-  c = mix(c,vec3(.68,.94,1.0),smoothstep(1.65,2.7,light));
-  c = mix(c,vec3(.27,.20,.74),smoothstep(.08,.45,z)*.8);
-  c = mix(c,vec3(.49,.32,1.0),hue);
-  light *= 1.0+hue*(1.0-k)*1.1;
-  if(kind == 2.0 || kind == 4.0) {
-    size = (32.0+seed*61.0);
-    light *= .072;
-  }
-  float energy = min(1.5,.76*focus+.55*wake+front+streak);
-  if (kind < 2.5 || kind == 5.0) {
-    vec3 flash = mix(vec3(.17,.92,1.0),vec3(.49,.19,1.0),smoothstep(.0,.55,colsLit+probe+front));
-    c = mix(c,flash,min(.92,energy));
-    light *= 1.0+energy*1.25;
-    if (kind != 2.0) {
-      size += .42*energy+1.1*streak+.75*front;
-      light += 1.45*streak+1.18*front;
+    float front = 0.0;
+    float ring = 0.0;
+    float probe = 0.0;
+    float ping = 0.0;
+    for (int j = 0; j < ${trailCount}; j++) {
+      vec4 p = params[5+j];
+      if (p.w > 0.0) {
+        vec2 d = abs(a.xy-p.xy);
+        float age = p.z;
+        float fade = p.w*(1.0-age*1.65);
+        float wakeR = dot(d,d);
+        float local = max(0.0,1.0-wakeR*14.0)*fade;
+        wake = max(wake,local*local);
+        recoil += local*local*sin(age*15.0-wakeR*95.0);
+        float path = max(d.x,d.y);
+        float crest = abs(path-age*2.8);
+        float signal = fade*(1.0-smoothstep(.025,.31,crest));
+        rowsLit = max(rowsLit,signal*(1.0-smoothstep(.006,.035,d.y)));
+        colsLit = max(colsLit,signal*(1.0-smoothstep(.003,.017,d.x)));
+      }
     }
+    for (int j = 0; j < ${pulseCount}; j++) {
+      vec4 p = params[${5+trailCount}+j];
+      if (p.w > 0.0) {
+        vec2 d = abs(a.xy-p.xy);
+        float age = p.z;
+        float radius = length(d);
+        float phase = radius-1.42*age;
+        float fade = 1.0-smoothstep(.18,1.34,age);
+        float band = exp(-phase*phase*74.0)*fade;
+        ring += band*cos(phase*23.0);
+        front += fade*exp(-phase*phase*1100.0);
+        float spark = fade*(1.0-smoothstep(.0,.48,abs(radius-2.42*age)));
+        rowsLit += spark*(1.0-smoothstep(.006,.05,d.y));
+        colsLit += spark*(1.0-smoothstep(.004,.025,d.x));
+        probe += exp(-dot(d,d)*18.0-age*4.0);
+        // A pulse travels back to the extracted direction, localized to the struck rows.
+        float delay = age-.26*abs(p.x);
+        ping += exp(-3.8*delay*delay-3.0*d.y*d.y)*smoothstep(-.06,.12,delay);
+      }
+    }
+    ping = min(1.2,ping);
+    probe = min(1.0,probe);
+    float streak = min(1.5,rowsLit+colsLit);
+    float liftWave = .105*focus+.03*wake+.021*recoil+.084*ring+.009*streak;
+    float rest = lift;
+    if (kind == 3.0 || kind == 4.0 || kind == 6.0) {
+      lift += .09*ping+.035*sin(8.0*z-5.0*t)*ping+.022*focus;
+      light *= 1.0+1.15*ping;
+    } else if (liftWave != 0.0 || focus+wake+probe+ping > 0.0) {
+      // The wake pulls along the tangent and rebounds on the local surface normal.
+      vec2 grad = slope.xy-k*slope.zw;
+      vec3 normal = normalize(vec3(-grad.x,1.0,-grad.y));
+      vec3 tangent = vec3(speed.x,dot(grad,speed),speed.y);
+      vec3 flow = tangent/max(1.0,length(tangent));
+      vec3 up = mix(normal,vec3(.0,1.0,.0),.62);
+      vec3 offset = up*clamp(liftWave,-.07,.22)+flow*(.04*focus+.026*wake);
+      x += offset.x;
+      z += offset.z;
+      lift += offset.y+.074*probe+.06*ping*hue;
+      if (kind == 1.0 || kind == 5.0) {
+        lift += probe*(.10+.125*seed);
+      }
+      hue = max(hue,min(1.0,probe+.48*ping*(1.0-k)*smoothstep(.001,.045,component)));
+    }
+    // Soften the impulse at the highest crests to preserve space below the lettering.
+    lift = mix(lift,rest,.82*smoothstep(.15,.32,w-.135*z));
+    // Projection happens only after the displacement and camera motion.
+    float cameraX = camera.x*x+camera.y*z-camera.w;
+    float cameraZ = camera.x*z-camera.y*x;
+    float depth = 1.0/(1.0-.18*cameraZ);
+    float y = (w+lift-.098-cameraZ*camera.z-screen.w)*depth;
+    sx = (cameraX+cameraZ*view.z)*depth+y*.26;
+    sy = y*1.69;
+    // Repeated multiplication changes a few rounded color channels on both backends.
+    float pulse = pow(.5+.5*cos(6.0*x+z*2.0-t*.88),12.0);
+    float amount = (.74+.16*z+.48*pulse);
+    vec3 c = mix(vec3(.06,.28,.54),vec3(.22,.988,1.0),smoothstep(.05,1.55,light));
+    c = mix(c,vec3(.68,.94,1.0),smoothstep(1.65,2.7,light));
+    c = mix(c,vec3(.27,.20,.74),smoothstep(.08,.45,z)*.8);
+    c = mix(c,vec3(.49,.32,1.0),hue);
+    light *= 1.0+hue*(1.0-k)*1.1;
+    if(kind == 2.0 || kind == 4.0) {
+      size = (32.0+seed*61.0);
+      light *= .072;
+    }
+    float energy = min(1.5,.76*focus+.55*wake+front+streak);
+    if (kind < 2.5 || kind == 5.0) {
+      vec3 flash = mix(vec3(.17,.92,1.0),vec3(.49,.19,1.0),smoothstep(.0,.55,colsLit+probe+front));
+      c = mix(c,flash,min(.92,energy));
+      light *= 1.0+energy*1.25;
+      if (kind != 2.0) {
+        size += .42*energy+1.1*streak+.75*front;
+        light += 1.45*streak+1.18*front;
+      }
+    }
+    size *= view.w*depth;
+    color = c*light*amount*screen.z;
   }
-  size *= view.w*depth;
-  vec3 color = c*light*amount*screen.z;
 `;
 const glsl = `#version 300 es
 precision highp float;
@@ -400,52 +432,57 @@ void main() {
   outColor = vec4(radiance*g*g,1);
 }`;
 
-function webGL(data, existing) {
-  const count = data.length/12;
-  const gl = existing || canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false});
+function webGL() {
+  const gl = canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false});
   if (!gl) return;
   const p = gl.createProgram();
   function attach(type,source) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader,source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
     gl.attachShader(p,shader);
   }
   attach(gl.VERTEX_SHADER,glsl);
   attach(gl.FRAGMENT_SHADER,sprite);
   gl.linkProgram(p);
-  if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-  gl.useProgram(p);
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
-  for (let i=0;i<3;i++) {
-    gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,16*i);
-    gl.enableVertexAttribArray(i);
-  }
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE,gl.ONE);
-  gl.clearColor(5/255,7/255,17/255,1);
-  const uniforms = gl.getUniformLocation(p,'params[0]');
-  canvas.addEventListener('webglcontextlost',lost,{once:true});
-  return {
-    name:'webgl2',
-    draw() {
-      gl.viewport(0,0,canvas.width,canvas.height);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform4fv(uniforms,parameters);
-      gl.drawArrays(gl.POINTS,0,count);
+  gl.flush();
+  return data => {
+    if (!gl.getProgramParameter(p,gl.LINK_STATUS)) return;
+    const count = data.length/12;
+    gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+    for (let i=0;i<3;i++) {
+      gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,16*i);
+      gl.enableVertexAttribArray(i);
     }
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE,gl.ONE);
+    gl.clearColor(5/255,7/255,17/255,1);
+    const uniforms = gl.getUniformLocation(p,'params[0]');
+    canvas.addEventListener('webglcontextlost',lost,{once:true});
+    return {
+      name:'webgl2',
+      draw() {
+        gl.viewport(0,0,canvas.width,canvas.height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform4fv(uniforms,parameters);
+        gl.drawArrays(gl.POINTS,0,count);
+      }
+    };
   };
 }
 
-async function webGPU(data, adapterPromise) {
-  const count = data.length/12;
-  const adapter = await (adapterPromise || navigator.gpu?.requestAdapter());
+async function webGPU(adapter) {
   if (!adapter) return;
   const device = await adapter.requestDevice();
   const context = canvas.getContext('webgpu');
   if (!context) return;
+  let isLost = false;
+  device.lost.then(() => {
+    isLost = true;
+    if (renderer?.device === device) lost();
+  });
   const format = navigator.gpu.getPreferredCanvasFormat();
   context.configure({device,format,alphaMode:'opaque'});
   const math = transform.replace(/(int|float|vec[234]) (\w+) =/g,'var $2 =')
@@ -481,13 +518,8 @@ struct Vertex {
   let g = max(0.,1.-dot(v.uv,v.uv));
   return vec4f(v.radiance*g*g,1.0);
 }`});
-  const U = GPUBufferUsage;
-  const weights = device.createBuffer({size:data.byteLength,usage:U.STORAGE|U.COPY_DST});
-  const output = device.createBuffer({size:count*32,usage:U.STORAGE|U.VERTEX});
-  const uniforms = device.createBuffer({size:parameters.byteLength,usage:U.UNIFORM|U.COPY_DST});
-  device.queue.writeBuffer(weights,0,data);
   const blend = {srcFactor:'one',dstFactor:'one',operation:'add'};
-  const [compute, render] = await Promise.all([
+  const [compute,render] = await Promise.all([
     device.createComputePipelineAsync({layout:'auto',compute:{module,entryPoint:'update'}}),
     device.createRenderPipelineAsync({layout:'auto',
       vertex:{module,entryPoint:'vertex',buffers:[{arrayStride:32,stepMode:'instance',attributes:[
@@ -496,41 +528,50 @@ struct Vertex {
       primitive:{topology:'triangle-strip'}
     })
   ]);
-  const group = device.createBindGroup({layout:compute.getBindGroupLayout(0),
-    entries:[uniforms,weights,output].map((buffer,binding)=>({binding,resource:{buffer}}))});
-  device.lost.then(lost);
-  return {
-    name:'webgpu',
-    draw() {
-      device.queue.writeBuffer(uniforms,0,parameters);
-      const encoder = device.createCommandEncoder();
-      const pass = encoder.beginComputePass();
-      pass.setPipeline(compute);
-      pass.setBindGroup(0,group);
-      pass.dispatchWorkgroups(Math.ceil(count/128));
-      pass.end();
-      const draw = encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),
-        clearValue:[5/255,7/255,17/255,1],loadOp:'clear',storeOp:'store'}]});
-      draw.setPipeline(render);
-      draw.setVertexBuffer(0,output);
-      draw.draw(4,count);
-      draw.end();
-      device.queue.submit([encoder.finish()]);
-    }
+  return data => {
+    if (isLost) return;
+    const count = data.length/12;
+    const U = GPUBufferUsage;
+    const weights = device.createBuffer({size:data.byteLength,usage:U.STORAGE|U.COPY_DST});
+    const output = device.createBuffer({size:count*32,usage:U.STORAGE|U.VERTEX});
+    const uniforms = device.createBuffer({size:parameters.byteLength,usage:U.UNIFORM|U.COPY_DST});
+    device.queue.writeBuffer(weights,0,data);
+    const group = device.createBindGroup({layout:compute.getBindGroupLayout(0),
+      entries:[uniforms,weights,output].map((buffer,binding)=>({binding,resource:{buffer}}))});
+    return {
+      name:'webgpu',device,
+      draw() {
+        device.queue.writeBuffer(uniforms,0,parameters);
+        const encoder = device.createCommandEncoder();
+        const pass = encoder.beginComputePass();
+        pass.setPipeline(compute);
+        pass.setBindGroup(0,group);
+        pass.dispatchWorkgroups(Math.ceil(count/128));
+        pass.end();
+        const draw = encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),
+          clearValue:[5/255,7/255,17/255,1],loadOp:'clear',storeOp:'store'}]});
+        draw.setPipeline(render);
+        draw.setVertexBuffer(0,output);
+        draw.draw(4,count);
+        draw.end();
+        device.queue.submit([encoder.finish()]);
+      }
+    };
   };
 }
 
-function resize() {
+function resize(draw = true) {
   const width = field.clientWidth, height = field.clientHeight;
   if (!width || !height) return;
   const ratio = Math.max(1,Math.min(2,Math.max(1.25,devicePixelRatio),2400/width)*quality);
-  canvas.width = Math.max(1,Math.round(width*ratio));
-  canvas.height = Math.max(1,Math.round(height*ratio));
+  const cw = Math.round(width*ratio), ch = Math.round(height*ratio);
+  if (canvas.width !== cw) canvas.width = cw;
+  if (canvas.height !== ch) canvas.height = ch;
   parameters[3] = Math.max(.66,Math.min(1.55,width/1440)**.54)*ratio;
-  parameters[10] = Math.min(1.4,Math.max(.53,height/560));
-  parameters[8] = canvas.width;
-  parameters[9] = canvas.height;
-  if (renderer && visible) paint();
+  parameters[10] = clamp(height/560,.53,1.4);
+  parameters[8] = cw;
+  parameters[9] = ch;
+  if (draw && renderer && visible) paint();
 }
 function paint() {
   updateView();
@@ -586,14 +627,14 @@ function tick(ms) {
     if (++slowFrames >= 6 && quality > .65) {
       quality = Math.max(.65, +(quality - .15).toFixed(2));
       slowFrames = 0;
-      resize();
+      resize(false);
     }
   } else if (rawDt > 0 && rawDt < 24 && quality < 1) {
     slowFrames = 0;
     if (++fastFrames >= 30) {
       quality = Math.min(1, +(quality + .15).toFixed(2));
       fastFrames = 0;
-      resize();
+      resize(false);
     }
   } else {
     slowFrames = 0;
@@ -625,23 +666,19 @@ function lost() {
 async function start() {
   if (pending || renderer || reduced.matches) return;
   pending = true;
-  const adapterPromise = navigator.gpu?.requestAdapter?.();
-  let gl = null;
-  if (!adapterPromise) {
-    try { gl = canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false}); } catch {}
+  let gpu, gl;
+  try { gpu = navigator.gpu?.requestAdapter?.().then(webGPU).catch(() => null); } catch {}
+  if (!gpu) {
+    try { gl = webGL(); } catch {}
     if (!gl) { pending = false; return lost(); }
   }
-  const data = samples();
-  if (adapterPromise) {
-    try { renderer = await webGPU(data, adapterPromise); } catch {}
-  }
-  if (!renderer) {
-    if (!gl) {
-      const next = document.createElement('canvas');
-      canvas.replaceWith(next);
-      canvas = next;
-    }
-    try { renderer = webGL(data, gl); } catch {}
+  const data = await samples(!!gpu);
+  try { renderer = (gl || await gpu)?.(data); } catch {}
+  if (gpu && !renderer) {
+    const next = document.createElement('canvas');
+    canvas.replaceWith(next);
+    canvas = next;
+    try { renderer = webGL()?.(data); } catch {}
   }
   pending = false;
   if (!renderer) return lost();
@@ -689,6 +726,6 @@ reduced.addEventListener('change',() => {
   if (!reduced.matches && !renderer) start();
   else sync();
 });
-new ResizeObserver(resize).observe(field);
+new ResizeObserver(() => resize()).observe(field);
 if (!reduced.matches) requestAnimationFrame(() => setTimeout(start, 0));
 }

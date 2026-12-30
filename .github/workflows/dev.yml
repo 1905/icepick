@@ -1,0 +1,131 @@
+name: Dev
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dev
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  dev:
+    if: github.repository == '1905/icepick' && github.actor == '1905'
+    runs-on: [self-hosted, icepick-dev]
+    timeout-minutes: 90
+    steps:
+      - name: Checkout ref
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote remove origin 2>/dev/null || true
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY"
+          git fetch -q --force origin "$GITHUB_SHA" "+refs/tags/v*:refs/tags/v*"
+          git checkout -q --force --detach "$GITHUB_SHA"
+          git clean -qffdx -e '/target' -e '/target-*'
+          git log -1 --format='%H %s'
+
+      - name: Plan dev build number
+        id: plan
+        run: |
+          set -euo pipefail
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/icepick-dev/latest.json"
+          prev=$(curl -fsSL -m 20 "$url" 2>/dev/null | jq -r '.list | fromjson | .version | capture("-dev\\.(?<n>[0-9]+)$").n' 2>/dev/null || echo "0")
+          [[ "$prev" =~ ^[0-9]+$ ]] || prev=0
+          next=$(( prev + 1 ))
+          echo "number=$next" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          mkdir -p target
+          git log -n 8 --no-merges --format='%s' > target/dev-notes.txt
+          echo "Planned Icepick Dev build #$next ($(git rev-parse --short=9 HEAD))"
+
+      - name: Fetch crates and run checks
+        env:
+          ICEPICK_EDITION: dev
+        run: |
+          set -euo pipefail
+          cargo fetch --locked
+          cargo fmt --all --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Build and sign Icepick Dev packages
+        env:
+          ICEPICK_EDITION: dev
+          ICEPICK_NUMBER: ${{ steps.plan.outputs.number }}
+          ICEPICK_COMMIT: ${{ steps.plan.outputs.commit }}
+        run: |
+          set -euo pipefail
+          export ICEPICK_NOTES
+          ICEPICK_NOTES=$(cat target/dev-notes.txt)
+          . packaging/version.sh
+          . packaging/edition.sh
+          out=dist/dev
+          rm -rf "$out"
+          mkdir -p "$out" target/log
+          make() {
+            local file=$1 log=target/log/dev-$1.log began=$SECONDS; shift
+            if ! "$@" > "$log" 2>&1; then echo "FAILED: $file" >&2; tail -30 "$log" >&2; exit 1; fi
+            case $file in *.zip) unzip -tq "dist/$file" >/dev/null ;; *.tar.gz) tar tzf "dist/$file" >/dev/null ;; esac
+            cp "dist/$file" "$out/"
+            grep '^ok: ' "$log"
+            echo "$file, $(du -h "$out/$file" | cut -f1), $(( SECONDS - began )) s"
+          }
+          make "$edition_id-$version-linux-x86_64.tar.gz" packaging/linux/bundle.sh
+          make "$package-$version-mac-arm64.zip" packaging/macos/bundle.sh arm64
+          make "$package-$version-mac-x86_64.zip" packaging/macos/bundle.sh x86_64
+          make "$package-$version-mac-arm64.dmg" packaging/macos/dmg.sh arm64
+          make "$package-$version-mac-x86_64.dmg" packaging/macos/dmg.sh x86_64
+          make "$edition_id-$version-windows-x86_64.zip" packaging/windows/bundle.sh
+          make "$cli_pkg-$version-linux-x86_64.tar.gz" packaging/cli/linux.sh
+          make "$cli_pkg-$version-mac-arm64.tar.gz" packaging/cli/macos.sh arm64
+          make "$cli_pkg-$version-mac-x86_64.tar.gz" packaging/cli/macos.sh x86_64
+          make "$cli_pkg-$version-windows-x86_64.zip" packaging/cli/windows.sh
+          sed \
+            -e "s/^app=\"Icepick\"\$/app=\"$app_name\"/" \
+            -e "s/^folder=\"latest\/download\"\$/folder=\"download\/icepick-dev\"/" \
+            -e "s#releases/latest/download/install-mac#releases/download/icepick-dev/install-mac#" \
+            packaging/macos/install-mac.sh > "$out/install-mac.sh"
+          sed \
+            -e "s/^app=\"Icepick\"\$/app=\"$app_name\"/" \
+            -e "s/^cli_pkg=\"icepick-cli\"\$/cli_pkg=\"$cli_pkg\"/" \
+            -e "s/^bin_name=\"icepick\"\$/bin_name=\"$edition_id\"/" \
+            -e "s/^folder=\"latest\/download\"\$/folder=\"download\/icepick-dev\"/" \
+            -e "s#releases/latest/download/install-cli#releases/download/icepick-dev/install-cli#" \
+            packaging/cli/install-cli.sh > "$out/install-cli.sh"
+          echo "$ICEPICK_COMMIT" > "$out/commit.txt"
+          python3 packaging/latest.py "$out" "$version" "icepick-dev"
+          jq -e '.signature | type == "string" and length > 40' "$out/latest.json" >/dev/null || {
+            echo "::error::Dev latest.json is unsigned; refusing to publish"
+            exit 1
+          }
+          (cd "$out" && sha256sum -- *.zip *.dmg *.tar.gz latest.json install-mac.sh install-cli.sh commit.txt > SHA256SUMS && cat SHA256SUMS)
+
+      - name: Publish Icepick Dev GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_NUM: ${{ steps.plan.outputs.number }}
+        run: |
+          set -euo pipefail
+          git tag -f icepick-dev HEAD
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY" refs/tags/icepick-dev
+          if gh release view icepick-dev -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload icepick-dev -R "$GITHUB_REPOSITORY" dist/dev/* --clobber
+            gh release edit icepick-dev -R "$GITHUB_REPOSITORY" --title "Icepick Dev (build $BUILD_NUM)" --notes-file target/dev-notes.txt --prerelease
+            # Prune superseded dev package archives while keeping the newly uploaded set
+            keep=$(awk '{print $2}' dist/dev/SHA256SUMS; echo SHA256SUMS)
+            for asset in $(gh release view icepick-dev -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); do
+              if ! grep -Fxq "$asset" <<<"$keep"; then
+                gh release delete-asset icepick-dev "$asset" -R "$GITHUB_REPOSITORY" --yes || true
+              fi
+            done
+          else
+            gh release create icepick-dev -R "$GITHUB_REPOSITORY" dist/dev/* --title "Icepick Dev (build $BUILD_NUM)" --notes-file target/dev-notes.txt --prerelease
+          fi

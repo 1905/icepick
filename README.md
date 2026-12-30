@@ -75,6 +75,11 @@
 Icepick includes a custom `llama.cpp` fork (`engine/llama.cpp`) with fused CUDA kernels, speculative decoding, GPU-resident draft/checkpoint state, and elimination of multi-second pinned-memory stalls on 24 GB hosts.
 
 <p align="center">
+  <img src="assets/token-speed.gif" alt="Real-time side-by-side token generation race: Icepick Engine vs stock llama.cpp on RTX 5090 (546 vs 192 tok/s on Python code, 2,073 vs 193 tok/s on whole-file edit)" width="100%">
+  <sub><strong>Real-time token speed race (RTX 5090 · Qwen4-35B-A3B <code>UD-Q4_K_XL</code>)</strong> — Played at measured paired rates: Python code (546 vs 192 tok/s, 2.8×) and whole-file edit (2,073 vs 193 tok/s, 10.8×).</sub>
+</p>
+
+<p align="center">
   <img src="assets/benchmarks.png" alt="Icepick engine vs stock llama.cpp benchmark chart on RTX 5090 with shared 0-2200 tok/s scale" width="100%">
 </p>
 

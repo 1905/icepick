@@ -222,7 +222,17 @@ const QUIT_BILLING: &str = "Quit, keep billing";
 
 /// `after`: what happens to a GPU that is on when the user only quits.
 fn quit(s: &Snapshot, now: Now, after: fn(&Snapshot, &Rental, Now) -> String) -> Option<QuestionView> {
-    let make = |title: &str, text, yes, other| {
+    let extra = other_gpus(s);
+    let stop = match (extra.is_some(), s.phase.rental().map(|r| r.offer.provider())) {
+        (true, Some(Provider::Lium)) => "Stop Lium GPU and quit",
+        (true, Some(Provider::Vast)) => "Stop Vast GPU and quit",
+        (true, Some(Provider::RunPod)) => "Stop RunPod GPU and quit",
+        _ => "Stop GPU and quit",
+    };
+    let make = |title: &str, mut text: String, yes, other| {
+        if let Some(extra) = &extra {
+            text.push_str(&format!("\n\n{extra}, and quitting won't stop it."));
+        }
         Some(QuestionView {
             title: title.into(),
             text,
@@ -248,7 +258,7 @@ fn quit(s: &Snapshot, now: Now, after: fn(&Snapshot, &Rental, Now) -> String) ->
                 r.offer.provider(),
                 after(s, r, now)
             );
-            return make("GPU may still be running", text, "Stop GPU and quit", QUIT_MAY_BILL);
+            return make("GPU may still be running", text, stop, QUIT_MAY_BILL);
         }
         let open: Vec<Provider> = asked.iter().filter(|(_, done)| !done).map(|(p, _)| *p).collect();
         let who = if open.is_empty() {
@@ -261,7 +271,7 @@ fn quit(s: &Snapshot, now: Now, after: fn(&Snapshot, &Rental, Now) -> String) ->
     }
     let Some(r) = s.phase.rental() else {
         // Nothing of this session is on. But that is not all.
-        let (text, label) = if let Some(other) = other_gpus(s) {
+        let (text, label) = if let Some(other) = extra {
             (format!("{other}, and quitting won't stop it."), QUIT_BILLING)
         } else {
             let doubt = Doubt::of(s)?;
@@ -279,7 +289,7 @@ fn quit(s: &Snapshot, now: Now, after: fn(&Snapshot, &Rental, Now) -> String) ->
         });
     };
     let price = hourly(r.offer.price);
-    let ask = match &s.phase {
+    match &s.phase {
         Phase::Starting(_) => {
             let text = format!("If you quit now, it keeps costing {price}. {}", after(s, r, now));
             make("GPU is still starting", text, "Cancel start and quit", QUIT_BILLING)
@@ -293,22 +303,17 @@ fn quit(s: &Snapshot, now: Now, after: fn(&Snapshot, &Rental, Now) -> String) ->
         }
         Phase::Failed(f) if f.why == Failure::StopUnconfirmed => {
             let text = format!("Stop isn't confirmed yet. If you quit now, the GPU may keep running and cost {price}.");
-            make("GPU may still be running", text, "Stop GPU and quit", QUIT_MAY_BILL)
+            make("GPU may still be running", text, stop, QUIT_MAY_BILL)
         }
         Phase::Failed(f) if f.why == Failure::OtherAccount => {
             let text = format!("The new key can't see this GPU, so it may keep running and cost {price}.");
-            make("GPU may still be running", text, "Stop GPU and quit", QUIT_MAY_BILL)
+            make("GPU may still be running", text, stop, QUIT_MAY_BILL)
         }
         _ => {
             let text = format!("If you quit now, it keeps running at {price}. {}", after(s, r, now));
-            make("GPU is still running", text, "Stop GPU and quit", QUIT_BILLING)
+            make("GPU is still running", text, stop, QUIT_BILLING)
         }
-    };
-    let other = other_gpus(s).map(|other| format!(" {other}, and quitting won't stop it."));
-    ask.map(|ask| QuestionView {
-        text: ask.text + &other.unwrap_or_default(),
-        ..ask
-    })
+    }
 }
 /// The idle minutes and the hard end of this rental.
 fn limits(s: &Snapshot, r: &Rental) -> (u32, Time) {
@@ -396,9 +401,13 @@ mod tests {
         off.others = scene("ready-another").others;
         let only_other = question(Ask::Quit, &off, now()).expect("still billing");
         assert_eq!(only_other.yes, Some((QUIT_BILLING, Act::Quit)));
-        let text = question(Ask::Quit, &scene("ready-another"), now()).expect("a question").text;
+        let single = question(Ask::Quit, &scene("ready"), now()).expect("a question");
+        assert_eq!(single.yes, Some(("Stop GPU and quit", Act::StopAndQuit)));
+        let q = question(Ask::Quit, &scene("ready-another"), now()).expect("a question");
+        assert_eq!(q.yes, Some(("Stop Lium GPU and quit", Act::StopAndQuit)));
+        let text = q.text;
         assert!(
-            text.ends_with(" Another GPU is running on Vast, $0.45/hr, and quitting won't stop it."),
+            text.ends_with("\n\nAnother GPU is running on Vast, $0.45/hr, and quitting won't stop it."),
             "{text}"
         );
         let q = question(Ask::Quit, &scene("checking-known"), now()).expect("a question");

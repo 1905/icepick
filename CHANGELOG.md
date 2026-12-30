@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The slim macOS sidebar clears all three window buttons. Licenses opens through the same system handler as other files.
+- When two GPUs are running, Quit names the provider it will stop and warns separately about the GPU that keeps billing.
+- Start GPU responds to the first click after a failed rental is dismissed, even if confirmation arrives late.
+- Release checks now stop if a binary scan fails.
 - Updated the `geticepick.app` 1200×630 Open Graph social preview banner (`site/landing/og.png`).
 - The production landing site points to `https://geticepick.app/` and bundles a Cloudflare Pages Worker (`site/pages_worker.js`) that verifies the Ed25519-signed `latest.json` release manifest and automatically keeps download links, version badge, and JSON-LD synced to the latest GitHub Release.
 - The landing page prepares graphics while generating particles and skips drawing invisible particles.

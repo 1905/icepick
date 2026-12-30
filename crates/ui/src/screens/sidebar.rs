@@ -1,4 +1,4 @@
-//! V3 collapsible left sidebar (186 px wide / 56 px slim) with 5 navigation items and a pinned live status card.
+//! V3 collapsible left sidebar (186 px wide, 80 px slim on macOS to clear the window buttons, 56 px slim elsewhere) with 5 navigation items and a pinned live status card.
 use crate::icon::{Icon, icon, logo, logo_mark};
 use crate::parts::{Press, said, tooltip};
 use crate::shell::{Page, Root};

@@ -96,7 +96,7 @@ pub const MAX_WIDTH: Pixels = px(1200.0);
 pub const TOP: Pixels = px(52.0);
 /// Collapsible left sidebar widths.
 pub const SIDEBAR_WIDE: Pixels = px(186.0);
-pub const SIDEBAR_SLIM: Pixels = px(56.0);
+pub const SIDEBAR_SLIM: Pixels = px(if cfg!(target_os = "macos") { 80.0 } else { 56.0 });
 pub const SIDEBAR_COLLAPSE_AT: Pixels = px(820.0);
 /// The space left and right of the content.
 pub const RAIL_SIDE: Pixels = px(12.0);
@@ -213,11 +213,12 @@ mod tests {
     }
     #[test]
     fn the_sidebar_collapses_below_threshold_or_when_toggled() {
+        let slim = if cfg!(target_os = "macos") { 80.0 } else { 56.0 };
         let at = |w: f32, user| f32::from(sidebar_width(px(w), user));
         assert_eq!(
             (at(720.0, None), at(819.0, None), at(820.0, None), at(960.0, None)),
-            (56.0, 56.0, 186.0, 186.0)
+            (slim, slim, 186.0, 186.0)
         );
-        assert_eq!((at(960.0, Some(true)), at(760.0, Some(false))), (56.0, 186.0));
+        assert_eq!((at(960.0, Some(true)), at(760.0, Some(false))), (slim, 186.0));
     }
 }

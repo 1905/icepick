@@ -353,6 +353,8 @@ impl Root {
         if matches!(&self.snapshot.phase, Phase::Failed(f) if f.rental.is_none()) {
             self.send(Command::Dismiss);
             Arc::make_mut(&mut self.snapshot).phase = Phase::Off { last: None };
+            // A delayed confirmation of Off must not re-arm the click guard.
+            self.seen = self.rail_view(cx);
             let now = self.snapshot.clone();
             self.live.update(cx, |live, _| live.snapshot = now);
             self.update_market();

@@ -1382,8 +1382,10 @@ question  Stop | Stop the GPU?
           The model is currently generating. Its response will be cut off. The rented pod will be deleted. Starting again takes ~4 minutes. Also running: Vast, $0.45/hr will keep running.
           (Stop GPU) Send(Stop) | (Keep running) safe
 question  Quit | GPU is still running
-          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more. Another GPU is running on Vast, $0.45/hr, and quitting won't stop it.
-          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+
+Another GPU is running on Vast, $0.45/hr, and quitting won't stop it.
+          (Stop Lium GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
 
 
 === ready-bare ===

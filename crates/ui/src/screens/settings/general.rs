@@ -101,7 +101,10 @@ fn about_us(about: About, auto: Toggle<Settings>, root: &Root, cx: &mut Context<
     let set = cx.processor(move |root, _: bool, _, cx| root.save_settings(next.clone(), cx));
     let auto = item(auto.label, news(auto.label, auto.line)).child(switch("auto-update", auto.label, auto.on).on_change(set));
     let licenses = root.hooks.licenses().map(|file| {
-        let open = button("licenses", about.licenses).on_click(move |_: &gpui::ClickEvent, _, cx| cx.open_with_system(&file));
+        let hooks = root.hooks.clone();
+        let open = button("licenses", about.licenses).on_click(move |_: &gpui::ClickEvent, _, cx| {
+            hooks.open_path(&file, cx);
+        });
         item(about.parts, div()).child(open)
     });
     item_list(

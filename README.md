@@ -18,6 +18,8 @@
 
 <p align="center">
   <a href="#install">Install</a> ·
+  <a href="#supported-gpu-providers">Providers</a> ·
+  <a href="#optional-gpu-vpn">GPU VPN</a> ·
   <a href="#quick-start-cli">Quick Start</a> ·
   <a href="#benchmarks-vs-stock-llamacpp">Benchmarks</a> ·
   <a href="#tested-gpus--real-world-cost">GPUs &amp; Cost</a> ·
@@ -124,6 +126,35 @@ Icepick ships two content-addressed CUDA engine images on [`the1905/icepick-core
 
 ---
 
+## Supported GPU Providers
+
+Icepick is **bring-your-own-cloud** — there is no Icepick subscription, proxy server, or markup. You connect an API key from one or more supported GPU clouds and pay the provider directly.
+
+### How it works
+
+1. **Connect one or more providers** in **Settings → Providers** or via `icepick connect <provider>`. Your API keys stay encrypted locally (`keys.vault`) and are never sent to the rented GPU.
+2. **Compare live offers across clouds:** Icepick polls live availability and balances from every connected provider, filters out unmeasured GPUs and low-RAM hosts, and ranks the **Best Pick** by modeled 2-hour session cost (hourly rate + weight download time + host bandwidth fees + host RAM).
+3. **Rent directly, stop directly:** Start **Best Pick** or choose any specific offer in **Market** (`icepick offers`). Stopping a session deletes or stops the pod directly through that provider's API.
+
+| Provider | Payment Methods | Options | Billing &amp; Auto-Stop Notes |
+|---|---|---|---|
+| **[Lium.io](https://lium.io/)** | USDT, TAO, or card *(card adds 3%)* | `--max-price <USD>` hourly cap | Provider enforces the hard-stop deadline server-side. Lium pods cannot self-delete from inside the pod, so idle auto-stop requires Icepick running on an awake computer. |
+| **[Vast.ai](https://cloud.vast.ai/)** | Crypto or card | `--max-price <USD>` hourly cap | Per-host download/egress fees vary (factored into Best Pick). No provider-side hard deadline — the pod agent self-stops on idle/hard-end, so check your Vast dashboard if a host hangs while Icepick is closed. |
+| **[RunPod](https://www.runpod.io/)** | Crypto *(KYC required)* or card | `--cloud secure\|community` (`--runpod-cloud`) | Provider stops pods at hard-end and the pod agent stops on idle. Offers omit host RAM, so Icepick requests the required RAM when creating the pod. |
+
+```sh
+# Connect any combination of providers (keys are prompted securely or read from stdin)
+icepick connect lium --max-price 0.60
+icepick connect vast --max-price 0.60
+icepick connect runpod --cloud community   # or --cloud secure
+
+# Inspect connected balances, caps, and live cross-provider offers
+icepick providers
+icepick offers
+```
+
+---
+
 ## Install
 
 Icepick requires OpenSSH (`ssh` and `ssh-keygen`, preinstalled on macOS and Linux; on Windows enable *Settings → Optional features → OpenSSH Client*).
@@ -202,12 +233,44 @@ Icepick also includes one-click **Open in OpenCode** integration and a built-in 
 
 ---
 
+## Optional GPU VPN
+
+> **Optional — off by default.** You do not need GPU VPN to run models; Icepick's LLM API always runs over its own encrypted SSH tunnel regardless of this setting.
+
+When enabled, Icepick exposes a **local SOCKS5 TCP exit proxy** on `127.0.0.1:10808` (configurable via `--vpn-port`) tunneled over SSH through your active rented GPU, letting selected apps route outbound web requests through the GPU's region and public IP.
+
+### Enabling it
+
+- **Desktop app:** Toggle **GPU VPN** in **Connect** or **Settings** (applies on the next GPU start; fixed while a GPU is running).
+- **CLI:**
+
+```sh
+# Enable or disable for a single session (leaves saved setting unchanged)
+icepick up --vpn
+icepick up --no-vpn
+
+# Save as your default and optionally change the local port
+icepick config --vpn on --vpn-port 10808
+
+# Route a command through the active GPU exit proxy
+curl --proxy socks5h://127.0.0.1:10808 https://ifconfig.me
+```
+
+### How it behaves &amp; caveats
+
+- **Per-app TCP proxy, not a system-wide VPN:** Only apps explicitly configured to use `socks5h://127.0.0.1:10808` go through the GPU. UDP is not forwarded.
+- **Local-only bind &amp; public destinations only:** Listens on `127.0.0.1` with no authentication; the pod blocks loopback, private LAN ranges, and cloud metadata endpoints.
+- **Host visibility:** Hides your IP from destination websites, not from the rented GPU host operator (use HTTPS/TLS end-to-end). Icepick's pod agent writes no traffic logs.
+- **Bandwidth fees &amp; idle timer:** Provider egress/bandwidth charges sit **outside** Icepick spending caps. The proxy stops when the GPU stops, and VPN traffic alone does **not** reset the LLM idle auto-stop timer. See [`docs/limits.md#gpu-vpn`](docs/limits.md#gpu-vpn).
+
+---
+
 ## Privacy & Security Model
 
 - **Provider keys stay local:** RunPod, Vast.ai, and Lium.io account keys live in a local ChaCha20-Poly1305 encrypted vault (`keys.vault` + adjacent `vault.key`, mode `0600` on Unix / user-only ACL on Windows) and are never sent to the pod ([`docs/limits.md#your-keys`](docs/limits.md#your-keys)).
 - **SSH-only tunnel & honest host threat model:** Rented pods expose only SSH (`2222`) with an ephemeral per-session key pair and `PasswordAuthentication no`. `llama-server` binds strictly to loopback inside the pod and forwards to `127.0.0.1:8933`. The pod receives the per-session Icepick API key, and the GPU host operator can inspect memory, prompts, and responses while inference runs ([`docs/limits.md#who-can-read-what`](docs/limits.md#who-can-read-what)).
 - **Pinned hashes & signed updates:** Every pod layer on [`the1905/icepick-core`](https://huggingface.co/the1905/icepick-core) and every model GGUF shard is SHA-256 verified before startup. Desktop auto-updates require a valid Ed25519 signature and exact SHA-256 match ([`docs/updates.md`](docs/updates.md)).
-- **Optional GPU VPN:** Enable a local SOCKS5 exit proxy (`127.0.0.1:10808`) through your rented GPU over SSH (provider bandwidth fees apply outside Icepick budgets).
+- **Optional GPU VPN:** Off by default; see [Optional GPU VPN](#optional-gpu-vpn) for the opt-in local SOCKS5 proxy (`127.0.0.1:10808`), host visibility, and bandwidth fee notes.
 
 ---
 

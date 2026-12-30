@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The landing page prepares graphics while generating particles and skips drawing invisible particles.
+
 ## 0.5.1 (2026-12-30)
 
 First open-source monorepo release under the MIT License, unifying the native GPUI desktop app, CLI, GPU pod runtime (`0.5.8` / `0.5.8-ampere-ada`), custom `llama.cpp` engine fork, cross-platform packaging, and static landing site.

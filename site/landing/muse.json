@@ -1,0 +1,25 @@
+{
+  "_note": "RTX 5090, Dec 26 2026. Each row gives the Icepick engine, default llama.cpp 0376b39f9 and the measured factor before rounding the rates. Prompt and session times are seconds. The standalone prompt throughput is from H9, follow-up latency from the separate 0.5.0 tests.",
+  "muse": {
+    "python": [510, 90, 5.7],
+    "go": [457, 91, 5.0],
+    "prose": [179, 91, 2.0],
+    "tool": [660, 92, 7.2],
+    "edit": [1852, 89, 20.9],
+    "prompt": [2.11, 3.45, 1.6],
+    "session": [7.2, 31.2, 4.3],
+    "prompt_rate": 12100,
+    "follow_up": 64
+  },
+  "qwen": {
+    "python": [546, 192, 2.8],
+    "go": [606, 189, 3.2],
+    "prose": [440, 189, 2.3],
+    "tool": [674, 193, 3.5],
+    "edit": [2073, 193, 10.8],
+    "prompt": [1.22, 3.30, 2.7],
+    "session": [5.4, 15.5, 2.9],
+    "prompt_rate": 21700,
+    "follow_up": 30
+  }
+}

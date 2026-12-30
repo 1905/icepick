@@ -1,0 +1,47 @@
+{
+  "measured": "December 26–28, 2026",
+  "images": {
+    "A": {"family": "Blackwell", "targets": ["sm_120"], "mib": 115.9},
+    "B": {"family": "Ampere & Ada", "targets": ["sm_86", "sm_89"], "mib": 147.6}
+  },
+  "gpus": [
+    {
+      "name": "RTX 5090", "vram": [32], "sm": "sm_120", "bandwidth": 1792,
+      "typical": [0.40, 0.69], "providers": {"Lium": 0.40, "Vast": 0.45, "RunPod Community": 0.69, "RunPod Data Center": 1.39},
+      "muse": {"format": "NVFP4T", "context": "262K", "tps": 510, "hourly": 0.40, "per_million": 0.22},
+      "qwen": {"format": "UD-Q4_K_XL", "context": "131K", "tps": 600, "hourly": 0.40, "per_million": 0.19, "paired": 546}
+    },
+    {
+      "name": "RTX 3090", "vram": [24], "sm": "sm_86", "bandwidth": 936,
+      "typical": [0.16, 0.25], "providers": {"Lium": 0.18},
+      "muse": {"format": "INT4-Q4_K", "context": "131K", "tps": 260, "hourly": 0.18, "per_million": 0.19,
+               "python": 224, "rust": 295, "edits": 309},
+      "qwen": {"format": "UD-Q3_K_XL", "context": "65K", "tps": 264, "hourly": 0.18, "per_million": 0.19,
+               "sustained": [258, 279]}
+    },
+    {
+      "name": "RTX PRO 4000", "vram": [24], "sm": "sm_120", "bandwidth": 672,
+      "typical": [0.23, 0.30], "providers": {"Lium": 0.23},
+      "muse": {"format": "NVFP4T", "context": "131K", "tps": 171, "hourly": 0.23, "per_million": 0.37,
+               "sustained": [130, 211]},
+      "qwen": {"format": "UD-Q3_K_XL", "context": "65K", "tps": 314, "hourly": 0.23, "per_million": 0.20,
+               "sustained": [303, 326]}
+    },
+    {
+      "name": "RTX PRO 4500", "vram": [32], "sm": "sm_120", "bandwidth": 896,
+      "typical": [0.34, 0.48], "providers": {"RunPod": 0.34}, "lium_test": [0.45, 0.48],
+      "muse": {"format": "NVFP4T", "context": "262K", "tps": 275, "hourly": 0.34, "per_million": 0.34,
+               "python": 227, "rust": 323, "edits": 608, "start_seconds": 54},
+      "qwen": {"format": "UD-Q4_K_XL", "context": "131K", "tps": 444, "hourly": 0.34, "per_million": 0.21,
+               "sustained": [437, 451]}
+    },
+    {
+      "name": "RTX 4090", "vram": [24], "sm": "sm_89", "bandwidth": 1008,
+      "typical": [0.31, 0.35], "providers": {"Lium": 0.32}, "lium_test": [0.32],
+      "muse": {"format": "INT4-Q4_K", "context": "131K", "tps": 313, "hourly": 0.32, "per_million": 0.28,
+               "sustained": [295, 327], "edits": 414},
+      "qwen": {"format": "UD-Q3_K_XL", "context": "65K", "tps": 324, "hourly": 0.32, "per_million": 0.27,
+               "sustained": [323, 353]}
+    }
+  ]
+}

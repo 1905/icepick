@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+contact_links:
+  # GitHub needs a full address here. It has to name the repository that this file is in.
+  - name: Report a security vulnerability
+    url: https://github.com/1905/icepick/security/advisories/new
+    about: Please report it privately here, not in a public issue.

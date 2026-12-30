@@ -1,0 +1,46 @@
+// What Windows shows for our programs: the icon, and the name and version in the properties. crates/{app,cli}/build.rs give the values.
+#include <winver.h>
+#define QUOTED(word) #word
+#define TEXT(word) QUOTED(word)
+#ifdef DEV_EDITION
+#define NAME "Icepick Dev"
+#define TERMINAL "Icepick Dev for the terminal"
+#else
+#define NAME "Icepick"
+#define TERMINAL "Icepick for the terminal"
+#endif
+#ifdef WINDOW
+// The start menu and the task manager show it.
+#define TITLE NAME
+#define FILENAME "icepick-app.exe"
+#else
+#define TITLE TERMINAL
+#define FILENAME "icepick.exe"
+#endif
+1 ICON "../icon/icepick.ico"
+1 VERSIONINFO
+FILEVERSION NUMBERS
+PRODUCTVERSION NUMBERS
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Icepick"
+      VALUE "FileDescription", TITLE
+      VALUE "FileVersion", TEXT(VERSION)
+      VALUE "InternalName", FILENAME
+      VALUE "OriginalFilename", FILENAME
+      VALUE "ProductName", NAME
+      VALUE "ProductVersion", TEXT(VERSION)
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

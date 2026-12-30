@@ -1,0 +1,420 @@
+<main>
+<section id="top" aria-label="Icepick">
+  {{TEST}}
+  <header>
+    {{BRAND}}
+    <nav aria-label="Main">
+      <a class="wide" href="#app">App</a>
+      <a class="primary" href="#download">Download</a>
+      <a class="wide" href="#benchmarks">Speed</a>
+      <a class="wide" href="#privacy">Privacy</a>
+      <a class="wide" href="#providers">Pricing</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 5h20M2 12h20M2 19h20"/></svg></summary>
+        <div><a href="#app">App</a><a href="#benchmarks">Speed</a>
+          <a href="#privacy">Privacy</a><a href="#providers">Pricing</a></div>
+      </details>
+    </nav>
+  </header>
+  <h1><span class="sr">Your private LLM.</span>
+    <svg class="your" viewBox="0 0 324 100" aria-hidden="true">
+      <g transform="translate(14 0) skewX(-8)">
+<path transform="translate(0)" d="M0 0H28L38 34L49 0H76L51 61V100H25V61Z"/>
+<path transform="translate(80)" d="M0 16L16 0H72V84L56 100H0ZM26 22V78H46V22Z"/>
+<path transform="translate(159)" d="M0 0H26V78H45V0H71V84L55 100H0Z"/>
+<path transform="translate(237)" d="M0 0H59L70 11V50L60 60L73 100H45L35 65H26V100H0ZM26 21V45H44V21Z"/>
+</g>
+    </svg>
+    <svg class="private" viewBox="0 0 769 100" aria-hidden="true">
+      <g transform="translate(14 0) skewX(-8)">
+<path transform="translate(0)" d="M0 0H58L69 11V56L58 67H26V100H0ZM26 22V46H43V22Z"/>
+<path transform="translate(76)" d="M0 0H59L70 11V50L60 60L73 100H45L35 65H26V100H0ZM26 21V45H44V21Z"/>
+<path transform="translate(155)" d="M0 0H26V100H0Z"/>
+<path transform="translate(188)" d="M0 0H27L38 70L49 0H76L55 100H21Z"/>
+<path transform="translate(257)" d="M0 100L21 0H56L77 100H50L48 84H29L26 100ZM32 63H45L39 25Z"/>
+<path transform="translate(332)" d="M0 0H68V23H47V100H21V23H0Z"/>
+<path transform="translate(405)" d="M0 0H64V22H26V40H58V60H26V78H64V100H0Z"/>
+<path transform="translate(501)" d="M0 0H26V77H59V100H0Z"/>
+<path transform="translate(567)" d="M0 0H26V77H59V100H0Z"/>
+<path transform="translate(633)" d="M0 0H31L45 50L59 0H90V100H66V46L53 90H37L24 46V100H0Z"/>
+<path transform="translate(730)" d="M0 76H25V100H0Z"/></g>
+    </svg>
+  </h1>
+  <div class="scene" aria-hidden="true">
+    <div class="field">
+      <canvas></canvas>
+      {{LOADER}}
+    </div>
+    <div class="callout axis">Refusal direction
+      <svg viewBox="0 0 100 28"><path d="M0 1h70l23 23"/><circle cx="96" cy="27" r="3"/></svg>
+    </div>
+    <div class="callout weights">
+      <svg viewBox="0 0 100 28"><path d="M7 5l22 22h71"/><circle cx="4" cy="2" r="3"/></svg>
+      Model weights
+    </div>
+  </div>
+  <label class="switch" for="abliterate">
+    <input type="checkbox" role="switch" id="abliterate" autocomplete="off">
+    Abliterate
+  </label>
+  <div class="hero-actions">
+    <p class="product">Free desktop app and CLI for macOS, Windows and Linux.
+      <span>Run uncensored Muse and Qwen4 on rented NVIDIA GPUs from {{LIUM_3090}}/hr
+        over an encrypted SSH tunnel. No prompt logs.</span></p>
+    <a class="download" data-get href="{{GET}}">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V16M5 9L12 16L19 9M3 15V21H21V15"/></svg>
+      Download <span class="systems">{{SYSTEMS}}</span>
+    </a>
+  </div>
+</section>
+
+<section class="band" id="app" aria-labelledby="app-title">
+  <h2 class="rail" id="app-title">{{TITLE:Desktop and CLI}}</h2>
+  <div class="pair windows">
+    <figure>
+      <a href="{{CHOOSE}}" class="frame offers">
+        <picture>{{NARROW_AVIF}}{{CHOOSE_AVIF}}
+          <img src="{{CHOOSE}}" width="1680" height="1120" loading="lazy" decoding="async"
+            alt="Icepick recommends an RTX 3090 on Vast in Sweden at $0.22/hr for Qwen4-35B-A3B. Start GPU is ready.">
+        </picture>
+      </a>
+      <figcaption class="transcript">
+        <h3>Choose a GPU</h3>
+        <div>Connect a provider<code>icepick connect lium</code></div>
+        <div>Compare offers<code>icepick offers</code></div>
+        <div>Start the GPU<code>icepick up --effort high</code></div>
+      </figcaption>
+    </figure>
+    <figure>
+      <a href="{{MAC}}" class="frame session">
+        <picture>{{NARROW_READY_AVIF}}{{MAC_AVIF}}
+          <img src="{{MAC}}" width="1680" height="1120" loading="lazy" decoding="async"
+            alt="Qwen4-35B-A3B writing at 547 tok/s on an RTX 5090 in South Korea, with Open in OpenCode and Stop GPU controls.">
+        </picture>
+      </a>
+      <figcaption class="transcript">
+        <h3>Manage a live session</h3>
+        <div>Check spend and time<code>icepick status</code></div>
+        <div>Read session events<code>icepick log</code></div>
+        <div>Stop the GPU<code>icepick down</code></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="download" aria-labelledby="download-title">
+  <div class="rail">
+    <h2 id="download-title">{{TITLE:Download}}</h2>
+    <span class="version">{{VERSION}}</span>
+  </div>
+  <div class="platforms bundle" role="group" aria-labelledby="bundle-title">
+    <h3 id="bundle-title">Desktop + CLI</h3>
+    {{DOWNLOADS}}
+  </div>
+  <div class="install" role="group" aria-labelledby="mac-title">
+    <h3 id="mac-title">macOS desktop</h3>
+    <div>{{MAC_COMMANDS}}</div>
+  </div>
+  <div class="install standalone" role="group" aria-labelledby="standalone-title">
+    <h3 id="standalone-title">CLI only</h3>
+    <div>
+      {{CLI_COMMANDS}}
+      <p class="fine">On a headless server, run <code>icepick serve</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="agents" aria-labelledby="agents-title">
+  <h2 class="rail" id="agents-title">{{TITLE:Connect}}</h2>
+  <div class="pair tools">
+    <div>
+      <h3>OpenCode</h3>
+      <p>Click <strong>Start GPU</strong>, then <strong>Open in OpenCode</strong>. Pick Icepick in <code>/models</code>
+        (or run <code>icepick opencode setup</code>).</p>
+      <p>Change reasoning effort with <kbd>Ctrl+T</kbd> or a model suffix:</p>
+      <dl class="efforts">
+        <div><dt>Muse</dt><dd>#low #medium #high #xhigh</dd></div>
+        <div><dt>Qwen4</dt><dd>#off #low #high #xhigh</dd></div>
+      </dl>
+      <h3>Local OpenAI-compatible API</h3>
+      <p>Use this URL and your Icepick API key. Claude Code needs an adapter.</p>
+      <div class="local-api"><code>http://127.0.0.1:8933/v1</code></div>
+    </div>
+    <section class="instrument" id="vision" aria-labelledby="vision-title">
+      <div class="scores">
+        <h3 id="vision-title">
+          <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 10V1H10M30 1H39V10M39 22V31H30M10 31H1V22M6 25V6H34V25Z"/>
+            <path d="M6 23 14 15 18 19 25 12 34 21V25H6Z" fill="currentColor"/>
+            <circle cx="13" cy="11" r="2" fill="#a282ff" stroke="none"/>
+          </svg>
+          Native image input
+        </h3>
+        <p>Paste a screenshot into OpenCode or let your agent open an image file.
+          Icepick resizes large images locally and reuses them on follow-ups.</p>
+        <div class="score">Muse <b>13/14</b></div>
+        <div class="score">Qwen4 <b>13/14</b></div>
+        <p class="fine">14 test screenshots: code errors, layouts, tables and charts, including 4K.</p>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="band deck" id="benchmarks" aria-labelledby="benchmarks-title">
+  <div class="rail">
+    <h2 id="benchmarks-title"><span class="sr">RTX 5090 benchmarks</span>
+      <svg aria-hidden="true" viewBox="0 0 586 100" fill="currentColor" fill-rule="evenodd">
+        <g transform="translate(14 0) skewX(-8)">
+          <path d="M0 0H59L70 11V50L60 60L73 100H45L35 65H26V100H0ZM26 21V45H44V21Z"/>
+          <path transform="translate(77)" d="M0 0H68V23H47V100H21V23H0Z"/>
+          <path transform="translate(146)" d="M0 0H29L40 29L52 0H80L57 48L82 100H52L40 69L28 100H0L24 48Z"/>
+          <path transform="translate(260)" d="M0 0H69V22H25V38H60L71 49V87L58 100H0V78H45V59H0Z"/>
+          <path id="zero" transform="translate(339)" d="M0 16L16 0H72V84L56 100H0ZM26 22V78H46V22Z"/>
+          <path transform="translate(419)" d="M0 14L14 0H72V86L58 100H2V78H46V62H10L0 52ZM26 21V41H46V21Z"/>
+          <use href="#zero" x="160"/>
+        </g>
+      </svg>
+    </h2>
+    <div class="chooser models" role="radiogroup" aria-label="Model benchmark">
+      <input class="sr" type="radio" name="model" id="muse" value="muse" aria-controls="results work race" checked>
+      <label for="muse">Muse Glimmer 1.5 <span>30B Unbound</span></label>
+      <input class="sr" type="radio" name="model" id="qwen" value="qwen" aria-controls="results work race">
+      <label for="qwen">Qwen4 35B-A3B <span>Heretic v3</span></label>
+    </div>
+  </div>
+  <div class="readings" id="results" aria-live="polite" aria-atomic="true">
+    <h3>Python generation</h3>
+    <div class="meters" role="group" aria-label="Generation speed in tokens per second">
+      <div class="gauge">
+        <div class="readout">Icepick
+          <span class="factor"><span class="q">{{QWEN_FACTOR}}</span><span class="m">{{MUSE_FACTOR}}</span></span>
+          <div class="rate"><b class="q">{{QWEN_APP}}</b><b class="m">{{MUSE_APP}}</b> tok/s</div>
+        </div>
+        <div class="track"><div></div></div>
+      </div>
+      <div class="gauge baseline">
+        <div class="readout">Default llama.cpp
+          <div class="rate"><b class="q">{{QWEN_BASE}}</b><b class="m">{{MUSE_BASE}}</b> tok/s</div>
+        </div>
+        <div class="track"><div></div></div>
+      </div>
+    </div>
+    <dl class="metrics">
+      <div><dt>25K prompt read</dt><dd><span class="q">{{QWEN_READ}}</span><span class="m">{{MUSE_READ}}</span> tok/s</dd></div>
+      <div><dt>Refusals</dt><dd><span class="q">2/208</span><span class="m">0/64</span></dd></div>
+      <div><dt>First token on follow-up</dt><dd>
+        <span class="m">{{MUSE_FOLLOW}} ms</span><span class="q">{{QWEN_FOLLOW}} ms</span></dd></div>
+    </dl>
+  </div>
+  <details id="speed">
+    <summary><span>All 7 workloads<span id="playback" hidden> and Python simulation</span></span></summary>
+    <div id="work">
+      <table>
+        <thead><tr><th scope="col">RTX 5090</th><th scope="col">Icepick</th>
+          <th scope="col">Default llama.cpp</th><th scope="col">Speedup</th></tr></thead>
+        <tbody>{{WORKLOADS}}</tbody>
+      </table>
+      <p class="fine">Measured December 26, 2026 across two alternating rounds on identical weights against llama.cpp
+        <code>0376b39f9</code>. Speedups use unrounded rates; prompt tok/s and follow-up latency come from separate tests.</p>
+    </div>
+    <div id="race" hidden>
+      <h3>900-token Python simulation at measured speeds</h3>
+      <div class="pair">{{PANES}}</div>
+    </div>
+  </details>
+  <details>
+    <summary>How Icepick runs faster</summary>
+    <dl class="pair engine">
+      <div><dt>Fewer GPU operations</dt>
+        <dd>Icepick merges Qwen4 GPU kernels from 2,529 to 890 per step,
+          and uses DFlash-2 speculative drafting checked by the full model.</dd></div>
+      <div><dt>Parallel weight downloads</dt>
+        <dd>Downloads weights in 256 MiB chunks over 16 to 32 parallel streams.
+          An RTX 5090 on 10 Gbit/s downloaded 37.1 GB of Qwen4 files in 43 seconds.</dd></div>
+    </dl>
+  </details>
+</section>
+
+<section class="band" id="hardware" aria-labelledby="hardware-title">
+  <div class="rail">
+    <h2 id="hardware-title">{{TITLE:Compare GPUs}}</h2>
+    <div class="chooser" role="radiogroup" aria-label="Hardware model" hidden>
+      <input class="sr" type="radio" name="compare" id="compare-muse" value="muse" checked>
+      <label for="compare-muse">Muse</label>
+      <input class="sr" type="radio" name="compare" id="compare-qwen" value="qwen">
+      <label for="compare-qwen">Qwen4</label>
+    </div>
+  </div>
+  <div class="explorer" hidden>
+    <div class="gpus" role="radiogroup" aria-label="Benchmarked GPUs">{{GPU_CHOICES}}</div>
+    <div class="instrument" aria-live="polite" aria-atomic="true">
+      <div>
+        <div class="gauge">
+          <div class="readout"><strong></strong><div class="rate"><b></b> tok/s</div></div>
+          <div class="track"><div></div></div>
+        </div>
+        <div class="gauge baseline">
+          <div class="readout">RTX 5090<div class="rate"><b></b> tok/s</div></div>
+          <div class="track"><div></div></div>
+        </div>
+        <dl class="fit">
+          <div><dt>Format</dt><dd id="format"></dd></div>
+          <div><dt>Max context</dt><dd id="context"></dd></div>
+        </dl>
+        <dl class="pricing">
+          <div><dt>Per 1M output tokens (code)</dt><dd id="million"></dd></div>
+          <div><dt>Observed $/hr</dt><dd id="typical"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="estimate">
+    <p>Muse speeds are Python on the RTX 5090 and mixed code on the other cards. Qwen4 speeds are sustained code on all five.</p>
+    <a class="text-action" href="#price">Estimate your GPU bill
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+    </a>
+  </div>
+  <details>
+    <summary>Full specs for all 5 GPUs</summary>
+    <table class="matrix" aria-label="NVIDIA GPU compatibility and measured output costs">
+      <thead><tr>
+        <th scope="col">NVIDIA GPU</th><th scope="col">VRAM</th><th scope="col">Observed $/hr</th>
+        <th scope="col">Muse auto-fit</th><th scope="col">tok/s<br>$/1M tok</th>
+        <th scope="col">Qwen4 auto-fit</th><th scope="col">tok/s<br>$/1M tok</th>
+      </tr></thead>
+      {{MATRIX}}
+    </table>
+    <p class="fine">Tested {{MEASURED}}. Icepick picks the engine image, format and context limit automatically.
+      Qwen4 RTX 5090 cost uses {{CODE}} tok/s sustained code ({{PAIRED}} tok/s on the paired Python test).</p>
+  </details>
+</section>
+
+<section class="band" id="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">{{TITLE:Privacy}}</h2>
+  <div id="route" aria-hidden="true">
+    <img loading="lazy" decoding="async" src="{{ROUTE}}" alt="" width="1200" height="330">
+    <svg viewBox="0 0 1200 330" fill="none" stroke-linecap="round" stroke-width="3">
+      <path class="outbound" stroke="#6cfcff" pathLength="1000"
+        d="M312 178C385 151 422 85 542 155S740 267 822 216Q861 188 895 192"/>
+      <path class="inbound" stroke="#a282ff" pathLength="1000"
+        d="M312 198C385 225 422 291 542 221S740 109 822 160Q861 188 895 184"/>
+      <path class="delta" stroke="#f4f7ff" pathLength="1000" d="M312 188H895"/>
+      <path class="load" stroke="#6cfcff" pathLength="100" d="M1013 57V180M1042 52V166"/>
+    </svg>
+    <span class="gate">Hugging Face <b>SHA-256</b></span>
+  </div>
+  <dl class="connection">
+    <div>
+      <dt>Your machine</dt>
+      <dd>Icepick generates a fresh Ed25519 key each session. The private key stays on your computer.
+        No telemetry. <a href="#sent">Does Icepick phone home?</a></dd>
+    </div>
+    <div>
+      <dt>SSH tunnel</dt>
+      <dd>Prompts go straight to your GPU and replies come straight back. Follow-ups send only what changed.
+        An optional SOCKS5 VPN exits through the GPU.</dd>
+    </div>
+    <div>
+      <dt>Rented GPU</dt>
+      <dd>No prompt or reply logs. The rental host could still read RAM while the model runs, so choose a host you trust.
+        Stopping the GPU deletes the pod and weights.</dd>
+    </div>
+  </dl>
+  <div class="weights-list">
+    <div>
+      <h3>Verified weights</h3>
+      <p>Icepick pins each Hugging Face commit and checks every file before loading.</p>
+    </div>
+    <div class="commits">
+      <a href="https://huggingface.co/the1905/Muse-Glimmer-1.5-30B-Unbound-NVFP4-GGUF/tree/2d3cfc0ae4df23787f2441e420ae52ee617049cb">
+        <span>Muse · Blackwell NVFP4</span><b>2d3cfc0a</b></a>
+      <a href="https://huggingface.co/nokeepai/Muse-Glimmer-1.5-30B-Unbound-GGUF/tree/219744f11c812a6c6db5e3afa82ae05d25859f98">
+        <span>Muse · Ampere &amp; Ada INT4</span><b>219744f1</b></a>
+      <a href="https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/tree/a31d2884817f3a887bf3df014d9ac4106a287b18">
+        <span>Qwen4 · Heretic v3</span><b>a31d2884</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="providers" aria-labelledby="providers-title">
+  <h2 class="rail" id="providers-title">{{TITLE:Pricing}}</h2>
+  <table class="clouds" aria-label="GPU cloud compatibility">
+    <thead><tr>
+      <th scope="col">Cloud account</th><th scope="col">Payment methods</th><th scope="col">Notes</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="https://lium.io/register?ref=LIUM-0ACHKZFB" rel="sponsored noopener">Lium
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path id="external" d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/>
+          </svg></a></th>
+        <td>USDT, TAO or card</td>
+        <td>Card adds 3%. Referral link.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://cloud.vast.ai/">Vast
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#external"/></svg></a></th>
+        <td>Crypto or card</td>
+        <td>Check host download fees.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="https://www.runpod.io/">RunPod
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#external"/></svg></a></th>
+        <td>Crypto or card</td>
+        <td>
+          <span class="kyc">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22ZM12 9v5m0 2v2"/></svg>
+            KYC for crypto
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="account">Connect your own cloud API key and pay the provider directly.</p>
+  <div id="price">
+    <h3>GPU bill</h3>
+    <div id="calc">
+      <div class="controls" hidden>
+        <div class="hours"><label for="hours">Hours per day</label><output for="hours">4</output></div>
+        <input type="range" min="0" max="24" step=".5" id="hours" value="4">
+        <div class="scale" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+        <fieldset>
+          <legend>GPU and starting rate</legend>
+          <div class="rates">{{RATES}}</div>
+        </fieldset>
+      </div>
+      <noscript>Example with an RTX 5090 on Lium for four hours per day. Enable JavaScript to adjust hours and rates.</noscript>
+      <div class="bill" aria-live="polite" aria-atomic="true">
+        <p class="total"><b>{{MONTHLY}}</b> / month</p>
+        <p><span id="rate">{{LIUM}}</span> per hour for <span id="runtime">120</span> hours</p>
+        <h3>Per million output tokens, writing code</h3>
+        {{COSTS}}
+        <p class="fine" id="rate-note" hidden></p>
+      </div>
+    </div>
+    <p class="fine">Based on a 30-day month, before provider fees. Token costs assume nonstop code output; prose costs more.
+      <a href="#hardware">Compare all 5 GPUs</a></p>
+  </div>
+</section>
+
+<section class="band" id="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title">{{TITLE:Questions}}</h2>
+  <div>{{FAQ}}</div>
+</section>
+<section class="last" aria-label="Get Icepick">
+  <picture><source type="image/avif" srcset="{{ABLITERATED_AVIF}}">
+    <img loading="lazy" decoding="async" width="2400" height="960" src="{{ABLITERATED}}" alt="">
+  </picture>
+  <h2>{{TITLE:Get Icepick}}</h2>
+  <a class="download" data-get href="{{GET}}">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V16M5 9L12 16L19 9M3 15V21H21V15"/></svg>
+    Download <span class="systems">{{SYSTEMS}}</span>
+  </a>
+  <a class="text-action" href="#download">All platforms and CLI</a>
+</section>
+</main>
+<footer>
+  <a href="#top" aria-label="Icepick, back to top">{{BRAND}}</a>
+  <div><a href="#app">App</a><a href="#download">Download</a><a href="#privacy">Privacy</a></div>
+</footer>

@@ -1,0 +1,152 @@
+{
+  "id": "muse-q4",
+  "file": "Muse-Glimmer-1.5-30B-Unbound-INT4-Q4_K.gguf",
+  "sha256": "84a4226172ec421ce4cfe0ae982df59ca85b0378e6aef58868a2a19adda8e04d",
+  "alias": "muse-glimmer-1.5-30b-unbound-q4",
+  "size": 15686273440,
+  "chunk_sha": [
+    "603be274268adc757c2907fa0bd6d46cb719994f399fea9aa1c736286c6255be",
+    "d44bcde148bacfef5c313061b33f98c008376854d5709e239af13959f34626a2",
+    "1201e89892f2c2b5574b8b34fd1ab3a4ce40089b0b893fa022cdcbd644a7070e",
+    "9e55ead0d35a748db315080605a12e7d64e97529e50553a4dba24f5f5300a9c4",
+    "713ece21fd4130839067c7857ce3be14e11eb83c017a194a5535d72f94ca2825",
+    "8abd7026dfe49ceaeb9717f0adf34d6bf6c0414204d022707aac2fcdd2ece452",
+    "939123815d65c37cd091e8de702e414c2a5eba351d79d0144bc0033e10cae267",
+    "9c8d813cb7f185a000a6073740b7d1334fb09ececd78a600a7458135dcd50824",
+    "e4ce575b5a27dc74cbb9f722ff05449ce9351d5132361d273c96af6da327d809",
+    "66743ac05e2ce4ec407945ed49097838c141acca0dc9c261b9c2f1bb02a3cac4",
+    "8627a0f444c0af833fde454c6fa1eaec0ac16c0985e8f9b238f149f08be79f4d",
+    "b3ba84328706e9b32dd23e4312dedb1169701520e980d86c3e7e231fb0a8f4ed",
+    "3ef426d688308c8915fcb3af15c6579959885a64eea2c6d78193a10d7ec77879",
+    "0057312fc90611d8b24d6a268f7c5930242547d08294a4ea2e819f2070e10ff7",
+    "ec3eed133b432fcbd26a47049ab2e4738c0d8d275c3054b6741aca19c3cbde69",
+    "084eaafb083f354b9d270df646df6fbd40bc2af90a3b584f13dd07c06bd1d185",
+    "ff18afc08f4eeab179395138c1a624c3a6d595a28a600e78f12095f7de671297",
+    "e78671f574cfdf501c33cab32eec5b038a06f5f0381c8c3e9781dbc5231240b0",
+    "fe9f9ea4d2bdd50dd1fa3e4764d8bbf3b093ed5e9c70f9dcd79edacabc4e12cf",
+    "36e97f71fae473dbfdb38b1f1c71de4bb60818ed1d3441ea21acf0bbc2d588e5",
+    "1f38b625a83e117970db54b52104f39818bcaf1499defbb119c50419304ec305",
+    "78c0a2c68e47007d3f97c4d1d2bec2c6f82757ef892353e157755731d590a523",
+    "1dd0d5d55d6d0d59914f4cb0b376b58f36debed1699699dc9b3830c09f106030",
+    "453b51378fad0276ac9854cc1a7d778c0b0e025628be1a614713416a4acaf945",
+    "c9601ab3c448036d4da90fb56cdd03193b816c0110351f050611b70e268d0dec",
+    "610a4deacf4a3ed7b732ce98c3cf712313997e77ab6c424e943624ae76264866",
+    "ec03c11675c8b92c8946ee9c304151674cd6725196244c795606732d202ce14e",
+    "33fd920c8ea03578931d6e618ccc7b0ae12411c3c77ba343db4a617607fe178a",
+    "672809218e6c0e32d692ce10981dfdf80893260b8f5689b72d3dfa0fd2e59ae9",
+    "edf3c9fb5404c32e14f1e306ffd3d11ac4251e2d880c5b7ab4c6e340c846f11c",
+    "c9943bd0ce3482e471df7dd0d05c00dc47ace05621cd082b4046766188c5bb79",
+    "9ebc772c1b037bf0dc288df3a990b613e7e6b54a2fa3bacad7167d54657bea31",
+    "96dedc53e7c74b07c6158b734412745f5b9585ee9b557e9f8ad2dfa29ef032b0",
+    "6081939e0eda7fa7378059b3bd8554a487c0c7cead632c4fbb1d04f91ee2dd26",
+    "2c24733fc87d95f5fe1bf19d58bcf25e256920c3e96b2ec2efd75cab753cace6",
+    "3a24b4a19ac4b610e586dc0ff602b7ed5b22eb8d09ad374b19dc29dfd68b807d",
+    "4080d7b0f35e1a6f74ec8903de4b39501249a6d0687af324f64e942a29be6187",
+    "8089ac2fe43c5220b66e4dca52ce678922dd1933038b8cbf1f3d93f2412f4d74",
+    "26fba79cec8e670775462459454592c40929ddd299d02a6374d9d219a6e2fb0f",
+    "94cdac7b9ed5775c0a9ff84199b750332e0676b35e6777a9fa606e16cf25af9a",
+    "34918af89717b22577a0c5da733961c878360f5f9bf01f7af6e10502c0b86f11",
+    "fba4291f15b3c100cca560b4ef466f82a5bd500948c73fe28ca9ab0108488420",
+    "fe2ea3725872c5ab8e92455f832d7c5544a2d58385c642d3c37cc89e5e2b949f",
+    "d5f49e27330451a0feb01f2435a9209f0c7c2081b8bcd59c923e25253064eb3f",
+    "55d419c903dcec66414b8837c4981120ca165d738ffc4da8361ef3c75402adb8",
+    "b479f7ab8eb77a2224adf213c994116379ef43c934da6b948a6dd63e0179b2ba",
+    "82a08df6170c981efbe88480a73fbaae2e793fc9ce112e51b9cb6d9dc7f103e6",
+    "242d63763ebf9f2801e5b5044af33e07802384a8e0c2aae962093e1a47e34e38",
+    "165ea9c46a5cf6929f2afada519ad4b53e70e67f6116038ad06bd34215478f76",
+    "0abff404e484a99a0d671cf701c00c29b5115fb1101ec2b8f669db4e2e538ea3",
+    "01e1dbae03c674e822a6f6892418fabb370ae577d8580185cf5f9e984df1a7ed",
+    "bdede0967fcf1a0c00597b3d927ee01c36fd490447562065183a1bfbeb3562e6",
+    "e944b1ec4e0c996123ce07ddbae8675f82e7c6d540a82df6704c61667bdd69e0",
+    "eff2473fecced303fa6dba722a15fde9c5970a5e627b86f3d86b2cbb905cbccd",
+    "9ef39727d22efa7755a394cc19edba391d8254e8c52fb933e59e484e4031b2ca",
+    "aaebc6f891739924b9ebb75ed90cfe61efaaca7867b12f6830a0bfeaf50a0550",
+    "0c93fa80f0cdf5bcd2fa3e4320ef8a47875a24524ae932f4639312a394bdaf9b",
+    "d3c269e08fcb7e85796d05bc571e7168d100612e1dcb72744570d4c92452e43d",
+    "3072707934516fcf1eccb85db7326dddc4a82fd8e2b310c04727e0c60cd08fba"
+  ],
+  "extra_files": [
+    {
+      "file": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
+      "size": 1883980192,
+      "chunk_sha": [
+        "103b267a66acbf2e767b679c686533e1ef72a35c0823936f4a54bde5126615cc",
+        "9ff21c77938b851ec6df6d99368c34ed6523359f3f4b7d64e2466b8b520f2b87",
+        "c1695a9adcd697f8aa1b463dc5e3ddd9863e9f4157a6fad5ad9a7edd496ff960",
+        "d2e5abfcde82e12c7f57a3ff79f19ce3ade400bbf1a9e6e5618982f142826009",
+        "af0fb47d739a7ca47be0fd440499dfc820edf16776bf43d8337c830f79ae3e51",
+        "e838eb5c27f978536b53fb638b0be444debb30d3013fc674287e7686973dd4ba",
+        "a7166bf91c0006131254f2ebc3dcf09c40a3cdbad0b9f47795a41ebeabed0fe9",
+        "2681a2f419f8b06b3037834ce04f366c9aceeef38f2fb6380e7ed81172fe5080"
+      ]
+    },
+    {
+      "file": "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+      "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
+      "size": 1664293760,
+      "chunk_sha": [
+        "332596fad1061c50041ac74e33c61f2477e6c8dc9efa99880a8984dffeb7f958",
+        "2ec2230ff3f1b036e82cf847fa9b234fccaaa6817d9a201f2ba558ce15a1ee9b",
+        "205166c62f8ebdc35fd220666b253d437c3235ba45f56b9df16edf507d5b5065",
+        "11ae8ff3a44981f9d47d4e3eadc2c52ff071c118a7ef01ab250bf36c1ee1388e",
+        "dac04efc06b6c043cf6f194b8547a50c75e460df20295890d5638bfa9a1160a8",
+        "4d000fa298df076d165bdcd4f7400891f3546b557175cab99e9b7fa70a92159e",
+        "dcc8bdf166475bc24e19d76654c91f1eb715952a7f743cfe54faccd6004f98e8"
+      ]
+    }
+  ],
+  "repo": "nokeepai/Muse-Glimmer-1.5-30B-Unbound-GGUF",
+  "revision": "219744f11c812a6c6db5e3afa82ae05d25859f98",
+  "name": "Muse-Glimmer-1.5-30B-Unbound by nokeep",
+  "quant": "INT4-Q4_K",
+  "local": false,
+  "gpu": true,
+  "draft": {
+    "file": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "args": [
+      "--spec-type",
+      "draft-dflash2,ngram-mod",
+      "--spec-draft-n-max",
+      "15",
+      "--spec-draft-n-base",
+      "7",
+      "--spec-draft-sampling",
+      "probabilistic",
+      "--spec-ngram-mod-n-match",
+      "24",
+      "--spec-ngram-mod-n-min",
+      "48",
+      "--spec-ngram-mod-n-max",
+      "64"
+    ],
+    "vram_mib": 1536
+  },
+  "pictures": {
+    "file": "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+    "args": [
+      "--image-max-tokens",
+      "2048"
+    ],
+    "vram_mib": 400
+  },
+  "template_guards_input": true,
+  "env": {
+    "ICEPICK_ON": "q4-int8,look-i8"
+  },
+  "effort": "low",
+  "ctx": 131072,
+  "max_ctx": 262144,
+  "max_answer": 16384,
+  "warmup": [
+    {
+      "file": "warmup-muse.gguf",
+      "size": 1641584480
+    },
+    {
+      "file": "warmup-muse-draft.gguf",
+      "size": 1665075808
+    }
+  ],
+  "credit_url": "https://nokeep.ai"
+}

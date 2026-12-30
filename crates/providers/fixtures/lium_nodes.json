@@ -1,0 +1,429 @@
+[
+ {
+  "id": "068bd9d5-7700-4efc-9cc4-ea37883ca361",
+  "machine_name": "NVIDIA GeForce RTX 5090",
+  "price_per_gpu": 0.68,
+  "spot_price_per_gpu": null,
+  "intro_price_per_gpu": null,
+  "tier": "secure",
+  "spot_offer_only": false,
+  "gpu_count": 1,
+  "available_gpu_count": 1,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 4314.59864355014,
+  "disk_health_ok": true,
+  "free_port_count": 100,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": 96.28,
+  "reliability_score": 96.5,
+  "node_reliability_new": false,
+  "scheduled_notice": {
+   "starting_at": "2026-12-26T15:00:00Z",
+   "expiring_at": "2026-12-26T23:00:00Z",
+   "permanent_removal": false
+  },
+  "removal_at": null,
+  "max_cuda_version": 13.1,
+  "location": {
+   "country": "United States",
+   "country_code": "US",
+   "region": "TX",
+   "region_name": "Texas",
+   "world_part": "North America"
+  },
+  "specs": {
+   "gpu": {
+    "count": 1,
+    "driver": "595.112.07",
+    "cuda_driver": 13020,
+    "details": [
+     {
+      "name": "NVIDIA GeForce RTX 5090",
+      "capacity": 32607
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 1599902620
+   },
+   "machine_arch": "x86_64"
+  }
+ },
+ {
+  "id": "58395851-c415-43e5-8717-c53a34f398cd",
+  "machine_name": "NVIDIA GeForce RTX 5090",
+  "price_per_gpu": 0.55,
+  "spot_price_per_gpu": 0.5,
+  "intro_price_per_gpu": null,
+  "tier": "secure",
+  "spot_offer_only": false,
+  "gpu_count": 1,
+  "available_gpu_count": 1,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 2146.381481130824,
+  "disk_health_ok": true,
+  "free_port_count": 100,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": 98.67,
+  "reliability_score": 98.5,
+  "node_reliability_new": false,
+  "scheduled_notice": null,
+  "removal_at": null,
+  "max_cuda_version": 13.1,
+  "location": {
+   "country": "South Korea",
+   "country_code": "KR",
+   "region": "41",
+   "region_name": "Gyeonggi-do",
+   "world_part": "Asia"
+  },
+  "specs": {
+   "gpu": {
+    "count": 1,
+    "driver": "595.112.07",
+    "cuda_driver": 13020,
+    "details": [
+     {
+      "name": "NVIDIA GeForce RTX 5090",
+      "capacity": 32607
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 1187138420
+   },
+   "machine_arch": "x86_64"
+  }
+ },
+ {
+  "id": "7d9b4369-8a6b-4e7c-aa0a-101d8cb74b6b",
+  "machine_name": "NVIDIA RTX PRO 5000 Blackwell",
+  "price_per_gpu": 0.72,
+  "spot_price_per_gpu": null,
+  "intro_price_per_gpu": null,
+  "tier": "spot",
+  "spot_offer_only": false,
+  "gpu_count": 1,
+  "available_gpu_count": 1,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 2125.19440066125,
+  "disk_health_ok": true,
+  "free_port_count": 50,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": null,
+  "reliability_score": 96.5,
+  "node_reliability_new": true,
+  "scheduled_notice": null,
+  "removal_at": null,
+  "max_cuda_version": 13.1,
+  "location": {
+   "country": "United States",
+   "country_code": "US",
+   "region": "TX",
+   "region_name": "Texas",
+   "world_part": "North America"
+  },
+  "specs": {
+   "gpu": {
+    "count": 1,
+    "driver": "595.112.07",
+    "cuda_driver": 13020,
+    "details": [
+     {
+      "name": "NVIDIA RTX PRO 5000 Blackwell",
+      "capacity": 48935
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 3560963004
+   },
+   "machine_arch": "x86_64"
+  }
+ },
+ {
+  "id": "3244c164-6f92-4f65-bcee-8853b064b676",
+  "machine_name": "NVIDIA B300 SXM6 AC",
+  "price_per_gpu": 7.5,
+  "spot_price_per_gpu": null,
+  "intro_price_per_gpu": null,
+  "tier": "flex",
+  "spot_offer_only": false,
+  "gpu_count": 8,
+  "available_gpu_count": 8,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 3934.858671138797,
+  "disk_health_ok": true,
+  "free_port_count": 201,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": null,
+  "reliability_score": 95.4,
+  "node_reliability_new": false,
+  "scheduled_notice": null,
+  "removal_at": null,
+  "max_cuda_version": 13.0,
+  "location": {
+   "country": "India",
+   "country_code": "IN",
+   "region": "TG",
+   "region_name": "Telangana",
+   "world_part": "Asia"
+  },
+  "specs": {
+   "gpu": {
+    "count": 8,
+    "driver": "580.178.04",
+    "cuda_driver": 13000,
+    "details": [
+     {
+      "name": "NVIDIA B300 SXM6 AC",
+      "capacity": 275040
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 4145318857
+   },
+   "machine_arch": "x86_64"
+  }
+ },
+ {
+  "id": "52a853ca-5efb-438f-a18b-842ce8fcfd6a",
+  "machine_name": "NVIDIA GB10",
+  "price_per_gpu": 0.5,
+  "spot_price_per_gpu": 0.45,
+  "intro_price_per_gpu": 0.2,
+  "tier": "secure",
+  "spot_offer_only": false,
+  "gpu_count": 1,
+  "available_gpu_count": 1,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 804.8853271950082,
+  "disk_health_ok": true,
+  "free_port_count": 100,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": 85.59,
+  "reliability_score": 99.4,
+  "node_reliability_new": false,
+  "scheduled_notice": null,
+  "removal_at": null,
+  "max_cuda_version": 13.1,
+  "location": {
+   "country": "United States",
+   "country_code": "US",
+   "region": "WA",
+   "region_name": "Washington",
+   "world_part": "North America"
+  },
+  "specs": {
+   "gpu": {
+    "count": 1,
+    "driver": "620.73.04",
+    "cuda_driver": 13050,
+    "details": [
+     {
+      "name": "NVIDIA GB10",
+      "capacity": 126756
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 835373588
+   },
+   "machine_arch": "aarch64"
+  }
+ },
+ {
+  "id": "126a3771-6883-4c40-8258-adbcc1ffbc8e",
+  "machine_name": "NVIDIA GeForce RTX 5090",
+  "price_per_gpu": 0.9,
+  "spot_price_per_gpu": 0.3,
+  "intro_price_per_gpu": null,
+  "tier": "secure",
+  "spot_offer_only": true,
+  "gpu_count": 1,
+  "available_gpu_count": 0,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 774.4927867238466,
+  "disk_health_ok": true,
+  "free_port_count": 72,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": 99.16,
+  "reliability_score": 99.7,
+  "node_reliability_new": false,
+  "scheduled_notice": null,
+  "removal_at": null,
+  "max_cuda_version": 13.1,
+  "location": {
+   "country": "Ukraine",
+   "country_code": "UA",
+   "region": "12",
+   "region_name": "Dnipropetrovsk Oblast",
+   "world_part": "Europe"
+  },
+  "specs": {
+   "gpu": {
+    "count": 1,
+    "driver": "610.57.04",
+    "cuda_driver": 13030,
+    "details": [
+     {
+      "name": "NVIDIA GeForce RTX 5090",
+      "capacity": 32607
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 186043112
+   },
+   "machine_arch": "x86_64"
+  }
+ },
+ {
+  "id": "eaeb07cd-d16a-4af3-bf13-7fecfcc3233e",
+  "machine_name": "NVIDIA GeForce RTX 5090",
+  "price_per_gpu": 0.58,
+  "spot_price_per_gpu": null,
+  "intro_price_per_gpu": null,
+  "tier": "secure",
+  "spot_offer_only": false,
+  "gpu_count": 1,
+  "available_gpu_count": 1,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 299.99744719088903,
+  "disk_health_ok": true,
+  "free_port_count": 20,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": 98.86,
+  "reliability_score": 96.8,
+  "node_reliability_new": false,
+  "scheduled_notice": null,
+  "removal_at": null,
+  "max_cuda_version": 13.1,
+  "location": {
+   "country": "Ukraine",
+   "country_code": "UA",
+   "region": "12",
+   "region_name": "Dnipropetrovsk Oblast",
+   "world_part": "Europe"
+  },
+  "specs": {
+   "gpu": {
+    "count": 1,
+    "driver": "595.99.02",
+    "cuda_driver": 13020,
+    "details": [
+     {
+      "name": "NVIDIA GeForce RTX 5090",
+      "capacity": 32607
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 721431980
+   },
+   "machine_arch": "x86_64"
+  }
+ },
+ {
+  "id": "6306ac4c-0f80-4bb7-92f0-b9fdc29af4f3",
+  "machine_name": "NVIDIA A100 80GB PCIe",
+  "price_per_gpu": 0.6,
+  "spot_price_per_gpu": null,
+  "intro_price_per_gpu": null,
+  "tier": "secure",
+  "spot_offer_only": false,
+  "gpu_count": 1,
+  "available_gpu_count": 1,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 864.2642868519529,
+  "disk_health_ok": true,
+  "free_port_count": 16,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": 73.22,
+  "reliability_score": 99.1,
+  "node_reliability_new": false,
+  "scheduled_notice": null,
+  "removal_at": null,
+  "max_cuda_version": 13.1,
+  "location": {
+   "country": "Japan",
+   "country_code": "JP",
+   "region": "13",
+   "region_name": "Tokyo",
+   "world_part": "Asia"
+  },
+  "specs": {
+   "gpu": {
+    "count": 1,
+    "driver": "595.112.13",
+    "cuda_driver": 13020,
+    "details": [
+     {
+      "name": "NVIDIA A100 80GB PCIe",
+      "capacity": 81920
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 198581428
+   },
+   "machine_arch": "x86_64"
+  }
+ },
+ {
+  "id": "ff7d8691-137d-4d20-97c6-19f89eaf9ee2",
+  "machine_name": "NVIDIA GeForce RTX 3090",
+  "price_per_gpu": 0.16,
+  "spot_price_per_gpu": null,
+  "intro_price_per_gpu": null,
+  "tier": "secure",
+  "spot_offer_only": false,
+  "gpu_count": 2,
+  "available_gpu_count": 2,
+  "min_gpu_count_for_rental": null,
+  "min_gpu_count_for_ssh_only_rental": null,
+  "effective_download_speed_mbps": 907.3383136650962,
+  "disk_health_ok": true,
+  "free_port_count": 101,
+  "frequent_rent_failures": false,
+  "node_reliability_pct": 98.58,
+  "reliability_score": 98.4,
+  "node_reliability_new": false,
+  "scheduled_notice": null,
+  "removal_at": null,
+  "max_cuda_version": 13.1,
+  "location": {
+   "country": "Canada",
+   "country_code": "CA",
+   "region": "BC",
+   "region_name": "British Columbia",
+   "world_part": "North America"
+  },
+  "specs": {
+   "gpu": {
+    "count": 2,
+    "driver": "620.70.06",
+    "cuda_driver": 13050,
+    "details": [
+     {
+      "name": "NVIDIA GeForce RTX 3090",
+      "capacity": 24576
+     }
+    ]
+   },
+   "hard_disk": {
+    "free": 336031152
+   },
+   "machine_arch": "x86_64"
+  }
+ }
+]

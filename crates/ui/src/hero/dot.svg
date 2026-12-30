@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 12">
+  <defs>
+    <radialGradient id="ice">
+      <stop offset=".16"/><stop offset=".24" stop-opacity=".86"/>
+      <stop offset=".32" stop-opacity=".24"/><stop offset=".56" stop-opacity=".07"/>
+      <stop offset="1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse fill="url(#ice)" cx="12" cy="6" rx="11" ry="5.5"/>
+</svg>

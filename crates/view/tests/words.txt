@@ -1,0 +1,3088 @@
+All words of Icepick. Made by tests/words.rs, do not edit.
+
+=== checking ===
+word      CHECKING | moving | Dark, Nothing to 1.10, search light, beam 0.00
+place     Checking for running GPUs
+money     – | spent | Unknown
+end       Free | Checking Vast and Lium… | <Plain>
+button    (-Checking…-) | Start
+menu bar  Checking | moving
+menu      Checking for running GPUs
+menu      (-Start GPU-)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Checking for running GPUs
+  Done    [RunPod] | Nothing running
+  Now     [Vast] | Checking…
+  Now     [Lium] | Checking…
+question  Quit | Still checking for running GPUs
+          Still checking Vast and Lium. If you quit now and a GPU is running, it will keep costing money.
+          (Stop and quit) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== checking-known ===
+word      CHECKING | moving | Dawn, Half to 1.10, search light, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | so far | $0.63/hr if still running | ice blue
+end       Free | Checking Lium… | <Plain>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  Checking | moving
+menu      Checking for running GPUs | $1.46 so far · $0.63/hr if still running
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Checking for running GPUs
+  Done    [RunPod] | Nothing running
+  Done    [Vast] | Nothing running
+  Now     [Lium] | Checking…
+question  Stop | Stop the GPU?
+          Icepick is still checking if this GPU is running. If it is, it will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Not now) safe
+question  Quit | GPU may still be running
+          A GPU was running earlier, and Lium hasn't responded yet. If you quit now, it may keep running and cost $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== checking-silent ===
+word      CHECKING | moving | Dark, Nothing to 1.10, search light, beam 0.00
+place     Checking for running GPUs
+money     – | spent | Unknown
+end       Free | Checking Vast… | <Plain>
+button    (-Checking…-) | Start
+menu bar  Checking | moving
+menu      Checking for running GPUs
+menu      (-Start GPU-)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Checking for running GPUs
+  Done    [RunPod] | Nothing running
+  Now     [Vast] | Checking…
+  Wait    [Lium] | No response
+question  Quit | Still checking for running GPUs
+          Still checking Vast. If you quit now and a GPU is running, it will keep costing money.
+          (Stop and quit) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== setup ===
+word      SETUP | still | Dark, Nothing to 1.10, beam 0.00
+place     No GPU running
+end       Connect a provider first | <Plain>
+tag       Uncensored · abliterated
+button    (-Start GPU-) | Start
+menu bar  Setup
+menu      No provider connected
+menu      (-Start GPU-) | Connect a provider first
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Connect a provider
+card      RunPod | Card, Crypto / USDT (KYC) | Not connected <Plain>
+          (Connect)
+card      Vast | Card, Crypto / USDT | Not connected <Plain>
+          (Connect)
+card      Lium | Card, Crypto / USDT | Not connected <Plain>
+          (Connect)
+note      Uncensored · abliterated | Runs Qwen4 Heretic or Muse Glimmer on a private GPU — no refusals.
+
+
+=== off-first ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     RTX 5090 on [Vast], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+end       **$0.45/hr** | Ready in ~3:30 | <Plain>
+tag       Uncensored · abliterated
+button    (Start GPU) | Start | Send(Start(None))
+menu bar  Off
+menu      Off
+menu      (Start GPU) | South Korea · $0.45/hr · ~3:30 start
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (✓ South Korea) | Vast · $0.45/hr · ~3:30 start
+  beside  (Japan) | Lium · $0.50/hr · ~4:00 start
+  beside  (United States) | Lium · $0.50/hr · ~5:20 start
+  beside  (Romania) | Vast · $0.53/hr · ~6:10 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~4:00 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~3:20 start
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Choose a GPU
+filter    Region | All regions | All regions, America, Asia, Europe, Middle East
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     17 offers
+  offer   > South Korea <Best pick> | [Vast] | ~3:30 start, 99.6% uptime | $0.45/hr ~$0.21/1M
+  offer   Japan | [Lium] | ~4:00 start, 99.4% uptime | $0.50/hr ~$0.23/1M
+  offer   United States | [Lium] | ~5:20 start, 98.7% uptime | $0.50/hr ~$0.23/1M
+  offer   Romania | [Vast] | ~6:10 start, 99.2% uptime | $0.53/hr ~$0.25/1M
+  offer   Taiwan | [Vast] | ~4:00 start, 99.5% uptime | $0.56/hr ~$0.26/1M
+  offer   New Jersey, US | [Vast] | ~3:20 start, 99.7% uptime | $0.58/hr ~$0.27/1M
+  offer   Ontario, Canada | [Vast] | ~4:40 start, 98.8% uptime | $0.58/hr ~$0.27/1M
+  offer   Ukraine | [Lium] | ~6:30 start, 97.4% uptime | $0.59/hr ~$0.27/1M
+  offer   Qatar | [Lium] | ~7:10 start, 98.1% uptime | $0.59/hr ~$0.27/1M
+  offer   Netherlands | [Lium] | ~3:20 start, 99.5% uptime | $0.61/hr ~$0.28/1M
+  offer   Indonesia | [Lium] | ~8:20 start, 96.9% uptime | $0.63/hr ~$0.29/1M
+  offer   Romania | [Lium] | ~3:20 start, 99.0% uptime | $0.68/hr ~$0.31/1M
+  offer   Slovakia | [Lium] | ~3:50 start, 99.3% uptime | $0.80/hr ~$0.37/1M
+  (off)   Any region | [RunPod] · !Add funds! | ~3:20 start, 99.9% uptime | $1.39/hr ~$0.64/1M
+  offer   Texas, US <$0.20 download fee> | [Vast] | ~3:20 start, 99.3% uptime | $0.58/hr ~$0.27/1M
+  offer   China <$1.01 download fee> | [Vast] | ~6:40 start, 99.1% uptime | $0.48/hr ~$0.22/1M
+  offer   Thailand <$2.03 download fee> | [Vast] | ~9:40 start, 97.9% uptime | $0.53/hr ~$0.25/1M
+
+
+=== off ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     RTX 5090 on [Vast], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | last session | 2:19:02 on [Lium]
+end       **$0.45/hr** | Ready in ~3:30 | <Plain>
+tag       Uncensored · abliterated
+button    (Start GPU) | Start | Send(Start(None))
+menu bar  Off
+menu      Off | Last session: $1.46 (2:19:02)
+menu      (Start GPU) | South Korea · $0.45/hr · ~3:30 start
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (✓ South Korea) | Vast · $0.45/hr · ~3:30 start
+  beside  (Japan) | Lium · $0.50/hr · ~4:00 start
+  beside  (United States) | Lium · $0.50/hr · ~5:20 start
+  beside  (Romania) | Vast · $0.53/hr · ~6:10 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~4:00 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~3:20 start
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Choose a GPU
+filter    Region | All regions | All regions, America, Asia, Europe, Middle East
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     17 offers
+  offer   > South Korea <Best pick> | [Vast] | ~3:30 start, 99.6% uptime | $0.45/hr ~$0.21/1M
+  offer   Japan | [Lium] | ~4:00 start, 99.4% uptime | $0.50/hr ~$0.23/1M
+  offer   United States | [Lium] | ~5:20 start, 98.7% uptime | $0.50/hr ~$0.23/1M
+  offer   Romania | [Vast] | ~6:10 start, 99.2% uptime | $0.53/hr ~$0.25/1M
+  offer   Taiwan | [Vast] | ~4:00 start, 99.5% uptime | $0.56/hr ~$0.26/1M
+  offer   New Jersey, US | [Vast] | ~3:20 start, 99.7% uptime | $0.58/hr ~$0.27/1M
+  offer   Ontario, Canada | [Vast] | ~4:40 start, 98.8% uptime | $0.58/hr ~$0.27/1M
+  offer   Ukraine | [Lium] | ~6:30 start, 97.4% uptime | $0.59/hr ~$0.27/1M
+  offer   Qatar | [Lium] | ~7:10 start, 98.1% uptime | $0.59/hr ~$0.27/1M
+  offer   Netherlands | [Lium] | ~3:20 start, 99.5% uptime | $0.61/hr ~$0.28/1M
+  offer   Indonesia | [Lium] | ~8:20 start, 96.9% uptime | $0.63/hr ~$0.29/1M
+  offer   Romania | [Lium] | ~3:20 start, 99.0% uptime | $0.68/hr ~$0.31/1M
+  offer   Slovakia | [Lium] | ~3:50 start, 99.3% uptime | $0.80/hr ~$0.37/1M
+  (off)   Any region | [RunPod] · !Add funds! | ~3:20 start, 99.9% uptime | $1.39/hr ~$0.64/1M
+  offer   Texas, US <$0.20 download fee> | [Vast] | ~3:20 start, 99.3% uptime | $0.58/hr ~$0.27/1M
+  offer   China <$1.01 download fee> | [Vast] | ~6:40 start, 99.1% uptime | $0.48/hr ~$0.22/1M
+  offer   Thailand <$2.03 download fee> | [Vast] | ~9:40 start, 97.9% uptime | $0.53/hr ~$0.25/1M
+
+
+=== off-muse ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     RTX 5090 on [Vast], South Korea
+fit       32 GB · NVFP4T · 131K
+money     $1.46 | last session | 2:19:02 on [Lium]
+end       **$0.45/hr** | Ready in ~2:20 | <Plain>
+tag       Uncensored · abliterated
+button    (Start GPU) | Start | Send(Start(None))
+menu bar  Off
+menu      Off | Last session: $1.46 (2:19:02)
+menu      (Start GPU) | South Korea · $0.45/hr · ~2:20 start
+menu      Model
+menu      (Qwen4)
+menu      (✓ Muse)
+menu      (GPU >)
+  beside  (✓ South Korea) | Vast · $0.45/hr · ~2:20 start
+  beside  (Japan) | Lium · $0.50/hr · ~2:40 start
+  beside  (United States) | Lium · $0.50/hr · ~3:20 start
+  beside  (Romania) | Vast · $0.53/hr · ~3:40 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~2:40 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~2:20 start
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Choose a GPU
+filter    Region | All regions | All regions, America, Asia, Europe, Middle East
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     17 offers
+  offer   > South Korea <Best pick> | [Vast] | ~2:20 start, 99.6% uptime | $0.45/hr ~$0.25/1M
+  offer   Japan | [Lium] | ~2:40 start, 99.4% uptime | $0.50/hr ~$0.27/1M
+  offer   United States | [Lium] | ~3:20 start, 98.7% uptime | $0.50/hr ~$0.27/1M
+  offer   Romania | [Vast] | ~3:40 start, 99.2% uptime | $0.53/hr ~$0.29/1M
+  offer   Taiwan | [Vast] | ~2:40 start, 99.5% uptime | $0.56/hr ~$0.31/1M
+  offer   New Jersey, US | [Vast] | ~2:20 start, 99.7% uptime | $0.58/hr ~$0.32/1M
+  offer   Ontario, Canada | [Vast] | ~3:00 start, 98.8% uptime | $0.58/hr ~$0.32/1M
+  offer   Ukraine | [Lium] | ~4:00 start, 97.4% uptime | $0.59/hr ~$0.32/1M
+  offer   Qatar | [Lium] | ~4:20 start, 98.1% uptime | $0.59/hr ~$0.32/1M
+  offer   Netherlands | [Lium] | ~2:20 start, 99.5% uptime | $0.61/hr ~$0.33/1M
+  offer   Indonesia | [Lium] | ~4:50 start, 96.9% uptime | $0.63/hr ~$0.34/1M
+  offer   Romania | [Lium] | ~2:20 start, 99.0% uptime | $0.68/hr ~$0.37/1M
+  offer   Slovakia | [Lium] | ~2:30 start, 99.3% uptime | $0.80/hr ~$0.44/1M
+  (off)   Any region | [RunPod] · !Add funds! | ~2:20 start, 99.9% uptime | $1.39/hr ~$0.76/1M
+  offer   Texas, US <$0.11 download fee> | [Vast] | ~2:20 start, 99.3% uptime | $0.58/hr ~$0.32/1M
+  offer   China <$0.55 download fee> | [Vast] | ~4:00 start, 99.1% uptime | $0.48/hr ~$0.26/1M
+  offer   Thailand <$1.09 download fee> | [Vast] | ~5:40 start, 97.9% uptime | $0.53/hr ~$0.29/1M
+
+
+=== off-asking ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     No GPU running
+money     $1.46 | last session | 2:19:02 on [Lium]
+end       Checking RunPod, Vast and Lium… | <Plain>
+tag       Uncensored · abliterated
+button    (-Start GPU-) | Start
+menu bar  Off
+menu      Off | Last session: $1.46 (2:19:02)
+menu      (-Start GPU-) | Checking RunPod, Vast and Lium…
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Choose a GPU
+filter    Region | All regions | All regions
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     Checking RunPod, Vast and Lium… <Plain>
+empty     Loading GPU offers…
+
+
+=== off-none ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     No GPU running
+money     $1.46 | last session | 2:19:02 on [Lium]
+end       No supported GPU available | <Plain>
+tag       Uncensored · abliterated
+button    (-Start GPU-) | Start
+menu bar  Off
+menu      Off | Last session: $1.46 (2:19:02)
+menu      (-Start GPU-) | No supported GPU available
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Choose a GPU
+filter    Region | All regions | All regions
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     0 offers
+empty     No offers available right now. Check back soon.
+
+
+=== off-trouble ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     RTX 5090 on [Vast], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | last session | 2:19:02 on [Lium]
+end       **$0.45/hr** | Ready in ~3:30 | <Plain>
+tag       Uncensored · abliterated
+button    (Start GPU) | Start | Send(Start(None))
+menu bar  Off
+menu      Off | Last session: $1.46 (2:19:02)
+menu      (Start GPU) | South Korea · $0.45/hr · ~3:30 start
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (✓ South Korea) | Vast · $0.45/hr · ~3:30 start
+  beside  (Romania) | Vast · $0.53/hr · ~6:10 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~4:00 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~3:20 start
+  beside  (Ontario, Canada) | Vast · $0.58/hr · ~4:40 start
+  beside  (Texas, US) | Vast · $0.58/hr · ~3:20 start · $0.20 download fee
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Choose a GPU
+filter    Region | All regions | All regions, America, Asia, Europe
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     8 offers | RunPod rejected the key, Lium didn't respond <Amber>
+  offer   > South Korea <Best pick> | [Vast] | ~3:30 start, 99.6% uptime | $0.45/hr ~$0.21/1M
+  offer   Romania | [Vast] | ~6:10 start, 99.2% uptime | $0.53/hr ~$0.25/1M
+  offer   Taiwan | [Vast] | ~4:00 start, 99.5% uptime | $0.56/hr ~$0.26/1M
+  offer   New Jersey, US | [Vast] | ~3:20 start, 99.7% uptime | $0.58/hr ~$0.27/1M
+  offer   Ontario, Canada | [Vast] | ~4:40 start, 98.8% uptime | $0.58/hr ~$0.27/1M
+  offer   Texas, US <$0.20 download fee> | [Vast] | ~3:20 start, 99.3% uptime | $0.58/hr ~$0.27/1M
+  offer   China <$1.01 download fee> | [Vast] | ~6:40 start, 99.1% uptime | $0.48/hr ~$0.22/1M
+  offer   Thailand <$2.03 download fee> | [Vast] | ~9:40 start, 97.9% uptime | $0.53/hr ~$0.25/1M
+
+
+=== off-unsure ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     RTX 5090 on [Vast], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     – | spent | Unknown
+end       **Lium didn't respond** | A GPU may still be running | <Amber>
+tag       Uncensored · abliterated
+button    (Start GPU) | Start | Ask(Start)
+menu bar  Off
+menu      Lium didn't respond | A GPU may still be running
+menu      (Start GPU…) | South Korea · $0.45/hr · ~3:30 start
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (✓ South Korea) | Vast · $0.45/hr · ~3:30 start
+  beside  (Japan) | Lium · $0.50/hr · ~4:00 start
+  beside  (United States) | Lium · $0.50/hr · ~5:20 start
+  beside  (Romania) | Vast · $0.53/hr · ~6:10 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~4:00 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~3:20 start
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Choose a GPU
+filter    Region | All regions | All regions, America, Asia, Europe, Middle East
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     17 offers
+  offer   > South Korea <Best pick> | [Vast] | ~3:30 start, 99.6% uptime | $0.45/hr ~$0.21/1M
+  offer   Japan | [Lium] | ~4:00 start, 99.4% uptime | $0.50/hr ~$0.23/1M
+  offer   United States | [Lium] | ~5:20 start, 98.7% uptime | $0.50/hr ~$0.23/1M
+  offer   Romania | [Vast] | ~6:10 start, 99.2% uptime | $0.53/hr ~$0.25/1M
+  offer   Taiwan | [Vast] | ~4:00 start, 99.5% uptime | $0.56/hr ~$0.26/1M
+  offer   New Jersey, US | [Vast] | ~3:20 start, 99.7% uptime | $0.58/hr ~$0.27/1M
+  offer   Ontario, Canada | [Vast] | ~4:40 start, 98.8% uptime | $0.58/hr ~$0.27/1M
+  offer   Ukraine | [Lium] | ~6:30 start, 97.4% uptime | $0.59/hr ~$0.27/1M
+  offer   Qatar | [Lium] | ~7:10 start, 98.1% uptime | $0.59/hr ~$0.27/1M
+  offer   Netherlands | [Lium] | ~3:20 start, 99.5% uptime | $0.61/hr ~$0.28/1M
+  offer   Indonesia | [Lium] | ~8:20 start, 96.9% uptime | $0.63/hr ~$0.29/1M
+  offer   Romania | [Lium] | ~3:20 start, 99.0% uptime | $0.68/hr ~$0.31/1M
+  offer   Slovakia | [Lium] | ~3:50 start, 99.3% uptime | $0.80/hr ~$0.37/1M
+  (off)   Any region | [RunPod] · !Add funds! | ~3:20 start, 99.9% uptime | $1.39/hr ~$0.64/1M
+  offer   Texas, US <$0.20 download fee> | [Vast] | ~3:20 start, 99.3% uptime | $0.58/hr ~$0.27/1M
+  offer   China <$1.01 download fee> | [Vast] | ~6:40 start, 99.1% uptime | $0.48/hr ~$0.22/1M
+  offer   Thailand <$2.03 download fee> | [Vast] | ~9:40 start, 97.9% uptime | $0.53/hr ~$0.25/1M
+question  Start | Start another GPU?
+          Lium may still be billing you for an earlier GPU. Starting now could mean paying for both.
+          (Start anyway) Send(Start(None)) | (Cancel) safe
+question  Quit | A GPU may still be running
+          Lium didn't respond, and a GPU may still be running. If you quit now, Icepick can't check.
+          (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== off-at-most ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     RTX 5090 on [Vast], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $5.40 | at most | Last session · 12:00:00 on [Lium]
+end       **$0.45/hr** | Ready in ~3:30 | <Plain>
+tag       Uncensored · abliterated
+button    (Start GPU) | Start | Send(Start(None))
+menu bar  Off
+menu      Off | Last session: at most $5.40 (12:00:00)
+menu      (Start GPU) | South Korea · $0.45/hr · ~3:30 start
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (✓ South Korea) | Vast · $0.45/hr · ~3:30 start
+  beside  (Japan) | Lium · $0.50/hr · ~4:00 start
+  beside  (United States) | Lium · $0.50/hr · ~5:20 start
+  beside  (Romania) | Vast · $0.53/hr · ~6:10 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~4:00 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~3:20 start
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Choose a GPU
+filter    Region | All regions | All regions, America, Asia, Europe, Middle East
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     17 offers
+  offer   > South Korea <Best pick> | [Vast] | ~3:30 start, 99.6% uptime | $0.45/hr ~$0.21/1M
+  offer   Japan | [Lium] | ~4:00 start, 99.4% uptime | $0.50/hr ~$0.23/1M
+  offer   United States | [Lium] | ~5:20 start, 98.7% uptime | $0.50/hr ~$0.23/1M
+  offer   Romania | [Vast] | ~6:10 start, 99.2% uptime | $0.53/hr ~$0.25/1M
+  offer   Taiwan | [Vast] | ~4:00 start, 99.5% uptime | $0.56/hr ~$0.26/1M
+  offer   New Jersey, US | [Vast] | ~3:20 start, 99.7% uptime | $0.58/hr ~$0.27/1M
+  offer   Ontario, Canada | [Vast] | ~4:40 start, 98.8% uptime | $0.58/hr ~$0.27/1M
+  offer   Ukraine | [Lium] | ~6:30 start, 97.4% uptime | $0.59/hr ~$0.27/1M
+  offer   Qatar | [Lium] | ~7:10 start, 98.1% uptime | $0.59/hr ~$0.27/1M
+  offer   Netherlands | [Lium] | ~3:20 start, 99.5% uptime | $0.61/hr ~$0.28/1M
+  offer   Indonesia | [Lium] | ~8:20 start, 96.9% uptime | $0.63/hr ~$0.29/1M
+  offer   Romania | [Lium] | ~3:20 start, 99.0% uptime | $0.68/hr ~$0.31/1M
+  offer   Slovakia | [Lium] | ~3:50 start, 99.3% uptime | $0.80/hr ~$0.37/1M
+  (off)   Any region | [RunPod] · !Add funds! | ~3:20 start, 99.9% uptime | $1.39/hr ~$0.64/1M
+  offer   Texas, US <$0.20 download fee> | [Vast] | ~3:20 start, 99.3% uptime | $0.58/hr ~$0.27/1M
+  offer   China <$1.01 download fee> | [Vast] | ~6:40 start, 99.1% uptime | $0.48/hr ~$0.22/1M
+  offer   Thailand <$2.03 download fee> | [Vast] | ~9:40 start, 97.9% uptime | $0.53/hr ~$0.25/1M
+
+
+=== starting-rent ===
+word      STARTING | moving | Dawn, Nothing to 0.00, search light, beam 0.00
+place     Renting on [Lium]
+end       Free | **Finding a GPU…** | <Plain>
+button    (Cancel start) | Stop | Ask(Stop)
+menu bar  Starting | moving
+menu      Starting | Rent GPU | No GPU rented yet
+menu      (Cancel Start…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     0:04 | of ~3:30 | Not billed yet | <Plain>
+  Now     Rent GPU | 0:04
+  Wait    Boot container
+  Wait    Connect
+  Wait    Verify GPU
+  Wait    Download model
+  Wait    Load into GPU
+  Wait    Ready
+question  Stop | Cancel start?
+          No GPU has been rented yet, so cancelling costs nothing.
+          (Cancel start) Send(Stop) | (Keep starting) safe
+question  Quit | GPU rental in progress
+          If you quit now, the GPU may still be rented and cost $0.63/hr.
+          (Cancel start and quit) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== starting-asked ===
+word      STARTING | moving | Dawn, Half to 0.00, search light, beam 0.00
+place     Renting on [Lium]
+money     $0.00 | so far | $0.63/hr if rented | ice blue
+end       Free | **Waiting for Lium…** | <Plain>
+button    (Cancel start) | Stop | Ask(Stop)
+menu bar  Starting | moving
+menu      Starting | Rent GPU | May already be billing
+menu      (Cancel Start…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     0:04 | of ~3:30 | May be billing $0.63/hr | <Plain>
+  Now     Rent GPU | 0:04
+  Wait    Boot container
+  Wait    Connect
+  Wait    Verify GPU
+  Wait    Download model
+  Wait    Load into GPU
+  Wait    Ready
+question  Stop | Cancel start?
+          Lium may have already rented the GPU at $0.63/hr. If so, it will be deleted and you'll only pay for the time used.
+          (Cancel start) Send(Stop) | (Keep starting) safe
+question  Quit | GPU rental in progress
+          If you quit now, the GPU may still be rented and cost $0.63/hr.
+          (Cancel start and quit) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== starting-image ===
+word      STARTING | moving | Dawn, All to 0.15, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $0.00 | spent | $0.63/hr · on for 0:11 | ice blue
+end       Progress(0.14) | **Ready in ~3:10** | <Plain>
+button    (Cancel start) | Stop | Ask(Stop)
+menu bar  Starting | moving
+menu      Starting | Boot container | Ready in ~3:10
+menu      (Cancel Start…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     0:20 | of ~3:30 | Billing $0.63/hr · $0.00 | <Plain>
+  Done    Rent GPU | 0:09
+  Now     Boot container | 0:11
+  Wait    Connect
+  Wait    Verify GPU
+  Wait    Download model
+  Wait    Load into GPU
+  Wait    Ready
+question  Stop | Cancel start?
+          The rented pod will be deleted. You've spent less than $0.01 so far, and the next start begins from scratch.
+          (Cancel start) Send(Stop) | (Keep starting) safe
+question  Quit | GPU is still starting
+          If you quit now, it keeps costing $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:31, costing up to $7.56 more.
+          (Cancel start and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== starting-download ===
+word      STARTING | moving | Dawn, All to 0.68, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $0.02 | spent | $0.63/hr · on for 1:50 | ice blue
+end       Progress(0.66) | **Ready in ~1:01** | <Plain>
+button    (Cancel start) | Stop | Ask(Stop)
+menu bar  60% | moving
+menu      Starting | Download model · 60% | Ready in ~1:01
+menu      (Cancel Start…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     1:59 | of ~3:00 | Billing $0.63/hr · $0.02 | <Plain>
+  Done    Rent GPU | 0:09
+  Done    Boot container | 0:25
+  Done    Connect | 0:04
+  Done    Verify GPU | 0:03
+  Now     Download model | 60% | 22.1 / 36.2 GB; 283 MB/s · 0:50 left
+  Wait    Load into GPU
+  Wait    Ready
+question  Stop | Cancel start?
+          The rented pod will be deleted. You've spent $0.02 so far, and the next start begins from scratch.
+          (Cancel start) Send(Stop) | (Keep starting) safe
+question  Quit | GPU is still starting
+          If you quit now, it keeps costing $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:30, costing up to $7.54 more.
+          (Cancel start and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== starting-muse ===
+word      STARTING | moving | Dawn, All to 0.68, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · NVFP4T · 131K
+money     $0.01 | spent | $0.63/hr · on for 1:11 | ice blue
+end       Progress(0.65) | **Ready in ~0:40** | <Plain>
+button    (Cancel start) | Stop | Ask(Stop)
+menu bar  57% | moving
+menu      Starting | Download model · 57% | Ready in ~0:40
+menu      (Cancel Start…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     1:20 | of ~2:00 | Billing $0.63/hr · $0.01 | <Plain>
+  Done    Rent GPU | 0:09
+  Done    Boot container | 0:25
+  Done    Connect | 0:04
+  Done    Verify GPU | 0:03
+  Now     Download model | 57% | 11.0 / 19.2 GB; 283 MB/s · 0:28 left
+  Wait    Load into GPU
+  Wait    Ready
+question  Stop | Cancel start?
+          The rented pod will be deleted. You've spent $0.01 so far, and the next start begins from scratch.
+          (Cancel start) Send(Stop) | (Keep starting) safe
+question  Quit | GPU is still starting
+          If you quit now, it keeps costing $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:30, costing up to $7.55 more.
+          (Cancel start and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== starting-check ===
+word      STARTING | moving | Dawn, All to 0.74, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $0.03 | spent | $0.63/hr · on for 2:38 | ice blue
+end       Progress(0.71) | **Ready in ~0:13** | <Plain>
+button    (Cancel start) | Stop | Ask(Stop)
+menu bar  100% | moving
+menu      Starting | Download model · 100% | Ready in ~0:13
+menu      (Cancel Start…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     2:47 | of ~3:00 | Billing $0.63/hr · $0.03 | <Plain>
+  Done    Rent GPU | 0:09
+  Done    Boot container | 0:25
+  Done    Connect | 0:04
+  Done    Verify GPU | 0:03
+  Now     Download model | 100% | 36.2 GB downloaded; Verifying files…
+  Wait    Load into GPU
+  Wait    Ready
+question  Stop | Cancel start?
+          The rented pod will be deleted. You've spent $0.03 so far, and the next start begins from scratch.
+          (Cancel start) Send(Stop) | (Keep starting) safe
+question  Quit | GPU is still starting
+          If you quit now, it keeps costing $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:29, costing up to $7.53 more.
+          (Cancel start and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== starting-second ===
+word      STARTING | moving | Dawn, All to 0.62, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $0.01 | spent | $0.63/hr · on for 0:51 | ice blue
+end       Progress(0.59) | **Ready in ~2:00** | <Plain>
+button    (Cancel start) | Stop | Ask(Stop)
+menu bar  14% | moving
+menu      Starting | Download model · 14% | Ready in ~2:00
+menu      (Cancel Start…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     1:00 | of ~3:00 | Billing $0.63/hr · $0.01 | <Plain>
+note      Attempt 2 of 10. The first one was busy with other work.
+  Done    Rent GPU | 0:09
+  Done    Boot container | 0:25
+  Done    Connect | 0:04
+  Done    Verify GPU | 0:03
+  Now     Download model | 14% | 5.4 / 36.2 GB; 283 MB/s · 1:49 left
+  Wait    Load into GPU
+  Wait    Ready
+question  Stop | Cancel start?
+          The rented pod will be deleted. You've spent less than $0.01 so far, and the next start begins from scratch.
+          (Cancel start) Send(Stop) | (Keep starting) safe
+question  Quit | GPU is still starting
+          If you quit now, it keeps costing $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:31, costing up to $7.55 more.
+          (Cancel start and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== starting-silent ===
+word      STARTING | still | Dawn, All to 0.70, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $0.02 | spent | $0.63/hr · on for 2:01 | ice blue
+end       **No response for 1:15** | <Amber>
+button    (Cancel start) | Stop | Ask(Stop)
+menu bar  69%
+menu      Starting | Download model · 69% | No response for 1:15
+menu      (Cancel Start…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     2:10 | of ~3:30 | Updated 75s ago | <Amber>
+billing   Billing $0.63/hr · $0.02
+note      The GPU stopped responding, but is still billing. Wait or cancel start.
+  Done    Rent GPU | 0:09
+  Done    Boot container | 0:25
+  Done    Connect | 0:04
+  Done    Verify GPU | 0:03
+  Now     Download model | 69% | 25.2 / 36.2 GB; Last known
+  Wait    Load into GPU
+  Wait    Ready
+question  Stop | Cancel start?
+          The rented pod will be deleted. You've spent $0.02 so far, and the next start begins from scratch.
+          (Cancel start) Send(Stop) | (Keep starting) safe
+question  Quit | GPU is still starting
+          If you quit now, it keeps costing $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:30, costing up to $7.54 more.
+          (Cancel start and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready ===
+word      ON | still | Ice, All to 1.10, beam 1.00, glint
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(1.00) | **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · 547 tok/s | Qwen4 in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     547 | tokens/sec | Generating <Ice>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: 547 tokens/sec · now
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      262,570 | tokens generated
+fact      2,016,560 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  484 W  61 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 484 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 61 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 96% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 9% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 18 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The model is currently generating. Its response will be cut off. The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-vpn ===
+word      ON | still | Ice, All to 1.10, beam 1.00, glint
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(1.00) | **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · 547 tok/s | Qwen4 in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     547 | tokens/sec | Generating <Ice>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: 547 tokens/sec · now
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      262,570 | tokens generated
+fact      2,016,560 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+vpn       GPU VPN | Active · South Korea | socks5h://127.0.0.1:10808 | HTTP http://127.0.0.1:10808 (same port) | (Copy proxy) | (Use in apps)
+machine   RTX 5090 32 GB  Q4  65K  484 W  61 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 484 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 61 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 96% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 9% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 18 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    GPU VPN | Active · `socks5h://127.0.0.1:10808`
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The model is currently generating. Its response will be cut off. The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-vpn-next ===
+word      ON | still | Ice, All to 1.10, beam 1.00, glint
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(1.00) | **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · 547 tok/s | Qwen4 in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     547 | tokens/sec | Generating <Ice>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: 547 tokens/sec · now
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      262,570 | tokens generated
+fact      2,016,560 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+vpn       GPU VPN · On at next start
+machine   RTX 5090 32 GB  Q4  65K  484 W  61 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 484 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 61 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 96% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 9% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 18 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The model is currently generating. Its response will be cut off. The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-muse ===
+word      ON | still | Ice, All to 1.10, beam 1.00, glint
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · NVFP4T · 131K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(1.00) | **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · 366 tok/s | Muse in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Muse Glimmer
+speed     366 | tokens/sec | Generating <Ice>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: 366 tokens/sec · now
+spoken    Generation speed in the last 5 minutes, peak 1,140 tokens/sec
+fact      4,461 | tok/s prompt speed
+fact      262,570 | tokens generated
+fact      2,016,560 | prompt tokens
+select    Reasoning | Low | Low, Medium, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  NVFP4  131K  484 W  61 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 484 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 61 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 96% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 23.9 GB | of 31.8 GB · 17.9 GB model | curve from 23.9 4:55 ago
+heading   Host
+  tile    CPU | 9% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 9.1 GB | of 125 GB | curve from 9.1 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 18 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | NVFP4T
+  fact    Context | 131,072 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.34 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The model is currently generating. Its response will be cut off. The rented pod will be deleted. Starting again takes ~3 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-quiet ===
+word      ON | still | Ice, All to 1.10, beam 0.42
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(0.99) | **Auto-stops in 29:46** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · idle 0:14 | Qwen4 in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     1,660 | tokens/sec (last) | dimmed | Idle · 0:14 <Plain>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: Idle · now
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      248,660 | tokens generated
+fact      1,905,280 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  64 W  50 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 64 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 50 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 0% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 1% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 0 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-soon ===
+word      ON | still | Amber, Summit to 1.10, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(0.15) | **Auto-stops in 4:36** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Amber>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  Stops in 4:36
+menu      Auto-stops in 4:36 (idle) | Qwen4 in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     – | tokens/sec | dimmed | Idle · 25:24 <Plain>
+chart     60 of 60 columns | 0 250 500 | 5 min ago | now | tip: Idle · now | No generation in the last 5 minutes
+spoken    Generation speed: no activity in the last 5 minutes
+fact      – | tok/s prompt speed
+fact      98,000 | tokens generated
+fact      700,000 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | highlighted
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  64 W  42 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 64 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 42 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 0% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 1% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 0 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-new ===
+word      ON | still | Ice, All to 1.10, beam 0.42
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $0.03 | spent | $0.63/hr · on for 3:00 | ice blue
+end       Left(1.00) | **Auto-stops in 29:56** if your computer stays awake | Hard stop 10:29 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · idle 0:04 | Qwen4 in South Korea | $0.03 spent · on for 3:00
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     – | tokens/sec | dimmed | Idle · 0:04 <Plain>
+chart     60 of 60 columns | 0 250 500 | 5 min ago | now | tip: Idle · now | No generation in the last 5 minutes
+spoken    Generation speed: no activity in the last 5 minutes
+fact      – | tok/s prompt speed
+fact      98,000 | tokens generated
+fact      700,000 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | highlighted
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  64 W  42 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 64 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 42 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 0% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 1% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 0 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 22:29
+  fact    Uptime | 3:00
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:29, costing up to $7.53 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-first ===
+word      ON | still | Ice, All to 1.10, beam 0.42
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $0.03 | spent | $0.63/hr · on for 3:00 | ice blue
+end       Left(0.97) | **Auto-stops in 29:00** if your computer stays awake | Hard stop 10:29 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · waiting for requests | Qwen4 in South Korea | $0.03 spent · on for 3:00
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     – | tokens/sec | dimmed | Waiting for requests <Plain>
+chart     60 of 60 columns | 0 250 500 | 5 min ago | now | tip: Idle · now | No generation in the last 5 minutes
+spoken    Generation speed: no activity in the last 5 minutes
+fact      – | tok/s prompt speed
+fact      0 | tokens generated
+fact      0 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | highlighted
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  64 W  42 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 64 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 42 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 0% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 1% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 0 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 22:29
+  fact    Uptime | 3:00
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:29, costing up to $7.53 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-silent ===
+word      ON | still | Ice, All to 1.10, beam 0.42
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(1.00) | **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · no response for 0:25 | Qwen4 in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     547 | tokens/sec (last) | dimmed | No response for 0:25 <Amber>
+chart     55 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: 547 tokens/sec · 0:25 ago
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      262,570 | tokens generated
+fact      2,016,560 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  484 W  61 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 484 W | Limit 575 W | curve from 457 4:55 ago
+  tile    Temperature | 61 °C | Throttles at 90 °C | curve from 60 4:55 ago
+  tile    Load | 96% | Core 2,865 MHz · Mem 13,801 MHz | curve from 98 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 9% | AMD EPYC 7302P · 32 threads | curve from 7 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 18 KB/s | 2.2 Gbps link | curve from 13 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-restarting ===
+word      ON | still | Ice, All to 1.10, beam 0.42
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(1.00) | **Auto-stops in 29:56** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  Restarting
+menu      On · engine restarting | Qwen4 in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     551 | tokens/sec (last) | dimmed | Engine restarting <Amber>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: Idle · now
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      259,835 | tokens generated
+fact      1,994,680 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  64 W  57 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 64 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 57 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 0% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 1% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 0 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-ending ===
+word      ON | still | Amber, Summit to 1.10, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $7.52 | spent | $0.63/hr · on for 11:55:50 | ice blue
+end       Left(0.14) | **Auto-stops in 4:10** (max limit) | Hard stop 22:36 · max $7.56 | <Amber>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  Stops in 4:10
+menu      Auto-stops in 4:10 (max limit) | Qwen4 in South Korea | $7.52 spent · on for 11:55:50
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     547 | tokens/sec | Generating <Ice>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: 547 tokens/sec · now
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      262,570 | tokens generated
+fact      2,016,560 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  484 W  61 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 484 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 61 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 96% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 9% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 18 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 10:36
+  fact    Uptime | 11:55:50
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The model is currently generating. Its response will be cut off. The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 22:36, costing up to $0.04 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-another ===
+word      ON | still | Ice, All to 1.10, beam 1.00, glint
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(1.00) | **Also running: Vast, $0.45/hr** | Auto-stop: 30m idle if your computer stays awake | <Amber>
+button    (Stop Lium GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · 547 tok/s | Qwen4 in South Korea | $1.46 spent · on for 2:19:02 | Also running: Vast, $0.45/hr
+menu      (Stop Lium GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     547 | tokens/sec | Generating <Ice>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: 547 tokens/sec · now
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      262,570 | tokens generated
+fact      2,016,560 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  484 W  61 °C | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | 484 W | Limit 575 W | curve from 64 4:55 ago
+  tile    Temperature | 61 °C | Throttles at 90 °C | curve from 58 4:55 ago
+  tile    Load | 96% | Core 2,865 MHz · Mem 13,801 MHz | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | 9% | AMD EPYC 7302P · 32 threads | curve from 1 4:55 ago
+  tile    RAM | 19.6 GB | of 125 GB · 10.7 GB lookup table | curve from 19.6 4:55 ago
+  tile    Disk | 36.4 GB | of 257 GB | curve from 36.4 4:55 ago
+  tile    Network | 18 KB/s | 2.2 Gbps link | curve from 0 4:55 ago
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | 595.112.07
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The model is currently generating. Its response will be cut off. The rented pod will be deleted. Starting again takes ~4 minutes. Also running: Vast, $0.45/hr will keep running.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more. Another GPU is running on Vast, $0.45/hr, and quitting won't stop it.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== ready-bare ===
+word      ON | still | Ice, All to 1.10, beam 1.00, glint
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Left(1.00) | **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+button    (Stop GPU) | Stop | Ask(Stop)
+menu bar  On
+menu      On · 547 tok/s | Qwen4 in South Korea | $1.46 spent · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Qwen4 Heretic
+speed     547 | tokens/sec | Generating <Ice>
+chart     60 of 60 columns | 0 1,000 2,000 | 5 min ago | now | tip: 547 tokens/sec · now
+spoken    Generation speed in the last 5 minutes, peak 1,702 tokens/sec
+fact      14,870 | tok/s prompt speed
+fact      262,570 | tokens generated
+fact      2,016,560 | prompt tokens
+select    Reasoning | High | Off, Low, High, XHigh
+actions   (Open OpenCode) | (OpenCode setup) | (Set up OpenCode) | plain
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | sk-…7e4d
+machine   RTX 5090 32 GB  Q4  65K  GPU 96% | (Machine details)
+heading   RTX 5090 | (Back to speed)
+  tile    Power | – W | no curve
+  tile    Temperature | – °C | Throttles at 90 °C | no curve
+  tile    Load | 96% | curve from 0 4:55 ago
+  tile    Memory | 26.8 GB | of 31.8 GB · 23.9 GB model | curve from 26.8 4:55 ago
+heading   Host
+  tile    CPU | –% | no curve
+  tile    RAM | 19.6 GB | curve from 19.6 4:55 ago
+  tile    Disk | – GB | no curve
+  tile    Network | – KB/s | 2.2 Gbps link | no curve
+heading   Rental
+  fact    GPU | RTX 5090 32 GB
+  fact    Format | UD-Q4_K_XL
+  fact    Context | 65,536 tokens
+  fact    Provider | [Lium]
+  fact    Region | South Korea
+  fact    Started | 20:13
+  fact    Uptime | 2:19:02
+  fact    Idle stop | After 30 min (while awake)
+  fact    Per 1M tokens | $0.29 at coding speed
+  fact    Driver | –
+  fact    Pod ID | `lm-04169`
+          (Log)
+question  Stop | Stop the GPU?
+          The model is currently generating. Its response will be cut off. The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Keep running) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== stopping ===
+word      STOPPING | moving | Dawn, All to 0.47, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       Free | Still billing until Lium confirms | <Plain>
+button    (-Stopping…-) | Stop
+menu bar  Stopping | moving
+menu      Stopping | Still billing until Lium confirms
+menu      (-Stop GPU…-)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     0:05 | of ~10s | Still billing $0.63/hr until Lium confirms | <Amber>
+  Done    Close tunnel
+  Now     Delete pod on [Lium]
+  Wait    Confirm deletion
+question  Quit | GPU is still stopping
+          Lium hasn't confirmed deletion yet. Until then, it may keep costing $0.63/hr.
+          (Quit when stopped) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== stopping-unlisted ===
+word      STOPPING | moving | Dawn, All to 0.47, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $0.01 | spent | $0.63/hr · on for 0:40 | ice blue
+end       Free | Still billing until Lium confirms | May take up to 3 min | <Plain>
+button    (-Stopping…-) | Stop
+menu bar  Stopping | moving
+menu      Stopping | Still billing until Lium confirms | May take up to 3 min
+menu      (-Stop GPU…-)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+timer     0:25 | of up to 3 min | Still billing $0.63/hr until Lium confirms | <Amber>
+note      Lium does not list the new GPU yet. Icepick checks until it is certain.
+  Done    Close tunnel
+  Done    Delete pod on [Lium]
+  Now     Confirm deletion | Not confirmed
+question  Quit | GPU is still stopping
+          Lium hasn't confirmed deletion yet. Until then, it may keep costing $0.63/hr.
+          (Quit when stopped) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== failed-gone ===
+word      FAILED | still | Dark, Nothing to 1.10, beam 0.00
+place     No GPU running
+end       **$0.45/hr** | On Vast · ready in ~3:30 | <Plain>
+tag       Uncensored · abliterated
+button    (Start best pick) | Start | Send(Start(None))
+menu bar  Failed
+menu      GPU was taken | No GPU running
+menu      (Start Best Pick) | South Korea · $0.45/hr · ~3:30 start
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     GPU was taken
+text      That GPU in South Korea was just taken. **No GPU is running** and nothing costs money. Start the best pick, or choose another.
+terms     Best pick: RTX 5090 on [Vast], South Korea · **$0.45/hr**
+button    (Choose another GPU) | Send(Dismiss)
+log       Recent log | (Open log)
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+
+
+=== failed-money ===
+word      FAILED | still | Dark, Nothing to 1.10, beam 0.00
+place     No GPU running
+end       **$0.45/hr** | On Vast · ready in ~3:30 | <Plain>
+tag       Uncensored · abliterated
+button    (Start best pick) | Start | Send(Start(None))
+menu bar  Failed
+menu      Insufficient balance | No GPU running
+menu      (Start Best Pick) | South Korea · $0.45/hr · ~3:30 start
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Insufficient balance
+text      [Lium] says your balance is too low for this GPU. **No GPU is running** and nothing costs money. Add funds there, or choose another provider.
+provider  (Open Lium)
+terms     Best pick: RTX 5090 on [Vast], South Korea · **$0.45/hr**
+button    (Choose another GPU) | Send(Dismiss)
+log       Recent log | (Open log)
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+
+
+=== failed-start ===
+word      FAILED | still | Red, All to 1.10, beam 0.00
+place     Still rented on [Lium]
+money     $0.03 | spent | $0.63/hr · on for 3:15 | ice blue
+end       **Still billing until stopped** | <Red>
+button    (Stop GPU) | Danger | Ask(Stop)
+menu bar  Failed
+menu      Start failed | $0.03 spent · $0.63/hr · on for 3:15
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Start failed
+text      The model did not load: out of memory. The GPU is still on and **costs $0.63/hr**. Stop it, then try again.
+provider  (Open Lium)
+Pod ID    lm-04169 | (Copy pod ID)
+log       Recent log | (Open log)
+          20:13:08  Rented on Lium, South Korea, $0.63 an hour
+          20:13:48  Image loaded
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Not now) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 10:28, costing up to $7.53 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== failed-stop ===
+word      FAILED | still | Red, Half to 1.10, beam 0.00
+place     May still run on [Lium]
+money     $1.46 | so far | $0.63/hr if still running | ice blue
+end       **Stop not confirmed** | <Red>
+button    (Stop again) | Danger | Send(Stop)
+menu bar  Failed
+menu      Stop not confirmed | $1.46 so far · $0.63/hr if still running
+menu      (Stop Again)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Stop not confirmed
+text      [Lium] didn't confirm the stop, so the GPU **may still be running and cost $0.63/hr**. Try stopping it again. If that fails, delete the pod on the [Lium] website. You can't start another GPU until then.
+provider  (Open Lium)
+Pod ID    lm-04169 | (Copy pod ID)
+log       Recent log | (Open log)
+          20:13:08  Rented on Lium, South Korea, $0.63 an hour
+          20:13:48  Image loaded
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Not now) safe
+question  Quit | GPU may still be running
+          Stop isn't confirmed yet. If you quit now, the GPU may keep running and cost $0.63/hr.
+          (Stop GPU and quit) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== failed-lost ===
+word      FAILED | still | Red, All to 1.10, beam 0.00
+place     Still rented on [Lium]
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       **Still billing until stopped** | <Red>
+button    (Stop GPU) | Danger | Ask(Stop)
+menu bar  Failed
+menu      GPU not responding | $1.46 spent · $0.63/hr · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     GPU not responding
+text      The GPU is still running and **costs $0.63/hr**. Check your internet connection — if it doesn't reconnect, stop it.
+provider  (Open Lium)
+Pod ID    lm-04169 | (Copy pod ID)
+log       Recent log | (Open log)
+          20:13:08  Rented on Lium, South Korea, $0.63 an hour
+          20:13:48  Image loaded
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Not now) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== failed-broke ===
+word      FAILED | still | Dark, Nothing to 1.10, beam 0.00
+place     No GPU running
+end       **$0.45/hr** | On Vast · ready in ~3:30 | <Plain>
+tag       Uncensored · abliterated
+button    (Start best pick) | Start | Send(Start(None))
+menu bar  Failed
+menu      Model stopped unexpectedly | No GPU running
+menu      (Start Best Pick) | South Korea · $0.45/hr · ~3:30 start
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Model stopped unexpectedly
+text      The model ended with an error. **No GPU is running** and nothing costs money. Start again, or choose another GPU.
+terms     Best pick: RTX 5090 on [Vast], South Korea · **$0.45/hr**
+button    (Choose another GPU) | Send(Dismiss)
+log       Recent log | (Open log)
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+
+
+=== failed-leftover ===
+word      FAILED | still | Red, All to 1.10, beam 0.00
+place     Still rented on [Lium]
+money     $1.46 | spent | $0.63/hr · on for 2:19:02 | ice blue
+end       **Still billing until stopped** | <Red>
+button    (Stop GPU) | Danger | Ask(Stop)
+menu bar  Failed
+menu      GPU still running | $1.46 spent · $0.63/hr · on for 2:19:02
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     GPU still running
+text      A GPU from an earlier session is still running and **costs $0.63/hr**. Stop it before starting another.
+provider  (Open Lium)
+Pod ID    lm-04169 | (Copy pod ID)
+log       Recent log | (Open log)
+          20:13:08  Rented on Lium, South Korea, $0.63 an hour
+          20:13:48  Image loaded
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+question  Stop | Stop the GPU?
+          The rented pod will be deleted. Starting again takes ~4 minutes.
+          (Stop GPU) Send(Stop) | (Not now) safe
+question  Quit | GPU is still running
+          If you quit now, it keeps running at $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+          (Stop GPU and quit) StopAndQuit | (Quit, keep billing) Quit | (Cancel) safe
+
+
+=== failed-strange ===
+word      FAILED | still | Red, Half to 1.10, beam 0.00
+place     May still run on [Lium]
+money     $1.46 | so far | $0.63/hr if still running | ice blue
+end       **Not visible on new key** | <Red>
+button    (Stop GPU) | Danger | Ask(Stop)
+menu bar  Failed
+menu      GPU not visible on new key | $1.46 so far · $0.63/hr if still running
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     GPU not visible on new key
+text      The new [Lium] key doesn't show this GPU. It may belong to another account, so it **may still be running and cost $0.63/hr**. Reconnect the original key, or delete the pod on the [Lium] website and mark it as deleted.
+provider  (Open Lium)
+Pod ID    lm-04169 | (Copy pod ID)
+button    (Mark as deleted) | Ask(Forget)
+log       Recent log | (Open log)
+          20:13:08  Rented on Lium, South Korea, $0.63 an hour
+          20:13:48  Image loaded
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+question  Stop | Stop the GPU?
+          Icepick will try to delete the GPU, though the new key can't see it. If it stays running, delete it on the provider's website.
+          (Stop GPU) Send(Stop) | (Not now) safe
+question  Quit | GPU may still be running
+          The new key can't see this GPU, so it may keep running and cost $0.63/hr.
+          (Stop GPU and quit) StopAndQuit | (Quit, may keep billing) Quit | (Cancel) safe
+
+
+=== off, also the ones that can be taken away ===
+title     Choose a GPU
+filter    Region | All regions | All regions, America, Asia, Europe, Middle East
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | on
+count     19 offers
+  offer   > South Korea <Best pick> | [Vast] | ~3:30 start, 99.6% uptime | $0.45/hr ~$0.21/1M
+  offer   Japan | [Lium] | ~4:00 start, 99.4% uptime | $0.50/hr ~$0.23/1M
+  offer   Canada <Spot> | [Lium] | ~4:10 start, 98.2% uptime | $0.50/hr ~$0.23/1M
+  offer   United States | [Lium] | ~5:20 start, 98.7% uptime | $0.50/hr ~$0.23/1M
+  offer   Romania | [Vast] | ~6:10 start, 99.2% uptime | $0.53/hr ~$0.25/1M
+  offer   Argentina <Spot> | [Lium] | ~10:50 start, 96.1% uptime | $0.52/hr ~$0.24/1M
+  offer   Taiwan | [Vast] | ~4:00 start, 99.5% uptime | $0.56/hr ~$0.26/1M
+  offer   New Jersey, US | [Vast] | ~3:20 start, 99.7% uptime | $0.58/hr ~$0.27/1M
+  offer   Ontario, Canada | [Vast] | ~4:40 start, 98.8% uptime | $0.58/hr ~$0.27/1M
+  offer   Ukraine | [Lium] | ~6:30 start, 97.4% uptime | $0.59/hr ~$0.27/1M
+  offer   Qatar | [Lium] | ~7:10 start, 98.1% uptime | $0.59/hr ~$0.27/1M
+  offer   Netherlands | [Lium] | ~3:20 start, 99.5% uptime | $0.61/hr ~$0.28/1M
+  offer   Indonesia | [Lium] | ~8:20 start, 96.9% uptime | $0.63/hr ~$0.29/1M
+  offer   Romania | [Lium] | ~3:20 start, 99.0% uptime | $0.68/hr ~$0.31/1M
+  offer   Slovakia | [Lium] | ~3:50 start, 99.3% uptime | $0.80/hr ~$0.37/1M
+  (off)   Any region | [RunPod] · !Add funds! | ~3:20 start, 99.9% uptime | $1.39/hr ~$0.64/1M
+  offer   Texas, US <$0.20 download fee> | [Vast] | ~3:20 start, 99.3% uptime | $0.58/hr ~$0.27/1M
+  offer   China <$1.01 download fee> | [Vast] | ~6:40 start, 99.1% uptime | $0.48/hr ~$0.22/1M
+  offer   Thailand <$2.03 download fee> | [Vast] | ~9:40 start, 97.9% uptime | $0.53/hr ~$0.25/1M
+
+
+=== off, no offer fits ===
+title     Choose a GPU
+filter    Region | Africa | All regions, America, Asia, Europe, Middle East, Africa
+filter    Provider | Vast | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     0 offers
+empty     No matching offers. Try a different filter.
+
+
+=== off, own pick: a card that cannot start ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     RTX 4080 on [Vast], South Korea
+money     $1.46 | last session | 2:19:02 on [Lium]
+end       **Too small for this model** | $0.37/hr | <Amber>
+tag       Uncensored · abliterated
+button    (-Start GPU-) | Start
+menu bar  Off
+menu      Off | Last session: $1.46 (2:19:02)
+menu      (-Start GPU-) | Too small for this model
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (South Korea) | Vast · $0.45/hr · ~3:30 start
+  beside  (Japan) | Lium · $0.50/hr · ~4:00 start
+  beside  (United States) | Lium · $0.50/hr · ~5:20 start
+  beside  (Romania) | Vast · $0.53/hr · ~6:10 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~4:00 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~3:20 start
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+
+
+=== off, own pick: no money ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     RTX 5090 on [RunPod]
+fit       32 GB · UD-Q4_K_XL · 65K
+money     $1.46 | last session | 2:19:02 on [Lium]
+end       **Add funds to RunPod** | $1.39/hr | <Amber>
+tag       Uncensored · abliterated
+button    (-Start GPU-) | Start
+menu bar  Off
+menu      Off | Last session: $1.46 (2:19:02)
+menu      (-Start GPU-) | Add funds to RunPod
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (South Korea) | Vast · $0.45/hr · ~3:30 start
+  beside  (Japan) | Lium · $0.50/hr · ~4:00 start
+  beside  (United States) | Lium · $0.50/hr · ~5:20 start
+  beside  (Romania) | Vast · $0.53/hr · ~6:10 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~4:00 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~3:20 start
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+
+
+=== off, own pick: gone ===
+word      OFF | still | Dark, Nothing to 1.10, beam 0.00
+place     No GPU running
+money     $1.46 | last session | 2:19:02 on [Lium]
+end       **GPU was taken** | Choose another | <Plain>
+tag       Uncensored · abliterated
+button    (-Start GPU-) | Start
+menu bar  Off
+menu      Off | Last session: $1.46 (2:19:02)
+menu      (-Start GPU-) | GPU was taken — choose another
+menu      Model
+menu      (✓ Qwen4)
+menu      (Muse)
+menu      (GPU >)
+  beside  (South Korea) | Vast · $0.45/hr · ~3:30 start
+  beside  (Japan) | Lium · $0.50/hr · ~4:00 start
+  beside  (United States) | Lium · $0.50/hr · ~5:20 start
+  beside  (Romania) | Vast · $0.53/hr · ~6:10 start
+  beside  (Taiwan) | Vast · $0.56/hr · ~4:00 start
+  beside  (New Jersey, US) | Vast · $0.58/hr · ~3:20 start
+  beside  (All GPUs…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+
+
+=== settings, checking ===
+heading   Auto-stop
+tile      Idle timeout | (−) | 30 min | (+) | Price unavailable
+tile      Max session length | (−) | 12 hours | (+) | Price unavailable
+heading   Model & server
+select    Model | Qwen4 Heretic | Qwen4 Heretic, Muse Glimmer
+select    Preferred GPU | Any GPU | Any GPU, 32 GB+ GPU, 24 GB GPU, RTX 5090, RTX PRO 4500, RTX PRO 4000, RTX 3090, RTX 4090
+select    Context | 65,536 tokens | 32,768 tokens, 65,536 tokens, 131,072 tokens
+select    Reasoning effort | High | Off, Low, High, XHigh
+field     Local API port | 8933 | empty: 8933
+heading   OpenCode
+item      Display name & guide | Shown as Icepick · icepick-01 | (Set up OpenCode)
+switch    Set Icepick as default in OpenCode | Restores your previous model when the GPU stops | off
+heading   Local API
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | Ends in 7e4d
+button    (New key)
+heading   GPU VPN
+switch    GPU VPN proxy | Optional SOCKS5 + HTTP exit proxy through the GPU's encrypted SSH tunnel. No admin password; local and private addresses blocked on the GPU. | off
+field     VPN proxy port | 10808 | empty: 10808
+switch    Install updates automatically | on
+card      RunPod | Card, Crypto / USDT (KYC) | Add funds to start <Amber> | (1 RTX 5090 from $1.39/hr)
+          −$0.05 <Red> | balance | (Test) | (Remove)
+card      Vast | Card, Crypto / USDT | Cap $1.20/hr <Plain> | (8 RTX 5090 from $0.45/hr)
+          $6.10 <Mint> | ~13 hrs at current prices | (Test) | (-Remove-) | Checking…
+card      Lium | Card, Crypto / USDT | Cap $1.20/hr <Plain> | (8 RTX 5090 from $0.50/hr)
+          $19.22 <Mint> | ~38 hrs at current prices | (Test) | (-Remove-) | Checking…
+question  Remove Lium | Wait for check to finish
+          Icepick needs your Lium key to check if a GPU from an earlier session is still running.
+          (OK) safe
+
+
+=== settings, setup ===
+heading   Auto-stop
+tile      Idle timeout | (−) | 30 min | (+) | Price unavailable
+tile      Max session length | (−) | 12 hours | (+) | Price unavailable
+heading   Model & server
+select    Model | Qwen4 Heretic | Qwen4 Heretic, Muse Glimmer
+select    Preferred GPU | Any GPU | Any GPU, 32 GB+ GPU, 24 GB GPU, RTX 5090, RTX PRO 4500, RTX PRO 4000, RTX 3090, RTX 4090
+select    Context | 65,536 tokens | 32,768 tokens, 65,536 tokens, 131,072 tokens
+select    Reasoning effort | High | Off, Low, High, XHigh
+field     Local API port | 8933 | empty: 8933
+heading   OpenCode
+item      Display name & guide | Shown as Icepick · icepick-01 | (Set up OpenCode)
+switch    Set Icepick as default in OpenCode | Restores your previous model when the GPU stops | off
+heading   Local API
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | Ends in 7e4d
+button    (New key)
+heading   GPU VPN
+switch    GPU VPN proxy | Optional SOCKS5 + HTTP exit proxy through the GPU's encrypted SSH tunnel. No admin password; local and private addresses blocked on the GPU. | off
+field     VPN proxy port | 10808 | empty: 10808
+switch    Install updates automatically | on
+card      RunPod | Card, Crypto / USDT (KYC) | Not connected <Plain>
+          (Connect)
+card      Vast | Card, Crypto / USDT | Not connected <Plain>
+          (Connect)
+card      Lium | Card, Crypto / USDT | Not connected <Plain>
+          (Connect)
+
+
+=== settings, off ===
+heading   Auto-stop
+tile      Idle timeout | (−) | 30 min | (+) | Up to $0.23 idle cost
+tile      Max session length | (−) | 12 hours | (+) | Max $5.40 per session
+heading   Model & server
+select    Model | Qwen4 Heretic | Qwen4 Heretic, Muse Glimmer
+select    Preferred GPU | Any GPU | Any GPU, 32 GB+ GPU, 24 GB GPU, RTX 5090, RTX PRO 4500, RTX PRO 4000, RTX 3090, RTX 4090
+select    Context | 65,536 tokens | 32,768 tokens, 65,536 tokens, 131,072 tokens
+select    Reasoning effort | High | Off, Low, High, XHigh
+field     Local API port | 8933 | empty: 8933
+heading   OpenCode
+item      Display name & guide | Shown as Icepick · icepick-01 | (Set up OpenCode)
+switch    Set Icepick as default in OpenCode | Restores your previous model when the GPU stops | off
+heading   Local API
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | Ends in 7e4d
+button    (New key)
+heading   GPU VPN
+switch    GPU VPN proxy | Optional SOCKS5 + HTTP exit proxy through the GPU's encrypted SSH tunnel. No admin password; local and private addresses blocked on the GPU. | off
+field     VPN proxy port | 10808 | empty: 10808
+switch    Install updates automatically | on
+card      RunPod | Card, Crypto / USDT (KYC) | Add funds to start <Amber> | (1 RTX 5090 from $1.39/hr)
+          −$0.05 <Red> | balance | (Test) | (Remove)
+card      Vast | Card, Crypto / USDT | Cap $1.20/hr <Plain> | (8 RTX 5090 from $0.45/hr)
+          $6.10 <Mint> | ~13 hrs at current prices | (Test) | (Remove)
+card      Lium | Card, Crypto / USDT | Cap $1.20/hr <Plain> | (8 RTX 5090 from $0.50/hr)
+          $19.22 <Mint> | ~38 hrs at current prices | (Test) | (Remove)
+question  Remove Lium | Remove Lium?
+          Icepick will remove this API key. You won't be able to rent on Lium until you reconnect it. Your account and balance won't be affected.
+          (Remove) Send(RemoveProvider(Lium)) | (Cancel) safe
+
+
+=== settings, off-asking ===
+heading   Auto-stop
+tile      Idle timeout | (−) | 30 min | (+) | Price unavailable
+tile      Max session length | (−) | 12 hours | (+) | Price unavailable
+heading   Model & server
+select    Model | Qwen4 Heretic | Qwen4 Heretic, Muse Glimmer
+select    Preferred GPU | Any GPU | Any GPU, 32 GB+ GPU, 24 GB GPU, RTX 5090, RTX PRO 4500, RTX PRO 4000, RTX 3090, RTX 4090
+select    Context | 65,536 tokens | 32,768 tokens, 65,536 tokens, 131,072 tokens
+select    Reasoning effort | High | Off, Low, High, XHigh
+field     Local API port | 8933 | empty: 8933
+heading   OpenCode
+item      Display name & guide | Shown as Icepick · icepick-01 | (Set up OpenCode)
+switch    Set Icepick as default in OpenCode | Restores your previous model when the GPU stops | off
+heading   Local API
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | Ends in 7e4d
+button    (New key)
+heading   GPU VPN
+switch    GPU VPN proxy | Optional SOCKS5 + HTTP exit proxy through the GPU's encrypted SSH tunnel. No admin password; local and private addresses blocked on the GPU. | off
+field     VPN proxy port | 10808 | empty: 10808
+switch    Install updates automatically | on
+card      RunPod | Card, Crypto / USDT (KYC) | Ring Checking RunPod… <Plain>
+          … <Plain> | balance | (-Test-) | (Remove)
+card      Vast | Card, Crypto / USDT | Ring Checking Vast… <Plain>
+          … <Plain> | balance | (-Test-) | (Remove)
+card      Lium | Card, Crypto / USDT | Ring Checking Lium… <Plain>
+          … <Plain> | balance | (-Test-) | (Remove)
+question  Remove Lium | Remove Lium?
+          Icepick will remove this API key. You won't be able to rent on Lium until you reconnect it. Your account and balance won't be affected.
+          (Remove) Send(RemoveProvider(Lium)) | (Cancel) safe
+
+
+=== settings, off-trouble ===
+heading   Auto-stop
+tile      Idle timeout | (−) | 30 min | (+) | Up to $0.23 idle cost
+tile      Max session length | (−) | 12 hours | (+) | Max $5.40 per session
+heading   Model & server
+select    Model | Qwen4 Heretic | Qwen4 Heretic, Muse Glimmer
+select    Preferred GPU | Any GPU | Any GPU, 32 GB+ GPU, 24 GB GPU, RTX 5090, RTX PRO 4500, RTX PRO 4000, RTX 3090, RTX 4090
+select    Context | 65,536 tokens | 32,768 tokens, 65,536 tokens, 131,072 tokens
+select    Reasoning effort | High | Off, Low, High, XHigh
+field     Local API port | 8933 | empty: 8933
+heading   OpenCode
+item      Display name & guide | Shown as Icepick · icepick-01 | (Set up OpenCode)
+switch    Set Icepick as default in OpenCode | Restores your previous model when the GPU stops | off
+heading   Local API
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | Ends in 7e4d
+button    (New key)
+heading   GPU VPN
+switch    GPU VPN proxy | Optional SOCKS5 + HTTP exit proxy through the GPU's encrypted SSH tunnel. No admin password; local and private addresses blocked on the GPU. | off
+field     VPN proxy port | 10808 | empty: 10808
+switch    Install updates automatically | on
+card      RunPod | Card, Crypto / USDT (KYC) | Key rejected <Red>
+          – <Plain> | balance | (Test) | (Remove)
+card      Vast | Card, Crypto / USDT | Cap $1.20/hr <Plain> | (8 RTX 5090 from $0.45/hr)
+          $1.70 <Amber> | ~3 hrs at current prices | (Test) | (Remove)
+card      Lium | Card, Crypto / USDT | Lium didn't respond <Red>
+          – <Plain> | balance | (Test) | (Remove)
+question  Remove Lium | Remove Lium?
+          Icepick will remove this API key. You won't be able to rent on Lium until you reconnect it. Your account and balance won't be affected.
+          (Remove) Send(RemoveProvider(Lium)) | (Cancel) safe
+
+
+=== settings, ready ===
+heading   Auto-stop | Applies next start
+tile      Idle timeout | (−) | 30 min | (+) | Up to $0.32 idle cost
+tile      Max session length | (−) | 12 hours | (+) | Max $7.56 per session
+heading   Model & server
+select    Model | Qwen4 Heretic | Qwen4 Heretic, Muse Glimmer
+select    Preferred GPU | Applies next start | Any GPU | Any GPU, 32 GB+ GPU, 24 GB GPU, RTX 5090, RTX PRO 4500, RTX PRO 4000, RTX 3090, RTX 4090
+select    Context | Applies next start | 65,536 tokens | 32,768 tokens, 65,536 tokens, 131,072 tokens
+select    Reasoning effort | High | Off, Low, High, XHigh
+field     Local API port | 8933 | empty: 8933
+heading   OpenCode
+item      Display name & guide | Shown as Icepick · icepick-01 | (Set up OpenCode)
+switch    Set Icepick as default in OpenCode | Restores your previous model when the GPU stops | off
+heading   Local API
+copy      Base URL | http://127.0.0.1:8933/v1
+copy      API key | Ends in 7e4d
+button    (New key)
+heading   GPU VPN | Applies next start
+switch    GPU VPN proxy | Optional SOCKS5 + HTTP exit proxy through the GPU's encrypted SSH tunnel. No admin password; local and private addresses blocked on the GPU. | off
+field     VPN proxy port | 10808 | empty: 10808
+switch    Install updates automatically | on
+card      RunPod | Card, Crypto / USDT (KYC) | Add funds to start <Amber> | (1 RTX 5090 from $1.39/hr)
+          −$0.05 <Red> | balance | (Test) | (Remove)
+card      Vast | Card, Crypto / USDT | Cap $1.20/hr <Plain> | (8 RTX 5090 from $0.45/hr)
+          $6.10 <Mint> | ~13 hrs at current prices | (Test) | (Remove)
+card      Lium | Card, Crypto / USDT | Cap $1.20/hr <Plain> | (8 RTX 5090 from $0.50/hr)
+          $19.22 <Mint> | ~30 hrs at current prices | (Test) | (-Remove-) | GPU running
+question  Remove Lium | Stop the GPU first
+          Icepick needs your Lium key to stop the running GPU.
+          (Stop GPU) Ask(Stop) | (Cancel) safe
+
+
+=== settings, about: a release, a package between two of them, no package ===
+heading   About
+item      Version 0.3.0, built 24 December 2026, 18:20 | (Copy)
+          --version | Icepick 0.3.0 (v0.3.0, commit 2b06b1e3a, built 24 December 2026, 18:20)
+item      Open-source licenses | (Open)
+heading   About
+item      Version 0.3.0, built 24 December 2026, 18:20 | v0.3.0 and 4 changes, commit 2b06b1e3a | (Copy)
+          --version | Icepick 0.3.0 (v0.3.0 and 4 changes, commit 2b06b1e3a, built 24 December 2026, 18:20)
+item      Open-source licenses | (Open)
+heading   About
+item      Version 0.3.0, development | Development build, not a release | (Copy)
+          --version | Icepick 0.3.0 (development)
+item      Open-source licenses | (Open)
+
+
+=== a newer Icepick ===
+notice    Version 0.3.1 is available | (What's new) | (Install) Install
+notice    Version 0.3.1 is available | (What's new) | Download failed. | (Try again) Install
+notice    Downloading version 0.3.1… | (What's new)
+notice    Version 0.3.1 is ready | (What's new) | Installs next time you open Icepick. | (Restart now) Restart
+notice    Version 0.3.1 is ready | (What's new) | Installs on next launch after “icepick mcp” exits.
+notice    Version 0.3.1 is ready | (What's new) | Installs on next launch once no GPU is running.
+sheet     What's new in 0.3.1 | Faster. / Better. | (Close)
+notice    Version 0.3.1 is available | (What's new) | Move Icepick to Applications and reopen it to enable automatic updates. | (Download) Download | (Close)
+notice    Version 0.3.1 is available | (What's new) | Icepick doesn't have permission to update its app folder. | (Download) Download | (Close)
+question  Version 0.3.1 failed to start | Restored Icepick 0.3.0. Your settings and keys are intact. Version 0.3.1 will be skipped until the next release. | (OK) safe
+
+
+=== New key ===
+question  New key | Create a new API key?
+          Starting with your next session, tools using the old key will stop working.
+          (Create new key) Send(NewIcepickKey) | (Keep current key) safe
+
+
+=== log, setup ===
+title     Log | (-Copy all-) | (Open log folder) | No session yet. Logs appear once you start a GPU.
+
+
+=== log, ready ===
+title     Log | Pod `lm-04169` | (Copy all) | (Open log folder)
+          20:13:08  Rented on Lium, South Korea, $0.63 an hour
+          20:13:48  Image loaded
+          20:14:28  Connected
+          20:15:08  Downloading from asia
+          20:15:48  Ready after 2:59
+
+
+=== market while the GPU is on ===
+title     Available GPUs | Stop the GPU to rent another
+filter    Region | All regions | All regions, America, Asia, Europe, Middle East
+filter    Provider | All providers | All providers, RunPod, Vast, Lium
+filter    GPU | Any GPU | Any GPU, 32 GB+, 24 GB, RTX 5090
+filter    Order | Best first | Best first, Cheapest, Fastest start
+switch    Include spot GPUs | off
+count     17 offers
+  (off)   South Korea <Best pick> | [Vast] | ~3:30 start, 99.6% uptime | $0.45/hr ~$0.21/1M
+  (off)   Japan | [Lium] | ~4:00 start, 99.4% uptime | $0.50/hr ~$0.23/1M
+  (off)   United States | [Lium] | ~5:20 start, 98.7% uptime | $0.50/hr ~$0.23/1M
+
+
+=== nobody has the session, ready ===
+word      LOST | still | Red, Half to 1.00, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+money     $1.35 | spent | As of 22:22 · $0.63/hr | ice blue
+end       **GPU not monitored** | The keychain said no. | <Red>
+button    (Stop GPU) | Danger | Ask(Stop)
+menu      GPU not monitored | RTX 5090 on Lium, South Korea | $1.35 spent at 22:22 · $0.63/hr
+menu      (Stop GPU…)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     GPU not monitored | The background session ended at 22:22. The keychain said no.  | (Reconnect) | (Stop GPU) Ask(Stop)
+warning   The GPU **may still be running and cost $0.63/hr**. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more.
+heading   Last known at 22:22
+fact      State | On
+fact      Spent | $1.35
+provider  (Open Lium)
+Pod ID    lm-04169 | (Copy pod ID)
+question  Stop the GPU? | Icepick can't stop it right now, but will stop it as soon as the session reconnects. You can also delete it on the Lium website. | (Stop GPU) | (Not now)
+question  GPU not monitored | If you quit now, it may keep running and cost $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more. | (Try to stop and quit) | (Quit, may keep billing) | (Cancel)
+
+
+=== nobody has the session, ready, stop waits ===
+word      LOST | still | Red, Half to 1.00, beam 0.00
+place     RTX 5090 on [Lium], South Korea
+money     $1.35 | spent | As of 22:22 · $0.63/hr | ice blue
+end       **GPU not monitored** | The keychain said no. | <Red>
+button    (-Waiting to stop-) | Stop
+menu      GPU not monitored | RTX 5090 on Lium, South Korea | $1.35 spent at 22:22 · $0.63/hr
+menu      (-Waiting to Stop-)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     GPU not monitored | The background session ended at 22:22. The keychain said no.  | (-Waiting to stop-)
+warning   The GPU **may still be running and cost $0.63/hr**. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more. Icepick will stop it as soon as it reconnects.
+heading   Last known at 22:22
+fact      State | On
+fact      Spent | $1.35
+provider  (Open Lium)
+Pod ID    lm-04169 | (Copy pod ID)
+question  GPU not monitored | If you quit now, it may keep running and cost $0.63/hr. Without Icepick running, idle auto-stop won't trigger. Lium will hard-stop it at 08:13, costing up to $6.10 more. | (Try to stop and quit) | (Quit, may keep billing) | (Cancel)
+
+
+=== nobody has the session, off ===
+word      LOST | still | Dark, Nothing to 1.00, beam 0.00
+place     Session disconnected
+money     – | spent | As of 22:22
+end       **Showing last known state** | The keychain said no. | <Amber>
+button    (Reconnect) | Start | TakeOver
+menu      Session disconnected
+menu      (Reconnect)
+menu      (Copy Base URL)
+menu      (Open Icepick)
+menu      (Settings…) | Cmd+,
+menu      (Quit Icepick) | Cmd+Q
+title     Session disconnected | The background session ended at 22:22. The keychain said no. No GPU was running. | (Reconnect)
+heading   Last known at 22:22
+fact      State | Off
+
+
+=== connect and edit ===
+sheet     new, empty | Connect Lium
+          API key | (Get a Lium API key) https://lium.io/api-keys
+          Paste your Lium API key
+          (-Connect-) | (Cancel) | (Sign up on Lium) https://lium.io/register?ref=LIUM-0ACHKZFB
+sheet     new, typed | Connect Lium
+          API key
+          Paste your Lium API key
+          (Connect) | (Cancel) | (Sign up on Lium) https://lium.io/register?ref=LIUM-0ACHKZFB
+sheet     testing | Connect Lium
+          API key | Ring Checking Lium… <Plain>
+          Paste your Lium API key
+          (Connect) | (Cancel) | (Sign up on Lium) https://lium.io/register?ref=LIUM-0ACHKZFB
+sheet     testing, and Connect was pressed | Connect Lium
+          API key | Ring Checking Lium… <Plain>
+          Paste your Lium API key
+          (-Connect-) | (Cancel) | (Sign up on Lium) https://lium.io/register?ref=LIUM-0ACHKZFB
+sheet     works | Connect Lium
+          API key | Check Key verified <Mint>
+          Paste your Lium API key
+          **$19.22** ~38 hrs at current prices <Mint> | **8** GPUs from $0.50/hr <Plain>
+          (Connect) | (Cancel) | (Sign up on Lium) https://lium.io/register?ref=LIUM-0ACHKZFB
+sheet     works, every GPU costs more than the limit | Connect Lium
+          API key | Check Key verified <Mint>
+          Paste your Lium API key
+          **$19.22** ~14 hrs at current prices <Mint> | **2** GPUs from $1.35/hr <Plain>
+          Max price per hour | (−) | $1.20 | (+) | Lowest now $1.35/hr <Amber>
+          (Connect) | (Cancel) | (Sign up on Lium) https://lium.io/register?ref=LIUM-0ACHKZFB
+sheet     works, no money, nothing free | Connect Vast
+          API key | Check Key verified <Mint>
+          Paste your Vast API key
+          **$0.00** Add funds to start <Red> | **0** GPUs available <Plain>
+          (Connect) | (Cancel)
+sheet     refused | Connect RunPod
+          API key | (Get a RunPod API key) https://console.runpod.io/user/credentials
+          Paste your RunPod API key | red border
+          RunPod rejected this key. Check that you copied all of it. <Red>
+          (Connect) | (Cancel)
+sheet     silent | Connect Vast
+          API key
+          Paste your Vast API key
+          Vast didn't respond. Try again in a moment. <Red>
+          (Connect) | (Cancel)
+sheet     edit | Edit Lium
+          API key
+          Paste a new API key to replace …84dd
+          Max price per hour | (−) | $1.20 | (+) | Lowest now $0.50/hr <Plain>
+          (Save) | (Cancel)
+sheet     edit, limit too low | Edit Vast
+          API key
+          Paste a new API key to replace …c0de
+          Max price per hour | (-−-) | $0.30 | (+) | Lowest now $0.45/hr <Amber>
+          (Save) | (Cancel)
+sheet     another key while the GPU is on | Edit Lium
+          API key
+          Paste a new API key to replace …84dd
+          Stop the GPU first — only your current Lium key can stop it. <Amber>
+          Max price per hour | (−) | $1.20 | (+) | Lowest now $0.50/hr <Plain>
+          (-Save-) | (Cancel)
+sheet     edit | Edit RunPod
+          API key
+          Paste a new API key to replace …a1b2
+          Cloud | Data centers | Data centers, Community
+          (Save) | (Cancel)
+
+
+=== opencode sheet ===
+sheet     default, no desktop | Use with OpenCode
+          Name in OpenCode | Icepick | icepick-01 | (Save to OpenCode)
+desktop   OpenCode Desktop | Click the model selector at the bottom of the chat and pick **Icepick**. | (Get OpenCode) https://opencode.ai
+cli       OpenCode CLI | opencode run -m icepick/icepick-01 | Or type `/models` inside `opencode` and pick **Icepick**.
+          (Close)
+sheet     custom, desktop, saved | Use with OpenCode
+          Name in OpenCode | Private 5090 | icepick-01 | (Saved)
+desktop   OpenCode Desktop | Click the model selector at the bottom of the chat and pick **Private 5090**. | (Open OpenCode)
+cli       OpenCode CLI | opencode run -m icepick/icepick-01 | Or type `/models` inside `opencode` and pick **Private 5090**.
+          (Close)
+
+
+=== vpn sheet ===
+sheet     Use GPU VPN in other apps
+status    Active · South Korea | 127.0.0.1:10808 · SOCKS5 (remote DNS) & HTTP/HTTPS · no password
+copy      SOCKS5 URL | Firefox, Telegram, SwitchyOmega / FoxyProxy, Proxifier, Clash | socks5h://127.0.0.1:10808 | (Copy SOCKS5 URL)
+copy      HTTP proxy URL | Chrome, Electron apps, macOS / Windows System Proxy | http://127.0.0.1:10808 | (Copy HTTP proxy URL)
+copy      Host & port | Apps with separate Host and Port fields | 127.0.0.1:10808 | (Copy Host & port)
+copy      Shell export | Terminals, curl, git, scripts | export ALL_PROXY=socks5h://127.0.0.1:10808 HTTP_PROXY=http://127.0.0.1:10808 HTTPS_PROXY=http://127.0.0.1:10808 | (Copy Shell export)
+copy      Verify exit IP | Check the GPU exit IP from a terminal | curl --proxy socks5h://127.0.0.1:10808 https://api.ipify.org | (Copy Verify exit IP)
+setup     Browsers, Telegram & System Proxy | Choose SOCKS5 or HTTP proxy, set host 127.0.0.1 and port 10808. Leave username and password blank; enable "Proxy DNS" if shown.
+warning   Provider traffic fees are outside spending limits
+caveat    127.0.0.1 only. The GPU blocks private, LAN and cloud metadata addresses.
+caveat    VPN stops with the GPU. Traffic does not extend the idle limit.
+          (Close)
+
+
+=== stats ===
+stats     7d, by gpu | $10.09 | 17–23 Dec | 8 · WITA
+fact      Runtime | 22h 25m
+fact      Tokens | 10.61M | 10,609,200 generated tokens
+fact      Realized $/1M | $0.95 | Spend per million generated tokens
+limit     Daily limit | $1.46 / $5.00 | 29% | <Ice> | Daily limit: $1.46 of $5.00, 29% used
+limit     Monthly limit | $10.09 / $50.00 | 20% | <Ice> | Monthly limit: $10.09 of $50.00, 20% used
+switch    Auto-stop at limit | on
+group     RTX 5090 | $6.05 | 9h 19m | 6.85M tok | 60% of spend
+group     RTX PRO 4000 | $1.71 | 6h 06m | 1.91M tok | 17% of spend
+group     RTX 4090 | $1.38 | 2h 00m | 694.1K tok | 14% of spend
+group     RTX 3090 | $0.95 | 5h 00m | 1.15M tok | 9% of spend
+session   23 Dec | 17:13 | RTX 5090 · Qwen4 | Lium | Idle stop | $1.46
+session   22 Dec | 16:32 | RTX 5090 · Qwen4 | RunPod | $2.07
+session   21 Dec | 19:32 | RTX 3090 · Muse | Vast | Idle stop | $0.38
+session   20 Dec | 14:32 | RTX PRO 4000 · Muse | Lium | Max time | $1.68
+session   19 Dec | 20:25 | RTX PRO 4000 · Qwen4 | Vast | Error | $0.03
+session   19 Dec | 15:32 | RTX 4090 · Muse | RunPod | $1.38
+stats     today, by provider | $2.92 | Live · $1.46 | 23 Dec | 2 · WITA
+fact      Runtime | 4h 38m
+fact      Tokens | 1.75M | 1,745,770 generated tokens
+fact      Realized $/1M | $1.67 | Spend per million generated tokens
+limit     Daily limit | $2.92 today | <Plain> | Daily limit off, $2.92 spent today
+limit     Monthly limit | $11.55 this month | <Plain> | Monthly limit off, $11.55 spent this month
+switch    Auto-stop at limit | off | Set a limit first
+group     Lium | $2.92 | 4h 38m | 1.75M tok | 100% of spend
+session   23 Dec | 20:13 | RTX 5090 · Qwen4 | Lium | Live | $1.46
+session   23 Dec | 17:13 | RTX 5090 · Qwen4 | Lium | Idle stop | $1.46
+stats     empty | $0.00 | 17–23 Dec
+fact      Runtime | 0s
+fact      Tokens | 0 | 0 generated tokens
+fact      Realized $/1M | – | Spend per million generated tokens
+limit     Daily limit | $0.00 today | <Plain> | Daily limit off, $0.00 spent today
+limit     Monthly limit | $0.00 this month | <Plain> | Monthly limit off, $0.00 spent this month
+switch    Auto-stop at limit | off | Set a limit first
+empty     No sessions yet.
+question  Budget stop | Stop the GPU now?
+          You’ve already reached this limit. Applying it stops the running GPU and blocks new starts.
+          (Apply and stop) | (Cancel) safe
+
+
+=== redesign: checking ===
+sidebar   Checking <Amber>
+status    Checking <Amber>
+page      Checking
+connect   Checking | <Amber> | Off
+  node    GPU | Checking… | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: checking-known ===
+sidebar   Checking <Amber> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Checking <Amber>
+page      Checking
+button    (Stop GPU) Ask(Stop)
+connect   Checking | <Amber> | Off
+  node    RTX 5090 | Checking… | <Amber>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: checking-silent ===
+sidebar   Checking <Amber>
+status    Checking <Amber>
+page      Checking
+connect   Checking | <Amber> | Off
+  node    GPU | Checking… | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: setup ===
+sidebar   Setup <Plain>
+status    Setup <Plain>
+page      Setup
+connect   Setup | <Plain> | Off
+  node    GPU | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off-first ===
+sidebar   Off <Plain>
+status    Off <Plain>
+page      Off | Best pick | Vast · South Korea
+hero      RTX 5090 | $0.45/hr | ~$0.21
+fit       Vision · Abliterated · 32 GB · UD-Q4_K_XL · 65K
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       RTX 5090 | Vast · $0.45/hr · 600 tok/s
+  card    > Any GPU | RTX 5090 · 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M
+  card    RTX 5090 | 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M | <best>
+button    (Start GPU) Send(Start(None))
+connect   Off | <Plain> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off ===
+sidebar   Off <Plain>
+status    Off <Plain>
+page      Off | Best pick | Vast · South Korea
+hero      RTX 5090 | $0.45/hr | ~$0.21
+fit       Vision · Abliterated · 32 GB · UD-Q4_K_XL · 65K
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       RTX 5090 | Vast · $0.45/hr · 600 tok/s
+  card    > Any GPU | RTX 5090 · 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M
+  card    RTX 5090 | 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M | <best>
+button    (Start GPU) Send(Start(None))
+connect   Off | <Plain> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off-muse ===
+sidebar   Off <Plain>
+status    Off <Plain>
+page      Off | Best pick | Vast · South Korea
+hero      RTX 5090 | $0.45/hr | ~$0.25
+fit       Vision · Abliterated · 32 GB · NVFP4T · 131K
+model     Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     > Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       RTX 5090 | Vast · $0.45/hr · 510 tok/s
+  card    > Any GPU | RTX 5090 · 32 GB | $0.45/hr | 510 tok/s | ~$0.25/1M
+  card    RTX 5090 | 32 GB | $0.45/hr | 510 tok/s | ~$0.25/1M | <best>
+button    (Start GPU) Send(Start(None))
+connect   Off | <Plain> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off-asking ===
+sidebar   Off <Plain>
+status    Off <Plain>
+page      Off
+hero      CHECKING OFFERS...
+fit       Vision · Abliterated · 24 GB+ · up to 131K
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 24 GB+ · up to 131K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 24 GB+ · up to 262K
+gpu       Any GPU | Checking RunPod, Vast and Lium…
+  card    > (-Any GPU-) | Checking… | — | — | —
+button    (-Start GPU-)
+connect   Off | <Plain> | Off
+  node    GPU | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off-none ===
+sidebar   Off <Plain>
+status    Off <Plain>
+page      Off | No offers
+hero      NO GPU AVAILABLE
+actions   Refresh | Open Market
+connect   Off | <Plain> | Off
+  node    GPU | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off-trouble ===
+sidebar   Off <Plain>
+status    Off <Plain>
+page      Off | Best pick | Vast · South Korea
+warning   RunPod rejected the key, Lium didn't respond | Providers
+hero      RTX 5090 | $0.45/hr | ~$0.21
+fit       Vision · Abliterated · 32 GB · UD-Q4_K_XL · 65K
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       RTX 5090 | Vast · $0.45/hr · 600 tok/s
+  card    > Any GPU | RTX 5090 · 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M
+  card    RTX 5090 | 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M | <best>
+button    (Start GPU) Send(Start(None))
+connect   Off | <Plain> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off-unsure ===
+sidebar   Unknown <Amber>
+status    Unknown <Amber>
+page      Off | Best pick | Vast · South Korea
+warning   A GPU may still be running · Lium didn't respond | Check again
+hero      RTX 5090 | $0.45/hr | ~$0.21
+fit       Vision · Abliterated · 32 GB · UD-Q4_K_XL · 65K
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       RTX 5090 | Vast · $0.45/hr · 600 tok/s
+  card    > Any GPU | RTX 5090 · 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M
+  card    RTX 5090 | 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M | <best>
+button    (Start GPU) Ask(Start)
+connect   Unknown | <Amber> | Off
+  node    GPU · Unknown | May be running | <Amber>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off-at-most ===
+sidebar   Off <Plain>
+status    Off <Plain>
+page      Off | Best pick | Vast · South Korea
+hero      RTX 5090 | $0.45/hr | ~$0.21
+fit       Vision · Abliterated · 32 GB · UD-Q4_K_XL · 65K
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       RTX 5090 | Vast · $0.45/hr · 600 tok/s
+  card    > Any GPU | RTX 5090 · 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M
+  card    RTX 5090 | 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M | <best>
+button    (Start GPU) Send(Start(None))
+connect   Off | <Plain> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: starting-rent ===
+sidebar   Starting 0% <Ice> | (Cancel start) Ask(Stop)
+status    Starting <Ice>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Starting
+button    (Cancel start) Ask(Stop)
+connect   Starting | <Ice> | Starting
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Starting | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: starting-asked ===
+sidebar   Starting 0% <Ice> | $0.00 · 0:04 | (Cancel start) Ask(Stop)
+status    Starting <Ice>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Starting
+button    (Cancel start) Ask(Stop)
+connect   Starting | <Ice> | Starting
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Starting | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: starting-image ===
+sidebar   Starting 14% <Ice> | $0.00 · 0:20 | (Cancel start) Ask(Stop)
+status    Starting <Ice>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Starting
+button    (Cancel start) Ask(Stop)
+connect   Starting | <Ice> | Starting
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Starting | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: starting-download ===
+sidebar   Starting 65% <Ice> | $0.02 · 1:59 | (Cancel start) Ask(Stop)
+status    Starting <Ice>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Starting
+button    (Cancel start) Ask(Stop)
+connect   Starting | <Ice> | Starting
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Starting | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: starting-muse ===
+sidebar   Starting 65% <Ice> | $0.01 · 1:20 | (Cancel start) Ask(Stop)
+status    Starting <Ice>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Starting
+button    (Cancel start) Ask(Stop)
+connect   Starting | <Ice> | Starting
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Starting | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: starting-check ===
+sidebar   Starting 71% <Ice> | $0.03 · 2:47 | (Cancel start) Ask(Stop)
+status    Starting <Ice>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Starting
+button    (Cancel start) Ask(Stop)
+connect   Starting | <Ice> | Starting
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Starting | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: starting-second ===
+sidebar   Starting 59% <Ice> | $0.01 · 1:00 | (Cancel start) Ask(Stop)
+status    Starting <Ice>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Starting
+button    (Cancel start) Ask(Stop)
+connect   Starting | <Ice> | Starting
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Starting | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: starting-silent ===
+sidebar   No response <Amber> | $0.02 · 2:10 | (Cancel start) Ask(Stop)
+status    No response <Amber>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Starting
+button    (Cancel start) Ask(Stop)
+connect   No response | <Amber> | Starting
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Starting | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: ready ===
+sidebar   Live <Mint> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Live <Mint>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $1.46 | 2:19:02 | Generating <Ice>
+writing   547 tok/s | 0.27
+reading   Reading | 14.9K tok/s | 0.57
+end       **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Live | <Mint> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-vpn ===
+sidebar   Live <Mint> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Live <Mint>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $1.46 | 2:19:02 | Generating <Ice>
+writing   547 tok/s | 0.27
+reading   Reading | 14.9K tok/s | 0.57
+end       **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop) | VPN · South Korea
+connect   Live | <Mint> | Vpn
+  node    RTX 5090 | South Korea | <Ice>
+  node    GPU VPN | Connected | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | on, locked | Connected · South Korea <Mint> | Fixed until this GPU stops | 127.0.0.1:10808 | can be copied
+
+
+=== redesign: ready-vpn-next ===
+sidebar   Live <Mint> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Live <Mint>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $1.46 | 2:19:02 | Generating <Ice>
+writing   547 tok/s | 0.27
+reading   Reading | 14.9K tok/s | 0.57
+end       **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Live | <Mint> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | On at next start | 127.0.0.1:10808
+
+
+=== redesign: ready-muse ===
+sidebar   Live <Mint> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Live <Mint>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Muse-Glimmer-1.5-30B
+session   $1.46 | 2:19:02 | Generating <Ice>
+writing   366 tok/s | 0.18
+reading   Reading | 4.5K tok/s | 0.17
+end       **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Live | <Mint> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-quiet ===
+sidebar   Idle <Amber> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Idle <Amber>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $1.46 | 2:19:02 | Idle · 0:14 <Plain>
+writing   0 tok/s | 0.00
+reading   Last prompt | 14.9K tok/s | 0.57
+end       **Auto-stops in 29:46** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Idle | <Amber> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-soon ===
+sidebar   Idle <Amber> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Idle <Amber>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $1.46 | 2:19:02 | Idle · 25:24 <Plain>
+writing   0 tok/s | 0.00
+reading   Reading | Unmeasured | 0.00
+end       **Auto-stops in 4:36** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Amber>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Idle | <Amber> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-new ===
+sidebar   Idle <Amber> | $0.03 · 3:00 | (Stop GPU) Ask(Stop)
+status    Idle <Amber>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $0.03 | 3:00 | Idle · 0:04 <Plain>
+writing   0 tok/s | 0.00
+reading   Reading | Unmeasured | 0.00
+end       **Auto-stops in 29:56** if your computer stays awake | Hard stop 10:29 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Idle | <Amber> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-first ===
+sidebar   Idle <Amber> | $0.03 · 3:00 | (Stop GPU) Ask(Stop)
+status    Idle <Amber>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $0.03 | 3:00 | Waiting for requests <Plain>
+writing   0 tok/s | 0.00
+reading   Reading | Unmeasured | 0.00
+end       **Auto-stops in 29:00** if your computer stays awake | Hard stop 10:29 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Idle | <Amber> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-silent ===
+sidebar   No response <Amber> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    No response <Amber>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $1.46 | 2:19:02 | No response for 0:25 <Amber>
+writing   — | 0.00
+reading   Last prompt | 14.9K tok/s | 0.57
+end       **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   No response | <Amber> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-restarting ===
+sidebar   Restarting <Amber> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Restarting <Amber>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $1.46 | 2:19:02 | Engine restarting <Amber>
+writing   0 tok/s | 0.00
+reading   Last prompt | 14.9K tok/s | 0.57
+end       **Auto-stops in 29:56** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Restarting | <Amber> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-ending ===
+sidebar   Live <Mint> | $7.52 · 11:55:50 | (Stop GPU) Ask(Stop)
+status    Live <Mint>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $7.52 | 11:55:50 | Generating <Ice>
+writing   547 tok/s | 0.27
+reading   Reading | 14.9K tok/s | 0.57
+end       **Auto-stops in 4:10** (max limit) | Hard stop 22:36 · max $7.56 | <Amber>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Live | <Mint> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-another ===
+sidebar   Live <Mint> | $1.46 · 2:19:02 | Also running: Vast, $0.45/hr | (Stop Lium GPU) Ask(Stop)
+status    Live <Mint>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+warning   Second GPU running on Vast · $0.45/hr
+session   $1.46 | 2:19:02 | Generating <Ice>
+writing   547 tok/s | 0.27
+reading   Reading | 14.9K tok/s | 0.57
+end       **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop Lium GPU) Ask(Stop)
+connect   Live | <Mint> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: ready-bare ===
+sidebar   Live <Mint> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Live <Mint>
+hardware  RTX 5090 | Lium · South Korea | $0.63/hr
+page      Ready | Qwen4-35B-A3B
+session   $1.46 | 2:19:02 | Generating <Ice>
+writing   547 tok/s | 0.27
+reading   Reading | 14.9K tok/s | 0.57
+end       **Auto-stop: 30m idle** if your computer stays awake | Hard stop 08:13 · max $7.56 | <Ice>
+actions   Open in OpenCode | OpenCode setup | Set up OpenCode
+button    (Stop GPU) Ask(Stop)
+connect   Live | <Mint> | Ssh
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | SSH | <Ice>
+  node    Workstation | Local API | <Ice>
+  tool    OpenCode | Manual | (Open in OpenCode)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Listening
+  tool    GPU VPN | off, locked | Off <Plain> | Fixed until this GPU stops | 127.0.0.1:10808
+
+
+=== redesign: stopping ===
+sidebar   Stopping <Amber> | $1.46 · 2:19:02
+status    Stopping <Amber>
+page      Stopping
+connect   Stopping | <Amber> | Stopping
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Closing | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Offline <Plain> | 127.0.0.1:10808
+
+
+=== redesign: stopping-unlisted ===
+sidebar   Stopping <Amber> | $0.01 · 0:40
+status    Stopping <Amber>
+page      Stopping
+connect   Stopping | <Amber> | Stopping
+  node    RTX 5090 | South Korea | <Ice>
+  node    Tunnel | Closing | <Amber>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Offline <Plain> | 127.0.0.1:10808
+
+
+=== redesign: failed-gone ===
+sidebar   Failed <Amber>
+status    Failed <Amber>
+page      Failed
+button    (Start best pick) Send(Start(None))
+connect   Failed | <Amber> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: failed-money ===
+sidebar   Failed <Amber>
+status    Failed <Amber>
+page      Failed
+button    (Start best pick) Send(Start(None))
+connect   Failed | <Amber> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: failed-start ===
+sidebar   Action needed <Red> | $0.03 · 3:15 | (Stop GPU) Ask(Stop)
+status    Action needed <Red>
+page      Failed
+button    (Stop GPU) Ask(Stop)
+connect   Action needed | <Red> | Lost
+  node    RTX 5090 | South Korea | <Red>
+  node    Tunnel | Lost link | <Red>
+  node    Workstation | Local only | <Ice>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Offline <Red> | 127.0.0.1:10808
+
+
+=== redesign: failed-stop ===
+sidebar   Action needed <Red> | $1.46 · 2:19:02 | (Stop again) Send(Stop)
+status    Action needed <Red>
+page      Failed
+button    (Stop again) Send(Stop)
+connect   Action needed | <Red> | Lost
+  node    GPU · Unknown | South Korea | <Red>
+  node    Tunnel | Lost link | <Red>
+  node    Workstation | Local only | <Ice>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Offline <Red> | 127.0.0.1:10808
+
+
+=== redesign: failed-lost ===
+sidebar   Action needed <Red> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Action needed <Red>
+page      Failed
+button    (Stop GPU) Ask(Stop)
+connect   Action needed | <Red> | Lost
+  node    GPU · Unknown | South Korea | <Red>
+  node    Tunnel | Lost link | <Red>
+  node    Workstation | Local only | <Ice>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Offline <Red> | 127.0.0.1:10808
+
+
+=== redesign: failed-broke ===
+sidebar   Failed <Amber>
+status    Failed <Amber>
+page      Failed
+button    (Start best pick) Send(Start(None))
+connect   Failed | <Amber> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: failed-leftover ===
+sidebar   Action needed <Red> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Action needed <Red>
+page      Failed
+button    (Stop GPU) Ask(Stop)
+connect   Action needed | <Red> | Lost
+  node    RTX 5090 | South Korea | <Red>
+  node    Tunnel | Lost link | <Red>
+  node    Workstation | Local only | <Ice>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Offline <Red> | 127.0.0.1:10808
+
+
+=== redesign: failed-strange ===
+sidebar   Action needed <Red> | $1.46 · 2:19:02 | (Stop GPU) Ask(Stop)
+status    Action needed <Red>
+page      Failed
+button    (Stop GPU) Ask(Stop)
+connect   Action needed | <Red> | Lost
+  node    GPU · Unknown | South Korea | <Red>
+  node    Tunnel | Lost link | <Red>
+  node    Workstation | Local only | <Ice>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off, locked | Offline <Red> | 127.0.0.1:10808
+
+
+=== redesign: off, own pick ===
+sidebar   Off <Plain>
+status    Off <Plain>
+page      Off | Selected offer | Vast · Thailand | can be reset
+hero      RTX 5090 | $0.53/hr | ~$0.25
+fit       Vision · Abliterated · 32 GB · UD-Q4_K_XL · 65K
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       RTX 5090 | Vast · $0.53/hr · 600 tok/s
+  card    Any GPU | RTX 5090 · 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M
+  card    > RTX 5090 | 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M | <best>
+button    (Start GPU) Send(Start(Some(OfferId { provider: Vast, reference: "vast-4104" })))
+note      $2.03 download fee | <Amber>
+connect   Off | <Plain> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: off, limit reached ===
+sidebar   Off <Plain> | Daily limit reached ($1.00)
+status    Off <Plain>
+page      Off | Best pick | Vast · South Korea
+hero      RTX 5090 | $0.45/hr | ~$0.21
+fit       Vision · Abliterated · 32 GB · UD-Q4_K_XL · 65K
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       RTX 5090 | Vast · $0.45/hr · 600 tok/s
+  card    > Any GPU | RTX 5090 · 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M
+  card    RTX 5090 | 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M | <best>
+button    (-Start GPU-)
+note      Daily limit reached ($1.00) | <Red>
+limit     Today | $1.46 / $1.00 | 1.00 <Red>
+connect   Off | <Plain> | Off
+  node    RTX 5090 | Off | <Plain>
+  node    Tunnel | Off | <Plain>
+  node    Workstation | Idle | <Plain>
+  tool    OpenCode | Standby | (-Open in OpenCode-)
+  tool    Local API | http://127.0.0.1:8933/v1 | •••••••••••••••• | Standby
+  tool    GPU VPN | off | Off <Plain> | 127.0.0.1:10808
+
+
+=== redesign: market ===
+money     RunPod | −$0.05 | <Red>
+money     Vast | $6.10 | <Mint>
+money     Lium | $19.22 | <Mint>
+model     > Qwen4-35B-A3B | Heretic v3 | Vision · Abliterated | 32 GB · UD-Q4_K_XL · 65K
+model     Muse-Glimmer-1.5-30B | Unbound | Vision · Abliterated | 32 GB · NVFP4T · 131K
+gpu       Any GPU · RTX 5090 | Vast · $0.45/hr · 600 tok/s
+  card    > Any GPU | RTX 5090 · 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M
+  card    RTX 5090 | 32 GB | $0.45/hr | 600 tok/s | ~$0.21/1M | <best>
+
+
+=== redesign: nobody has the session ===
+sidebar   Not monitored <Red> | $1.35 · 2:09:02

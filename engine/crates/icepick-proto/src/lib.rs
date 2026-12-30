@@ -1,0 +1,20 @@
+//! Types shared by the pod API, CLI and desktop app.
+//! Compatibility is checked against frozen fixtures of the former Go implementation.
+
+pub mod agent;
+pub mod catalog;
+pub mod config;
+pub mod control;
+pub mod gotime;
+pub mod release;
+
+pub use agent::*;
+pub use config::*;
+pub use control::*;
+pub use gotime::GoTime;
+pub use release::*;
+
+#[cfg(test)]
+mod tests;
+#[cfg(test)]
+mod testutil;

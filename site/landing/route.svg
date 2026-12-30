@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330"
+  fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="322" x2="900">
+      <stop stop-color="#6cfcff"/><stop offset=".34" stop-color="#6cfcff"/>
+      <stop offset=".52" stop-color="#f4f7ff"/><stop offset=".69" stop-color="#a282ff"/>
+      <stop offset="1" stop-color="#a282ff"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".42" y2="1">
+      <stop stop-color="#2a3041"/><stop offset=".4" stop-color="#0d101d"/><stop offset=".77" stop-color="#050711"/>
+      <stop offset="1" stop-color="#2a3041"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="1" y2=".68">
+      <stop stop-color="#6cfcff" stop-opacity=".22"/><stop offset=".57" stop-color="#050711" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#6cfcff" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="silicon" x2=".76" y2="1">
+      <stop stop-color="#6cfcff"/><stop offset=".16" stop-color="#a282ff"/>
+      <stop offset=".6" stop-color="#0d101d"/><stop offset="1" stop-color="#a282ff"/>
+    </linearGradient>
+    <radialGradient id="mist">
+      <stop stop-color="#6cfcff" stop-opacity=".32"/><stop offset="1" stop-color="#6cfcff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#a282ff" stop-opacity=".38"/><stop offset="1" stop-color="#a282ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bloom" x="-40%" y="-90%" width="180%" height="280%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <pattern id="floor" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0 48 24M48 0 0 24" stroke="#a3adc4" opacity=".19" stroke-width=".65"/>
+      <circle cx="24" cy="12" r=".9" fill="#a3adc4" opacity=".52"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="mat"><ellipse cx="600" cy="256" rx="830" ry="88" fill="url(#fade)"/></mask>
+    <pattern id="sky" width="101" height="87" patternUnits="userSpaceOnUse">
+      <path d="M0 0h101v87" stroke="#2a3041" opacity=".32"/>
+      <path d="M95 0h6v6M0 81v6h6M93 43h1M54 18h2M8 61h1M33 71h1M67 56h1" stroke="#a3adc4" opacity=".56"/>
+    </pattern>
+    <mask id="stars"><ellipse cx="600" cy="165" rx="700" ry="182" fill="url(#fade)"/></mask>
+    <pattern id="keyboard" width="11" height="9" patternUnits="userSpaceOnUse">
+      <path fill="#050711" stroke="#6cfcff" stroke-width=".75" d="M1 1h9v7H1Z"/>
+      <path d="M3 3h3" stroke="#6cfcff" stroke-width=".8"/>
+    </pattern>
+    <pattern id="tiles" width="14" height="16" patternUnits="userSpaceOnUse">
+      <rect width="12" height="14" fill="#050711" stroke="#a282ff" stroke-width=".8"/>
+      <path d="M3 2v9m3-9v9m3-9v9" stroke="#a282ff" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="strip" width="5" height="8" patternUnits="userSpaceOnUse">
+      <path d="M1 0v6" stroke="#6cfcff" stroke-width="2"/>
+    </pattern>
+    <!-- A bundle turns around the SSH axis. The fine, broken lines describe the outer sheath. -->
+    <path id="wave" d="M252 188C380 188 405 74 542 155S740 267 822 216Q861 188 948 188"/>
+    <g id="strands" stroke="url(#spectrum)">
+      <use href="#wave" stroke-width="1.6"/>
+      <use href="#wave" y="4" stroke-dasharray="1 3" stroke-width="2"/>
+      <use href="#wave" y="9" opacity=".8"/>
+      <use href="#wave" y="12" opacity=".5"/>
+      <use href="#wave" y="15" stroke-dasharray=".7 2" stroke-width="1.6"/>
+    </g>
+    <path id="sheath" d="M239 188Q307 188 366 156C473 98 576 97 676 103Q785 110 866 169Q891 188 966 188"/>
+    <g id="arc" stroke="url(#spectrum)">
+      <use href="#sheath" stroke-dasharray="2 5"/>
+      <use href="#sheath" y="-8" stroke-dasharray="28 6 2 5 6 9" opacity=".55"/>
+      <use href="#sheath" y="7" opacity=".54"/>
+      <use href="#sheath" y="12" stroke-width="3" stroke-dasharray="1 6" opacity=".48"/>
+      <path d="M265 187C375 187 443 152 529 147S740 153 826 178L948 188" opacity=".6"/>
+      <path d="M265 187Q506 178 580 135T812 159Q877 188 947 188" stroke-dasharray="2 4"/>
+    </g>
+    <g id="iris" stroke="currentColor">
+      <ellipse rx="30" ry="87" stroke-width=".8"/>
+      <ellipse rx="27" ry="84" stroke-dasharray="2 4" opacity=".82" stroke-width="3"/>
+      <ellipse rx="24" ry="77" stroke-width=".7" opacity=".74"/>
+      <path d="M0-95v15M0 95V80M-37 0h11M37 0H26" stroke-width="1.5"/>
+      <path d="M-14-82C-40-59-40 59-14 82" stroke-width="2"/>
+    </g>
+    <g id="socket">
+      <ellipse rx="16" ry="44" fill="url(#metal)" stroke="currentColor"/>
+      <ellipse rx="12" ry="39" stroke="currentColor" stroke-width="4" stroke-dasharray="1.5 3"/>
+      <ellipse rx="8" ry="28" fill="currentColor" filter="url(#bloom)"/>
+      <ellipse rx="5" ry="28" fill="currentColor"/>
+      <ellipse rx="2" ry="19" fill="#f4f7ff"/>
+    </g>
+    <g id="vram">
+      <rect x="-14" y="-9" width="28" height="18" fill="#050711" stroke="#a282ff"/>
+      <path d="M-12-6H11V6M-9-3H6M-9 1H0" stroke="#a282ff" stroke-width="1.2"/>
+      <path d="M-12 9H12M-12-9H12" stroke="#f4f7ff" stroke-dasharray="1 3" stroke-width="3"/>
+    </g>
+    <g id="bank">
+      <use href="#vram" x="-35" y="-61"/><use href="#vram" y="-61"/><use href="#vram" x="35" y="-61"/>
+      <path d="M-43-78h86M-42-48h84" stroke="#a282ff" stroke-width="5" stroke-dasharray="1 2.8"/>
+      <path d="M-80-52v-26h20l9 9M-75-48v-19h15l10 10M-72-43v-17h8l12 12" stroke="#6cfcff"/>
+      <circle cx="-68" cy="-69" r="4" stroke="#f4f7ff" fill="#050711"/>
+    </g>
+  </defs>
+
+  <path d="M0 0H1200V330H0Z" fill="url(#sky)" mask="url(#stars)"/>
+  <path d="M0 168H1200V330H0Z" fill="url(#floor)" mask="url(#mat)"/>
+  <ellipse cx="226" cy="212" rx="250" ry="113" fill="url(#mist)" opacity=".58"/>
+  <ellipse cx="984" cy="209" rx="230" ry="126" fill="url(#haze)" opacity=".85"/>
+  <ellipse cx="482" cy="188" rx="289" ry="146" fill="url(#mist)" opacity=".52"/>
+  <ellipse cx="726" cy="188" rx="276" ry="146" fill="url(#haze)" opacity=".58"/>
+  <g stroke="url(#spectrum)" opacity=".6">
+    <path d="M13 208h32l124 74h113l58-32h54l26 15h69M1193 217h-25l-100 61H933l-62-31h-73l-49 25h-47"/>
+    <path d="M20 223h32l116 65h116l57-32h48l36 19h64M1187 228h-25l-102 57H918l-55-29h-55l-46 25h-51"
+      stroke-dasharray="1.5 4"/>
+    <path d="M361 188h504" stroke-width="8" stroke-dasharray="1 9"/>
+    <path d="M351 66h51l24-15h333l33 14h60M481 313h238" opacity=".3" stroke-dasharray="1 5"/>
+  </g>
+
+  <!-- Optical path, with the return strands reflected through the same axis. -->
+  <use href="#arc"/><use href="#arc" transform="translate(0 376) scale(1 -1)"/>
+  <g opacity=".66">
+    <use href="#iris" transform="translate(384 188) scale(.62 .55)" color="#6cfcff"/>
+    <use href="#iris" transform="translate(492 188) scale(.84 .88)" color="#6cfcff"/>
+    <use href="#iris" transform="translate(735 188) scale(-.84 .88)" color="#a282ff"/>
+    <use href="#iris" transform="translate(837 188) scale(-.62 .55)" color="#a282ff"/>
+  </g>
+  <g opacity=".26" filter="url(#bloom)" stroke-width="5">
+    <use href="#wave" stroke="url(#spectrum)"/>
+    <use href="#wave" transform="translate(0 376) scale(1 -1)" stroke="url(#spectrum)"/>
+  </g>
+  <use href="#strands"/><use href="#strands" transform="translate(0 376) scale(1 -1)"/>
+  <use href="#strands" transform="translate(0 81) scale(1 .57)" opacity=".62"/>
+  <use href="#strands" transform="translate(0 295) scale(1 -.57)" opacity=".62"/>
+  <use href="#strands" transform="translate(0 147) scale(1 .22)" opacity=".6"/>
+  <use href="#strands" transform="translate(0 229) scale(1 -.22)" opacity=".55"/>
+  <path d="M253 188H945" stroke="url(#spectrum)" stroke-width="14" opacity=".62" filter="url(#bloom)"/>
+  <path d="M253 188H945" stroke="url(#spectrum)" stroke-width="1.5"/>
+  <path d="M330 188H891" stroke="#f4f7ff" stroke-width="2.3" stroke-dasharray="26 11 2 6 4 61"/>
+  <g transform="translate(606 188)">
+    <use href="#iris" x="-12" color="#6cfcff" opacity=".9"/>
+    <use href="#iris" x="12" color="#a282ff" transform="scale(-1 1) translate(-24 0)" opacity=".92"/>
+    <ellipse rx="30" ry="94" stroke="#f4f7ff" stroke-dasharray="32 12 2 9" opacity=".68"/>
+    <ellipse rx="21" ry="72" stroke="#f4f7ff" stroke-width="1.6" opacity=".7"/>
+    <path d="M-20 0H20" stroke="#f4f7ff" stroke-width="5" stroke-dasharray="3 3"/>
+  </g>
+  <use href="#socket" x="312" y="188" color="#6cfcff"/>
+  <use href="#socket" x="895" y="188" color="#a282ff"/>
+  <path d="M295 188H335M876 188H918" stroke="#f4f7ff" stroke-width="3"/>
+
+  <!-- Local workstation, projected screen and machined palm rest. -->
+  <path d="M32 103 205 36 211 38 242 166 73 235 64 230Z" stroke="#6cfcff" stroke-width="1.3" fill="url(#metal)"/>
+  <g transform="matrix(1 -.389 .248 1 37 105)">
+    <rect width="173" height="126" fill="#050711" stroke="#6cfcff" rx="4"/>
+    <rect x="5" y="6" width="163" height="114" fill="url(#screen)" stroke="#6cfcff" stroke-opacity=".6"/>
+    <path d="M5 21h163M46 21v99" stroke="#6cfcff" opacity=".56"/>
+    <path d="M12 14h16" stroke="#6cfcff" stroke-width="3" stroke-dasharray="2 4"/>
+    <path d="M14 34h24M14 40h18M14 50h22M14 56h13M14 62h17M14 104h19M14 110h23" stroke="#6cfcff" opacity=".55"/>
+    <g transform="translate(61 32) scale(.65)">
+      <path d="M0 36 20 7 54 1 39 14 25 14Z" fill="#f4f7ff"/>
+      <path d="M2 41 25 17 36 17 19 51 22 28Z" fill="#6cfcff"/>
+      <path d="M24 48 40 17 47 17Z" fill="#a282ff"/>
+    </g>
+    <path d="M105 40h44M105 46h30M105 52h36M105 58h20M59 78h41M108 78h28M65 86h19M92 86h52M59 94h72"
+      stroke="#6cfcff" stroke-width="2.4" opacity=".84"/>
+    <path d="M59 102l5 4-5 4m10-1h12" stroke="#f4f7ff" stroke-width="2.2"/>
+    <path d="M0 3h171" stroke="#6cfcff" stroke-width="3" filter="url(#bloom)"/>
+  </g>
+  <path d="M67 230 241 163 345 211V221L172 289 67 240Z" fill="url(#metal)" stroke="#6cfcff" stroke-width="1.5"/>
+  <path d="M67 230 172 280 345 211 241 163Z" fill="url(#metal)" stroke="#6cfcff"/>
+  <g transform="matrix(1 -.39 1.02 .48 86 230)">
+    <rect width="154" height="54" fill="url(#keyboard)"/>
+    <rect x="49" y="45" width="55" height="8" fill="#050711" stroke="#6cfcff"/>
+    <rect x="48" y="61" width="57" height="24" fill="#050711" stroke="#6cfcff" stroke-width="1.3"/>
+  </g>
+  <path d="M72 237 116 258M192 277 238 259" stroke="#6cfcff" stroke-width="4" stroke-dasharray="2 3"/>
+  <path d="M173 289 343 222M36 102 207 36" stroke="#6cfcff" stroke-width="3" filter="url(#bloom)"/>
+  <path d="M301 233 325 224" stroke="#f4f7ff" stroke-width="2.6"/>
+
+  <!-- GPU base, exposed traces, VRAM packages and the illuminated die. -->
+  <path d="M864 202 1026 133 1188 202V226L1026 299 864 226Z" fill="url(#metal)" stroke="#a282ff"/>
+  <path d="M864 212 1026 285 1188 212M864 219 1026 292 1188 219" stroke="#a282ff" opacity=".6"/>
+  <path d="M879 214 1004 270M1050 269 1173 214" stroke="#a282ff" stroke-width="9" stroke-dasharray="2 5"/>
+  <path d="M864 205 1026 278 1188 205" stroke="#a282ff" stroke-width="4" filter="url(#bloom)"/>
+  <path d="M864 190 1026 118 1188 190V201L1026 274 864 201Z" fill="#050711" stroke="#a282ff"/>
+  <path d="M874 200 941 230M1112 230 1177 201" stroke="#6cfcff" stroke-width="4" stroke-dasharray="2 5"/>
+  <g transform="matrix(1 .45 -1 .45 1026 190)">
+    <rect x="-81" y="-81" width="162" height="162" fill="url(#metal)" stroke="#a282ff" stroke-width="2"/>
+    <use href="#bank"/><use href="#bank" transform="rotate(90)"/>
+    <use href="#bank" transform="rotate(180)"/><use href="#bank" transform="rotate(270)"/>
+    <rect x="-42" y="-42" width="84" height="84" fill="#050711" stroke="#f4f7ff"/>
+  </g>
+  <path d="M949 179 1026 144 1103 179V190L1026 225 949 190Z" fill="url(#silicon)" stroke="#a282ff"/>
+  <g transform="matrix(1 .45 -1 .45 1026 179)">
+    <rect x="-39" y="-39" width="78" height="78" fill="url(#silicon)" stroke="#f4f7ff" stroke-width="2"/>
+    <rect x="-35" y="-32" width="70" height="64" fill="url(#tiles)"/>
+    <path d="M-3-31v62M-32 0h64" stroke="#a282ff" stroke-width="3"/>
+  </g>
+
+  <!-- Model files arrive above the die through a separate verification plane. -->
+  <path d="M966 92H1086L1070 182 1026 204 982 182Z" fill="url(#haze)"/>
+  <g stroke="#a282ff">
+    <path d="M981 60V183M1002 58V191M1048 58V191M1071 60V183" stroke-dasharray="2 5"/>
+    <path d="M993 71V172M1059 71V172M1017 52V184M1035 52V184" opacity=".56"/>
+    <path d="M980 126V167M1000 81V162M1051 76V171M1065 63V123" stroke-width="4" filter="url(#bloom)"/>
+    <path d="M966 109 1026 82 1086 109 1026 136Z" fill="#0d101d" stroke-width="1.5"/>
+    <path d="M966 114 1026 141 1086 114M969 120 1026 146 1083 120" stroke-width="2"/>
+    <path d="M970 123 1026 149 1082 123" filter="url(#bloom)" stroke-width="6"/>
+  </g>
+  <g transform="matrix(1 .45 -1 .45 1026 109)">
+    <rect x="-25" y="-25" width="50" height="50" fill="url(#strip)" opacity=".9"/>
+    <path d="M-24-24H24V24H-24Z" stroke="#6cfcff"/>
+  </g>
+  <path d="M994 63V80M1042 67V87M1025 49v26M1041 149v23M1011 146v15M1064 145v20"
+    stroke="#f4f7ff" stroke-width="2"/>
+</svg>

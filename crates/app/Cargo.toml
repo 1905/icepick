@@ -1,0 +1,53 @@
+[package]
+name = "icepick-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+[lints]
+workspace = true
+[features]
+# `--demo`: the program over stand-ins. What users get is built without it.
+demo = ["dep:icepick-fakes", "futures/executor", "tokio/test-util"]
+# A whole update with a server and a key of our own. packaging/check.sh refuses such a program.
+try-update = ["icepick-update/try"]
+# Stand-ins for the providers, the registry and the machine, for the real program: packaging/dev/try. Refused too.
+try-world = ["icepick-owner/try"]
+[dependencies]
+icepick-control.workspace = true
+icepick-engine.workspace = true
+icepick-fakes = { workspace = true, optional = true }
+icepick-model.workspace = true
+icepick-owner.workspace = true
+icepick-store.workspace = true
+icepick-system.workspace = true
+icepick-ui.workspace = true
+icepick-update.workspace = true
+icepick-view.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+futures.workspace = true
+gpui = { workspace = true, features = ["font-kit", "x11", "wayland"] }
+gpui_platform = { workspace = true, features = ["font-kit", "x11", "wayland"] }
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+[build-dependencies]
+embed-resource.workspace = true
+[target.'cfg(target_os = "macos")'.dependencies]
+image.workspace = true
+objc2.workspace = true
+objc2-app-kit.workspace = true
+objc2-foundation.workspace = true
+[dev-dependencies]
+icepick-fakes.workspace = true
+futures = { workspace = true, features = ["executor"] }
+gpui = { workspace = true, features = ["test-support"] }
+image.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

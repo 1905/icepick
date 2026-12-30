@@ -1,0 +1,586 @@
+$ icepick --help
+Rent a private GPU, run an uncensored model on it, and use it from this computer
+
+Usage: icepick [OPTIONS] <COMMAND>
+
+Commands:
+  status      Show GPU status, cost, and auto-stop time
+  stats       Show spending, tokens, and spending limits [alias: usage]
+  providers   List providers, balances, caps, and payment methods
+  offers      List available GPUs and prices
+  up          Rent the best GPU and wait until ready. Costs money until "icepick down"
+  down        Stop the GPU and show session cost
+  effort      Show or set reasoning effort (updates a running GPU live)
+  config      Show or update saved settings [alias: settings]
+  opencode    Inspect or configure OpenCode integration
+  log         Show session log
+  key         Show the API key for local tools
+  connect     Connect a provider account (prompts for key or reads from stdin)
+  disconnect  Remove a provider key (blocked while its GPU may be on)
+  serve       Run the background session without a window
+  mcp         Tools for AI agents over stdin and stdout (MCP)
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+      --json
+          Print the result as JSON
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+
+Exit codes: 0 ok, 1 failed, 2 usage error, 3 GPU may still cost money
+
+$ icepick status --help
+Show GPU status, cost, and auto-stop time
+
+Usage: icepick status [OPTIONS]
+
+Options:
+      --json  Print the result as JSON
+  -h, --help  Print help
+
+$ icepick stats --help
+Show spending, tokens, and spending limits
+
+Usage: icepick stats [OPTIONS]
+
+Options:
+      --json             Print the result as JSON
+      --period <PERIOD>  today, 7d, 30d, or all [default: 30d]
+  -h, --help             Print help
+
+$ icepick providers --help
+List providers, balances, caps, and payment methods
+
+Usage: icepick providers [OPTIONS]
+
+Options:
+      --json  Print the result as JSON
+  -h, --help  Print help
+
+$ icepick offers --help
+List available GPUs and prices
+
+Usage: icepick offers [OPTIONS]
+
+Options:
+      --gpu <GPU>  Filter by GPU family or VRAM tier (any, 5090, pro-4500, pro-4000, pro-5000, 3090, 3090-ti, a5000, 4090, a6000, a40, 32gb, or 24gb)
+      --json       Print the result as JSON
+  -h, --help       Print help
+
+$ icepick up --help
+Rent the best GPU and wait until ready. Costs money until "icepick down"
+
+Usage: icepick up [OPTIONS]
+
+Options:
+      --json            Print the result as JSON
+      --yes             Skip confirmation and rent at current price
+      --offer <ID>      Rent this specific offer from "icepick offers"
+      --gpu <GPU>       GPU family or VRAM tier for this start (any, 5090, pro-4500, pro-4000, pro-5000, 3090, 3090-ti, a5000, 4090, a6000, a40, 32gb, or 24gb; leaves saved setting unchanged)
+      --model <MODEL>   Model for this start: qwen4-q4 is Qwen4-35B-A3B Heretic v3, muse-q4 is Muse-Glimmer-1.5-30B-Unbound by nokeep (https://nokeep.ai). Defaults to your saved setting
+      --effort <LEVEL>  Reasoning effort: off, low, medium, high, or xhigh (Qwen4: off/low/high/xhigh; Muse: low/medium/high/xhigh)
+      --vpn             Enable GPU VPN exit proxy for this start (leaves saved setting unchanged)
+      --no-vpn          Disable GPU VPN exit proxy for this start (leaves saved setting unchanged)
+  -h, --help            Print help
+
+$ icepick down --help
+Stop the GPU and show session cost
+
+Usage: icepick down [OPTIONS]
+
+Options:
+      --forget  Forget a GPU hidden by a new provider key, or renamed on its website, after verifying it's gone
+      --json    Print the result as JSON
+      --yes     Skip confirmation
+  -h, --help    Print help
+
+$ icepick effort --help
+Show or set reasoning effort (updates a running GPU live)
+
+Usage: icepick effort [OPTIONS] [LEVEL]
+
+Arguments:
+  [LEVEL]  Reasoning effort: off, low, medium, high, or xhigh (Qwen4: off/low/high/xhigh; Muse: low/medium/high/xhigh)
+
+Options:
+      --json           Print the result as JSON
+      --model <MODEL>  Target model: qwen4-q4 is Qwen4-35B-A3B Heretic v3, muse-q4 is Muse-Glimmer-1.5-30B-Unbound by nokeep (https://nokeep.ai). Defaults to the active or saved model
+  -h, --help           Print help
+
+$ icepick config --help
+Show or update saved settings
+
+Usage: icepick config [OPTIONS]
+
+Options:
+      --json                         Print the result as JSON
+      --model <MODEL>                Default model for the next start: qwen4-q4 is Qwen4-35B-A3B Heretic v3, muse-q4 is Muse-Glimmer-1.5-30B-Unbound by nokeep (https://nokeep.ai)
+      --gpu <GPU>                    Preferred GPU family or VRAM tier (any, 5090, pro-4500, pro-4000, pro-5000, 3090, 3090-ti, a5000, 4090, a6000, a40, 32gb, or 24gb)
+      --context <TOKENS>             Context length in tokens
+      --effort <LEVEL>               Reasoning effort: off, low, medium, high, or xhigh (Qwen4: off/low/high/xhigh; Muse: low/medium/high/xhigh)
+      --idle <MINUTES>               Auto-stop idle timeout in minutes (5, 10, 15, 20, 30, 45, 60, 90, 120)
+      --longest <HOURS>              Maximum session length in hours (1, 2, 4, 6, 8, 12, 16, 24)
+      --daily-budget <USD|off>       Most to spend per calendar day in USD, or off (e.g. 5.00)
+      --monthly-budget <USD|off>     Most to spend per calendar month in USD, or off (e.g. 50.00)
+      --stop-at-budget <true|false>  Stop a running GPU and block new starts at a spending limit (true or false; false shows warnings only)
+      --port <PORT>                  Local API port (1 to 65535)
+      --vpn <on|off>                 Optional GPU VPN exit proxy (on or off)
+      --vpn-port <PORT>              Local port for the GPU VPN exit proxy (1 to 65535)
+      --auto-update <on|off>         Automatic updates (on or off)
+      --opencode-default <on|off>    Set Icepick as OpenCode's default model while a GPU runs (on or off)
+      --opencode-name <NAME>         Custom display name in OpenCode (empty string clears custom name)
+      --max-price <PROVIDER=USD>     Provider hourly price cap as provider=usd (e.g. lium=0.60; lium and vast only; repeatable)
+      --runpod-cloud <TIER>          RunPod cloud tier (secure or community)
+  -h, --help                         Print help
+
+$ icepick opencode --help
+Inspect or configure OpenCode integration
+
+Usage: icepick opencode [OPTIONS] [COMMAND]
+
+Commands:
+  status  Show OpenCode config path, status, display name, and variants
+  setup   Write Icepick into OpenCode's config file (creating its folder if needed)
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+      --json  Print the result as JSON
+  -h, --help  Print help
+
+$ icepick log --help
+Show session log
+
+Usage: icepick log [OPTIONS]
+
+Options:
+      --json      Print the result as JSON
+      --path      Print the log file and log directory paths (works when Icepick isn't running)
+      --tail <N>  Show only the last N log lines
+  -h, --help      Print help
+
+$ icepick key --help
+Show the API key for local tools
+
+Usage: icepick key [OPTIONS]
+
+Options:
+      --json  Print the result as JSON
+      --show  Print the full key
+  -h, --help  Print help
+
+$ icepick connect --help
+Connect a provider account (prompts for key or reads from stdin)
+
+Usage: icepick connect [OPTIONS] <PROVIDER>
+
+Arguments:
+  <PROVIDER>  runpod, vast or lium
+
+Options:
+      --json             Print the result as JSON
+      --max-price <USD>  Maximum hourly price cap in USD (e.g. 0.80; lium and vast only)
+      --cloud <TIER>     RunPod cloud tier: secure or community (runpod only)
+  -h, --help             Print help
+
+$ icepick disconnect --help
+Remove a provider key (blocked while its GPU may be on)
+
+Usage: icepick disconnect [OPTIONS] <PROVIDER>
+
+Arguments:
+  <PROVIDER>  runpod, vast or lium
+
+Options:
+      --json  Print the result as JSON
+      --yes   Skip confirmation
+  -h, --help  Print help
+
+$ icepick serve --help
+Run the background session without a window
+
+Usage: icepick serve [OPTIONS]
+
+Options:
+      --exit-when-off  Exit after the GPU is off and idle for 10 minutes
+      --json           Print the result as JSON
+  -h, --help           Print help
+
+$ icepick mcp --help
+Tools for AI agents over stdin and stdout (MCP)
+
+Usage: icepick mcp [OPTIONS]
+
+Options:
+      --json  Print the result as JSON
+  -h, --help  Print help
+
+$ icepick status
+SETUP: no provider connected
+Connect one: icepick connect lium (or vast, runpod)
+=> 0
+
+$ icepick status --json
+{"state":"setup","may_cost_money":false,"message":"SETUP: no provider connected\nConnect one: icepick connect lium (or vast, runpod)","gpu":null,"other_gpus":[],"not_answered":[],"starting":null,"api":null,"vpn":{"active":false,"configured":false,"port":null,"socks5":null,"http":null},"stops":null,"last_session":null}
+=> 0
+
+$ icepick offers
+2> Connect a provider first: icepick connect lium (or vast, runpod)
+=> 1
+
+$ icepick offers --json
+{"error":"Connect a provider first: icepick connect lium (or vast, runpod)","may_cost_money":false}
+=> 1
+
+$ icepick connect lium
+Key verified: $20.00 ~40 hrs at current prices, 8 GPUs from $0.50/hr. Run "icepick offers" to see available GPUs.
+
+$ icepick log
+Icepick isn't running, so there's no log.
+=> 0
+
+$ icepick log --json
+{"pod":null,"lines":[]}
+=> 0
+
+$ icepick status
+OFF: nothing costs money
+=> 0
+
+$ icepick status --json
+{"state":"off","may_cost_money":false,"message":"OFF: nothing costs money","gpu":null,"other_gpus":[],"not_answered":[],"starting":null,"api":null,"vpn":{"active":false,"configured":false,"port":null,"socks5":null,"http":null},"stops":null,"last_session":null}
+=> 0
+
+$ icepick providers
+lium    connected  $20.00  max $1.20/hr   Card, Crypto/USDT
+vast    connected  $20.00  max $1.20/hr   Card, Crypto/USDT
+runpod  connected  $20.00  cloud: secure  Card, Crypto/USDT (KYC required)
+=> 0
+
+$ icepick providers --json
+{"providers":[{"provider":"lium","name":"Lium","connected":true,"status":"connected","balance":20.0,"max_price_per_hour":1.2,"cloud":null,"payments":["Card","Crypto/USDT"],"kyc_required":false},{"provider":"vast","name":"Vast","connected":true,"status":"connected","balance":20.0,"max_price_per_hour":1.2,"cloud":null,"payments":["Card","Crypto/USDT"],"kyc_required":false},{"provider":"runpod","name":"RunPod","connected":true,"status":"connected","balance":20.0,"max_price_per_hour":null,"cloud":"secure","payments":["Card","Crypto/USDT"],"kyc_required":true}]}
+=> 0
+
+$ icepick effort
+qwen4-q4: high (allowed: off, low, high, xhigh)
+=> 0
+
+$ icepick effort --json
+{"model":"qwen4-q4","name":"Qwen4-35B-A3B Heretic v3","effort":"high","allowed":["off","low","high","xhigh"],"applied_live":false}
+=> 0
+
+$ icepick config
+Model: qwen4-q4 (Qwen4-35B-A3B Heretic v3)
+GPU: any (Any GPU)
+Context: 65,536 tokens
+Reasoning effort:
+  qwen4-q4: high
+  muse-q4: low
+Idle timeout: 30 min
+Max session length: 12 hours
+Daily spending limit: off
+Monthly spending limit: off
+Stop a running GPU at a limit: on
+Local API port: 8933 (http://127.0.0.1:8933/v1)
+GPU VPN: off
+VPN proxy port: 10808 (socks5h://127.0.0.1:10808, http://127.0.0.1:10808)
+Auto-update: on
+OpenCode default: off
+OpenCode name: Icepick (default)
+Providers:
+  lium: max $1.20/hr
+  vast: max $1.20/hr
+  runpod: cloud secure
+=> 0
+
+$ icepick config --json
+{"model":"qwen4-q4","model_name":"Qwen4-35B-A3B Heretic v3","gpu":"any","gpu_label":"Any GPU","context":65536,"effort":{"qwen4-q4":"high","muse-q4":"low"},"idle_minutes":30,"longest_hours":12,"daily_budget":null,"monthly_budget":null,"stop_at_budget":true,"port":8933,"address":"http://127.0.0.1:8933/v1","vpn":false,"vpn_port":10808,"auto_update":true,"opencode_default":false,"opencode_name":"","opencode_display_name":"Icepick","providers":{"lium":{"max_price_per_hour":1.2},"vast":{"max_price_per_hour":1.2},"runpod":{"cloud":"secure"}}}
+=> 0
+
+$ icepick offers
+17 offers
+$0.45 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.21/1M  ~3:30 start, 99.6% uptime  South Korea      Vast    vast/vast-4100      Best pick
+$0.50 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.23/1M  ~4:00 start, 99.4% uptime  Japan            Lium    lium/lium-4102
+$0.50 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.23/1M  ~5:20 start, 98.7% uptime  United States    Lium    lium/lium-4103
+$0.53 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.25/1M  ~6:10 start, 99.2% uptime  Romania          Vast    vast/vast-4105
+$0.56 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.26/1M  ~4:00 start, 99.5% uptime  Taiwan           Vast    vast/vast-4106
+$0.58 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.27/1M  ~3:20 start, 99.7% uptime  New Jersey, US   Vast    vast/vast-4107
+$0.58 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.27/1M  ~4:40 start, 98.8% uptime  Ontario, Canada  Vast    vast/vast-4109
+$0.59 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.27/1M  ~6:30 start, 97.4% uptime  Ukraine          Lium    lium/lium-4110
+$0.59 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.27/1M  ~7:10 start, 98.1% uptime  Qatar            Lium    lium/lium-4111
+$0.61 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.28/1M  ~3:20 start, 99.5% uptime  Netherlands      Lium    lium/lium-4112
+$0.63 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.29/1M  ~8:20 start, 96.9% uptime  Indonesia        Lium    lium/lium-4113
+$0.68 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.31/1M  ~3:20 start, 99.0% uptime  Romania          Lium    lium/lium-4114
+$0.80 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.37/1M  ~3:50 start, 99.3% uptime  Slovakia         Lium    lium/lium-4115
+$1.39 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.64/1M  ~3:20 start, 99.9% uptime  Any region       RunPod  runpod/runpod-4116
+$0.58 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.27/1M  ~3:20 start, 99.3% uptime  Texas, US        Vast    vast/vast-4108      $0.20 download fee
+$0.48 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.22/1M  ~6:40 start, 99.1% uptime  China            Vast    vast/vast-4101      $1.01 download fee
+$0.53 per hour  RTX 5090 (32 GB)  Q4 · 65K · ~$0.25/1M  ~9:40 start, 97.9% uptime  Thailand         Vast    vast/vast-4104      $2.03 download fee
+=> 0
+
+$ icepick offers --json
+{"offers":[{"id":"vast/vast-4100","best":true,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2083,"provider":"vast","place":"South Korea","price_per_hour":0.45,"download_fee":null,"start_seconds":210,"reliability":99.6,"can_start":true,"note":"Vast"},{"id":"lium/lium-4102","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2315,"provider":"lium","place":"Japan","price_per_hour":0.5,"download_fee":null,"start_seconds":240,"reliability":99.4,"can_start":true,"note":"Lium"},{"id":"lium/lium-4103","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2315,"provider":"lium","place":"United States","price_per_hour":0.5,"download_fee":null,"start_seconds":320,"reliability":98.7,"can_start":true,"note":"Lium"},{"id":"vast/vast-4105","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2454,"provider":"vast","place":"Romania","price_per_hour":0.53,"download_fee":null,"start_seconds":370,"reliability":99.2,"can_start":true,"note":"Vast"},{"id":"vast/vast-4106","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2593,"provider":"vast","place":"Taiwan","price_per_hour":0.56,"download_fee":null,"start_seconds":240,"reliability":99.5,"can_start":true,"note":"Vast"},{"id":"vast/vast-4107","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2685,"provider":"vast","place":"New Jersey, US","price_per_hour":0.58,"download_fee":null,"start_seconds":200,"reliability":99.7,"can_start":true,"note":"Vast"},{"id":"vast/vast-4109","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2685,"provider":"vast","place":"Ontario, Canada","price_per_hour":0.58,"download_fee":null,"start_seconds":280,"reliability":98.8,"can_start":true,"note":"Vast"},{"id":"lium/lium-4110","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2731,"provider":"lium","place":"Ukraine","price_per_hour":0.59,"download_fee":null,"start_seconds":390,"reliability":97.4,"can_start":true,"note":"Lium"},{"id":"lium/lium-4111","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2731,"provider":"lium","place":"Qatar","price_per_hour":0.59,"download_fee":null,"start_seconds":430,"reliability":98.1,"can_start":true,"note":"Lium"},{"id":"lium/lium-4112","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2824,"provider":"lium","place":"Netherlands","price_per_hour":0.61,"download_fee":null,"start_seconds":200,"reliability":99.5,"can_start":true,"note":"Lium"},{"id":"lium/lium-4113","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2917,"provider":"lium","place":"Indonesia","price_per_hour":0.63,"download_fee":null,"start_seconds":500,"reliability":96.9,"can_start":true,"note":"Lium"},{"id":"lium/lium-4114","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.3148,"provider":"lium","place":"Romania","price_per_hour":0.68,"download_fee":null,"start_seconds":200,"reliability":99.0,"can_start":true,"note":"Lium"},{"id":"lium/lium-4115","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.3704,"provider":"lium","place":"Slovakia","price_per_hour":0.8,"download_fee":null,"start_seconds":230,"reliability":99.3,"can_start":true,"note":"Lium"},{"id":"runpod/runpod-4116","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.6435,"provider":"runpod","place":"","price_per_hour":1.39,"download_fee":null,"start_seconds":200,"reliability":99.9,"can_start":true,"note":"RunPod"},{"id":"vast/vast-4108","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2685,"provider":"vast","place":"Texas, US","price_per_hour":0.58,"download_fee":0.2028,"start_seconds":200,"reliability":99.3,"can_start":true,"note":"Vast"},{"id":"vast/vast-4101","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2222,"provider":"vast","place":"China","price_per_hour":0.48,"download_fee":1.014,"start_seconds":400,"reliability":99.1,"can_start":true,"note":"Vast"},{"id":"vast/vast-4104","best":false,"gpu":"RTX 5090","vram_gb":32,"host_ram_gb":null,"quant":"UD-Q4_K_XL","context":65536,"expected_tok_s":600,"usd_per_million_tokens":0.2454,"provider":"vast","place":"Thailand","price_per_hour":0.53,"download_fee":2.028,"start_seconds":580,"reliability":97.9,"can_start":true,"note":"Vast"}],"news":null}
+=> 0
+
+$ icepick up
+2> Would rent RTX 5090 on Vast, South Korea, $0.45/hr. Ready in ~3:30. If unavailable, the next best offer is used, up to $0.68/hr. Non-interactive terminal; pass --yes to confirm.
+=> 2
+
+$ icepick up --yes
+2> Renting RTX 5090 on Vast, South Korea, $0.45/hr. Ready in ~3:30. If unavailable, the next best offer is used, up to $0.68/hr.
+2> Rent GPU
+2> Boot container
+2> Connect
+2> Verify GPU
+2> Download model
+2> Load into GPU
+ON: RTX 5090 on Vast, South Korea (32 GB VRAM)
+$0.02 spent, $0.45/hr · on for 2:45
+Auto-stops in 30:00 (idle). Hard stop 10:32 · max $5.40
+http://127.0.0.1:8933/v1, model icepick-01: routes to your selected model (currently qwen4-q4 with 65,536 context), reasoning: high
+
+$ icepick status
+STARTING: RTX 5090 on Vast, South Korea (32 GB VRAM)
+Download model, 23%, 8.7 / 37.1 GB, 290 MB/s · 1:38 left. 1:01 of ~2:50
+$0.01 spent, $0.45/hr · on for 1:00
+=> 0
+
+$ icepick status --json
+{"state":"starting","may_cost_money":true,"message":"STARTING: RTX 5090 on Vast, South Korea (32 GB VRAM)\nDownload model, 23%, 8.7 / 37.1 GB, 290 MB/s · 1:38 left. 1:01 of ~2:50\n$0.01 spent, $0.45/hr · on for 1:00","gpu":{"name":"RTX 5090","vram_gb":32,"host_ram_gb":null,"offer":"vast/vast-4100","provider":"vast","place":"South Korea","price_per_hour":0.45,"pod":"vast-pod-1","since":"2026-12-23T14:32:11.300Z","spent":0.0075},"other_gpus":[],"not_answered":[],"starting":{"step":"Download model","seconds":61,"silent":false,"note":""},"api":null,"vpn":{"active":false,"configured":false,"port":null,"socks5":null,"http":null},"stops":null,"last_session":null}
+=> 0
+
+$ icepick status
+ON: RTX 5090 on Vast, South Korea (32 GB VRAM)
+$0.10 spent, $0.45/hr · on for 12:45
+Auto-stops in 20:00 (idle). Hard stop 10:32 · max $5.40
+http://127.0.0.1:8933/v1, model icepick-01: routes to your selected model (currently qwen4-q4 with 65,536 context), reasoning: high
+=> 0
+
+$ icepick status --json
+{"state":"on","may_cost_money":true,"message":"ON: RTX 5090 on Vast, South Korea (32 GB VRAM)\n$0.10 spent, $0.45/hr · on for 12:45\nAuto-stops in 20:00 (idle). Hard stop 10:32 · max $5.40\nhttp://127.0.0.1:8933/v1, model icepick-01: routes to your selected model (currently qwen4-q4 with 65,536 context), reasoning: high","gpu":{"name":"RTX 5090","vram_gb":32,"host_ram_gb":null,"offer":"vast/vast-4100","provider":"vast","place":"South Korea","price_per_hour":0.45,"pod":"vast-pod-1","since":"2026-12-23T14:32:11.300Z","spent":0.095625},"other_gpus":[],"not_answered":[],"starting":null,"api":{"address":"http://127.0.0.1:8933/v1","model":"icepick-01","runs":"qwen4-q4","catalog_id":"qwen4-q4","name":"Qwen4-35B-A3B Heretic v3","context":65536,"reasoning":"high"},"vpn":{"active":false,"configured":false,"port":null,"socks5":null,"http":null},"stops":{"after_idle_minutes":30,"idle_since":"2026-12-23T14:34:56.350Z","at_the_latest":"2026-12-24T02:32:10.300Z"},"last_session":null}
+=> 0
+
+$ icepick key
+Ends in 0000. Run "icepick key --show" for the full key.
+=> 0
+
+$ icepick key --json
+{"ends_with":"0000"}
+=> 0
+
+$ icepick key --show --json
+{"key":"sk-fake-icepick-0000"}
+=> 0
+
+$ icepick log
+Pod vast-pod-1
+22:32:11  Renting on Vast, South Korea, $0.45 an hour
+22:32:13  Rented on Vast, South Korea, $0.45 an hour
+22:32:36  Connected
+22:32:41  Downloading the model
+22:34:49  Loading the model onto the GPU
+22:34:56  Ready after 2:46
+=> 0
+
+$ icepick log --json
+{"pod":"vast-pod-1","lines":[{"at":"2026-12-23T14:32:11.300Z","text":"Renting on Vast, South Korea, $0.45 an hour"},{"at":"2026-12-23T14:32:13.300Z","text":"Rented on Vast, South Korea, $0.45 an hour"},{"at":"2026-12-23T14:32:36.300Z","text":"Connected"},{"at":"2026-12-23T14:32:41.350Z","text":"Downloading the model"},{"at":"2026-12-23T14:34:49.350Z","text":"Loading the model onto the GPU"},{"at":"2026-12-23T14:34:56.350Z","text":"Ready after 2:46"}]}
+=> 0
+
+$ icepick down
+2> Close tunnel
+2> Delete pod on Vast
+2> Confirm deletion
+2> Stop not confirmed. Vast didn't confirm the stop, so the GPU may still be running and cost $0.45/hr. Try stopping it again. If that fails, delete pod vast-pod-1 on the Vast website. You can't start another GPU until then.
+=> 3
+
+$ icepick down --json
+2> Delete pod on Vast
+2> Confirm deletion
+{"error":"Stop not confirmed. Vast didn't confirm the stop, so the GPU may still be running and cost $0.45/hr. Try stopping it again. If that fails, delete pod vast-pod-1 on the Vast website. You can't start another GPU until then.","may_cost_money":true}
+=> 3
+
+$ icepick status
+FAILED: May still run on Vast
+Stop not confirmed. Vast didn't confirm the stop, so the GPU may still be running and cost $0.45/hr. Try stopping it again. If that fails, delete pod vast-pod-1 on the Vast website. You can't start another GPU until then.
+$0.13 so far, $0.45/hr if still running
+=> 0
+
+$ icepick status --json
+{"state":"failed","may_cost_money":true,"message":"FAILED: May still run on Vast\nStop not confirmed. Vast didn't confirm the stop, so the GPU may still be running and cost $0.45/hr. Try stopping it again. If that fails, delete pod vast-pod-1 on the Vast website. You can't start another GPU until then.\n$0.13 so far, $0.45/hr if still running","gpu":{"name":"RTX 5090","vram_gb":32,"host_ram_gb":null,"offer":"vast/vast-4100","provider":"vast","place":"South Korea","price_per_hour":0.45,"pod":"vast-pod-1","since":"2026-12-23T14:32:11.300Z","spent":0.125875},"other_gpus":[],"not_answered":[],"starting":null,"api":null,"vpn":{"active":false,"configured":false,"port":null,"socks5":null,"http":null},"stops":null,"last_session":null}
+=> 0
+
+$ icepick down
+2> Delete pod on Vast
+2> Confirm deletion
+The GPU is off. $0.13 for 16:52 on Vast.
+=> 0
+
+$ icepick status
+OFF: nothing costs money
+Last session: $0.13 for 16:52 on Vast
+=> 0
+
+$ icepick status --json
+{"state":"off","may_cost_money":false,"message":"OFF: nothing costs money\nLast session: $0.13 for 16:52 on Vast","gpu":null,"other_gpus":[],"not_answered":[],"starting":null,"api":null,"vpn":{"active":false,"configured":false,"port":null,"socks5":null,"http":null},"stops":null,"last_session":{"provider":"vast","spent":0.1265,"seconds":1012,"ended":"2026-12-23T14:49:03.600Z","at_most":false}}
+=> 0
+
+$ icepick down
+GPU is already off. Nothing costs money.
+=> 0
+
+$ icepick down --json
+{"state":"off","may_cost_money":false,"message":"GPU is already off. Nothing costs money.","gpu":null,"other_gpus":[],"not_answered":[],"starting":null,"api":null,"vpn":{"active":false,"configured":false,"port":null,"socks5":null,"http":null},"stops":null,"last_session":{"provider":"vast","spent":0.1265,"seconds":1012,"ended":"2026-12-23T14:49:03.600Z","at_most":false}}
+=> 0
+
+$ icepick status
+ON: RTX 5090 on Vast, South Korea (32 GB VRAM)
+The engine is restarting. Try again in a few seconds.
+$0.02 spent, $0.45/hr · on for 2:55
+Auto-stops in 29:50 (idle). Hard stop 10:32 · max $5.40
+http://127.0.0.1:8933/v1, model icepick-01: routes to your selected model (currently qwen4-q4 with 65,536 context), reasoning: high
+=> 0
+
+$ icepick status --json
+{"state":"on","may_cost_money":true,"engine_restarting":true,"message":"ON: RTX 5090 on Vast, South Korea (32 GB VRAM)\nThe engine is restarting. Try again in a few seconds.\n$0.02 spent, $0.45/hr · on for 2:55\nAuto-stops in 29:50 (idle). Hard stop 10:32 · max $5.40\nhttp://127.0.0.1:8933/v1, model icepick-01: routes to your selected model (currently qwen4-q4 with 65,536 context), reasoning: high","gpu":{"name":"RTX 5090","vram_gb":32,"host_ram_gb":null,"offer":"vast/vast-4100","provider":"vast","place":"South Korea","price_per_hour":0.45,"pod":"vast-pod-1","since":"2026-12-23T14:32:11.300Z","spent":0.021875},"other_gpus":[],"not_answered":[],"starting":null,"api":{"address":"http://127.0.0.1:8933/v1","model":"icepick-01","runs":"qwen4-q4","catalog_id":"qwen4-q4","name":"Qwen4-35B-A3B Heretic v3","context":65536,"reasoning":"high"},"vpn":{"active":false,"configured":false,"port":null,"socks5":null,"http":null},"stops":{"after_idle_minutes":30,"idle_since":"2026-12-23T14:34:56.350Z","at_the_latest":"2026-12-24T02:32:10.300Z"},"last_session":null}
+=> 0
+
+$ icepick stats
+Last 30 days: $0.00 for 0:00, 0 sessions
+Tokens: 0 written, 0 read
+Daily spending limit: off
+Monthly spending limit: off
+=> 0
+
+$ icepick stats --json
+{"period":"30d","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0,"tokens_read":0,"usd_per_million_tokens":null,"daily_budget":null,"monthly_budget":null,"stop_at_budget":true,"blocked_by":null,"days":[{"date":"2026-11-24","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-25","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-26","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-27","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-28","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-29","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-30","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-01","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-02","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-03","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-04","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-05","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-06","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-07","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-08","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-09","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-10","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-11","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-12","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-13","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-14","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-15","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-16","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-17","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-18","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-19","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-20","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-21","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-22","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-23","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0}],"by_gpu":[],"by_provider":[],"by_model":[],"recent":[]}
+=> 0
+
+$ icepick stats
+Last 30 days: $10.09 for 22:25:54, 8 sessions
+Tokens: 10,609,200 written, 129,620,000 read
+Real cost: $0.95 per 1M tokens, idle time included
+Daily spending limit: off
+Monthly spending limit: off
+By GPU:
+  RTX 5090      $6.05  60%  9:19:02  3 sessions  6,854,500 tokens  $0.88/1M
+  RTX PRO 4000  $1.71  17%  6:06:52  2 sessions  1,906,800 tokens  $0.90/1M
+  RTX 4090      $1.38  14%  2:00:00  1 session   694,100 tokens    $1.99/1M
+  RTX 3090      $0.95  9%   5:00:00  2 sessions  1,153,800 tokens  $0.82/1M
+By provider:
+  Lium    $5.66  56%  12:19:02  3 sessions  6,510,400 tokens  $0.87/1M
+  RunPod  $3.45  34%  5:00:00   2 sessions  2,945,000 tokens  $1.17/1M
+  Vast    $0.98  10%  5:06:52   3 sessions  1,153,800 tokens  $0.85/1M
+By model:
+  Qwen4 Heretic  $6.65  66%  12:25:54  5 sessions  7,696,800 tokens  $0.86/1M
+  Muse Glimmer   $3.44  34%  10:00:00  3 sessions  2,912,400 tokens  $1.18/1M
+Recent sessions:
+  17:13          RTX 5090      Lium, South Korea  Qwen4 Heretic  $1.46  2:19:02  1,483,200 tokens  Idle
+  22 Dec, 16:32  RTX 5090      RunPod, Czechia    Qwen4 Heretic  $2.07  3:00:00  2,250,900 tokens  Stopped by you
+  21 Dec, 19:32  RTX 3090      Vast, Spain        Muse Glimmer   $0.38  2:00:00  311,500 tokens    Idle
+  20 Dec, 14:32  RTX PRO 4000  Lium, Finland      Muse Glimmer   $1.68  6:00:00  1,906,800 tokens  Time limit
+  19 Dec, 20:25  RTX PRO 4000  Vast, Texas, US    Qwen4 Heretic  $0.03  6:52     0 tokens          Failed
+  19 Dec, 15:32  RTX 4090      RunPod, Romania    Muse Glimmer   $1.38  2:00:00  694,100 tokens    Stopped by you
+  18 Dec, 13:32  RTX 3090      Vast, Spain        Qwen4 Heretic  $0.57  3:00:00  842,300 tokens    Idle
+  17 Dec, 12:32  RTX 5090      Lium, South Korea  Qwen4 Heretic  $2.52  4:00:00  3,120,400 tokens  Stopped by you
+=> 0
+
+$ icepick stats --json
+{"period":"30d","spent":10.09,"seconds":80754,"sessions":8,"tokens_written":10609200,"tokens_read":129620000,"usd_per_million_tokens":0.9511,"daily_budget":null,"monthly_budget":null,"stop_at_budget":true,"blocked_by":null,"days":[{"date":"2026-11-24","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-25","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-26","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-27","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-28","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-29","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-11-30","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-01","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-02","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-03","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-04","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-05","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-06","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-07","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-08","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-09","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-10","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-11","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-12","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-13","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-14","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-15","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-16","spent":0.0,"seconds":0,"sessions":0,"tokens_written":0},{"date":"2026-12-17","spent":2.52,"seconds":14400,"sessions":1,"tokens_written":3120400},{"date":"2026-12-18","spent":0.57,"seconds":10800,"sessions":1,"tokens_written":842300},{"date":"2026-12-19","spent":1.41,"seconds":7612,"sessions":2,"tokens_written":694100},{"date":"2026-12-20","spent":1.68,"seconds":21600,"sessions":1,"tokens_written":1906800},{"date":"2026-12-21","spent":0.38,"seconds":7200,"sessions":1,"tokens_written":311500},{"date":"2026-12-22","spent":2.07,"seconds":10800,"sessions":1,"tokens_written":2250900},{"date":"2026-12-23","spent":1.46,"seconds":8342,"sessions":1,"tokens_written":1483200}],"by_gpu":[{"gpu":"RTX 5090","name":"RTX 5090","spent":6.05,"share":0.6,"seconds":33542,"sessions":3,"tokens_written":6854500,"usd_per_million_tokens":0.8826},{"gpu":"RTX PRO 4000","name":"RTX PRO 4000","spent":1.71,"share":0.169,"seconds":22012,"sessions":2,"tokens_written":1906800,"usd_per_million_tokens":0.8968},{"gpu":"RTX 4090","name":"RTX 4090","spent":1.38,"share":0.137,"seconds":7200,"sessions":1,"tokens_written":694100,"usd_per_million_tokens":1.9882},{"gpu":"RTX 3090","name":"RTX 3090","spent":0.95,"share":0.094,"seconds":18000,"sessions":2,"tokens_written":1153800,"usd_per_million_tokens":0.8234}],"by_provider":[{"provider":"lium","name":"Lium","spent":5.66,"share":0.561,"seconds":44342,"sessions":3,"tokens_written":6510400,"usd_per_million_tokens":0.8694},{"provider":"runpod","name":"RunPod","spent":3.45,"share":0.342,"seconds":18000,"sessions":2,"tokens_written":2945000,"usd_per_million_tokens":1.1715},{"provider":"vast","name":"Vast","spent":0.98,"share":0.097,"seconds":18412,"sessions":3,"tokens_written":1153800,"usd_per_million_tokens":0.8494}],"by_model":[{"model":"qwen4-q4","name":"Qwen4-35B-A3B Heretic v3","spent":6.65,"share":0.659,"seconds":44754,"sessions":5,"tokens_written":7696800,"usd_per_million_tokens":0.864},{"model":"muse-q4","name":"Muse-Glimmer-1.5-30B-Unbound by nokeep","spent":3.44,"share":0.341,"seconds":36000,"sessions":3,"tokens_written":2912400,"usd_per_million_tokens":1.1812}],"recent":[{"live":false,"started":"2026-12-23T09:13:08Z","ended":"2026-12-23T11:32:10Z","provider":"lium","gpu":"RTX 5090","model":"qwen4-q4","place":"South Korea","spent":1.46,"at_most":false,"seconds":8342,"tokens_written":1483200,"tokens_read":19640000,"usd_per_million_tokens":0.9844,"reason":"idle"},{"live":false,"started":"2026-12-22T08:32:10Z","ended":"2026-12-22T11:32:10Z","provider":"runpod","gpu":"RTX 5090","model":"qwen4-q4","place":"Czechia","spent":2.07,"at_most":false,"seconds":10800,"tokens_written":2250900,"tokens_read":30115000,"usd_per_million_tokens":0.9196,"reason":"manual"},{"live":false,"started":"2026-12-21T11:32:10Z","ended":"2026-12-21T13:32:10Z","provider":"vast","gpu":"RTX 3090","model":"muse-q4","place":"Spain","spent":0.38,"at_most":false,"seconds":7200,"tokens_written":311500,"tokens_read":2980000,"usd_per_million_tokens":1.2199,"reason":"idle"},{"live":false,"started":"2026-12-20T06:32:10Z","ended":"2026-12-20T12:32:10Z","provider":"lium","gpu":"RTX PRO 4000","model":"muse-q4","place":"Finland","spent":1.68,"at_most":false,"seconds":21600,"tokens_written":1906800,"tokens_read":18340000,"usd_per_million_tokens":0.8811,"reason":"time_limit"},{"live":false,"started":"2026-12-19T12:25:18Z","ended":"2026-12-19T12:32:10Z","provider":"vast","gpu":"RTX PRO 4000","model":"qwen4-q4","place":"Texas, US","spent":0.03,"at_most":false,"seconds":412,"tokens_written":0,"tokens_read":0,"usd_per_million_tokens":null,"reason":"failed"},{"live":false,"started":"2026-12-19T07:32:10Z","ended":"2026-12-19T09:32:10Z","provider":"runpod","gpu":"RTX 4090","model":"muse-q4","place":"Romania","spent":1.38,"at_most":false,"seconds":7200,"tokens_written":694100,"tokens_read":7215000,"usd_per_million_tokens":1.9882,"reason":"manual"},{"live":false,"started":"2026-12-18T05:32:10Z","ended":"2026-12-18T08:32:10Z","provider":"vast","gpu":"RTX 3090","model":"qwen4-q4","place":"Spain","spent":0.57,"at_most":false,"seconds":10800,"tokens_written":842300,"tokens_read":9460000,"usd_per_million_tokens":0.6767,"reason":"idle"},{"live":false,"started":"2026-12-17T04:32:10Z","ended":"2026-12-17T08:32:10Z","provider":"lium","gpu":"RTX 5090","model":"qwen4-q4","place":"South Korea","spent":2.52,"at_most":false,"seconds":14400,"tokens_written":3120400,"tokens_read":41870000,"usd_per_million_tokens":0.8076,"reason":"manual"}]}
+=> 0
+
+$ icepick config --daily-budget 1.75 --monthly-budget 12.50
+Model: qwen4-q4 (Qwen4-35B-A3B Heretic v3)
+GPU: any (Any GPU)
+Context: 65,536 tokens
+Reasoning effort:
+  qwen4-q4: high
+  muse-q4: low
+Idle timeout: 30 min
+Max session length: 12 hours
+Daily spending limit: $1.75
+Monthly spending limit: $12.50
+Stop a running GPU at a limit: on
+Local API port: 8933 (http://127.0.0.1:8933/v1)
+GPU VPN: off
+VPN proxy port: 10808 (socks5h://127.0.0.1:10808, http://127.0.0.1:10808)
+Auto-update: on
+OpenCode default: off
+OpenCode name: Icepick (default)
+Providers:
+  lium: max $1.20/hr
+  vast: max $1.20/hr
+  runpod: cloud secure
+=> 0
+
+$ icepick stats --period today
+Today: $1.56 for 2:31:47, 2 sessions
+Tokens: 1,484,200 written, 19,640,000 read
+Real cost: $1.05 per 1M tokens, idle time included
+Daily spending limit: $1.56 of $1.75 (88%), $0.19 left
+Monthly spending limit: $10.19 of $12.50 (81%), $2.31 left
+At a limit: the running GPU stops, and no new one starts
+By GPU:
+  RTX 5090  $1.56  100%  2:31:47  2 sessions  1,484,200 tokens  $1.05/1M
+By provider:
+  Lium  $1.46  94%  2:19:02  1 session  1,483,200 tokens  $0.98/1M
+  Vast  $0.10  6%   12:45    1 session  1,000 tokens      $95.63/1M
+By model:
+  Qwen4 Heretic  $1.56  100%  2:31:47  2 sessions  1,484,200 tokens  $1.05/1M
+Recent sessions:
+  22:32  RTX 5090  Vast, South Korea  Qwen4 Heretic  $0.10  12:45    1,000 tokens      On now
+  17:13  RTX 5090  Lium, South Korea  Qwen4 Heretic  $1.46  2:19:02  1,483,200 tokens  Idle
+=> 0
+
+$ icepick stats --period today --json
+{"period":"today","spent":1.555625,"seconds":9107,"sessions":2,"tokens_written":1484200,"tokens_read":19640000,"usd_per_million_tokens":1.0481,"daily_budget":{"spent":1.555625,"limit":1.75,"remaining":0.194375,"ratio":0.889,"status":"warning"},"monthly_budget":{"spent":10.185625,"limit":12.5,"remaining":2.314375,"ratio":0.815,"status":"warning"},"stop_at_budget":true,"blocked_by":null,"days":[{"date":"2026-12-17","spent":2.52,"seconds":14400,"sessions":1,"tokens_written":3120400},{"date":"2026-12-18","spent":0.57,"seconds":10800,"sessions":1,"tokens_written":842300},{"date":"2026-12-19","spent":1.41,"seconds":7612,"sessions":2,"tokens_written":694100},{"date":"2026-12-20","spent":1.68,"seconds":21600,"sessions":1,"tokens_written":1906800},{"date":"2026-12-21","spent":0.38,"seconds":7200,"sessions":1,"tokens_written":311500},{"date":"2026-12-22","spent":2.07,"seconds":10800,"sessions":1,"tokens_written":2250900},{"date":"2026-12-23","spent":1.555625,"seconds":9107,"sessions":2,"tokens_written":1484200}],"by_gpu":[{"gpu":"RTX 5090","name":"RTX 5090","spent":1.555625,"share":1.0,"seconds":9107,"sessions":2,"tokens_written":1484200,"usd_per_million_tokens":1.0481}],"by_provider":[{"provider":"lium","name":"Lium","spent":1.46,"share":0.939,"seconds":8342,"sessions":1,"tokens_written":1483200,"usd_per_million_tokens":0.9844},{"provider":"vast","name":"Vast","spent":0.095625,"share":0.061,"seconds":765,"sessions":1,"tokens_written":1000,"usd_per_million_tokens":95.625}],"by_model":[{"model":"qwen4-q4","name":"Qwen4-35B-A3B Heretic v3","spent":1.555625,"share":1.0,"seconds":9107,"sessions":2,"tokens_written":1484200,"usd_per_million_tokens":1.0481}],"recent":[{"live":true,"started":"2026-12-23T14:32:11.350Z","ended":null,"provider":"vast","gpu":"RTX 5090","model":"qwen4-q4","place":"South Korea","spent":0.095625,"at_most":false,"seconds":765,"tokens_written":1000,"tokens_read":0,"usd_per_million_tokens":95.625,"reason":null},{"live":false,"started":"2026-12-23T09:13:08Z","ended":"2026-12-23T11:32:10Z","provider":"lium","gpu":"RTX 5090","model":"qwen4-q4","place":"South Korea","spent":1.46,"at_most":false,"seconds":8342,"tokens_written":1483200,"tokens_read":19640000,"usd_per_million_tokens":0.9844,"reason":"idle"}]}
+=> 0
+
+$ icepick usage --period 7d
+Last 7 days: $10.38 for 23:04:40, 9 sessions
+Tokens: 10,610,200 written, 129,620,000 read
+Real cost: $0.98 per 1M tokens, idle time included
+Daily spending limit: $1.75 of $1.75 (100%), reached
+Monthly spending limit: $10.38 of $12.50 (83%), $2.12 left
+At a limit: the running GPU stops, and no new one starts
+By GPU:
+  RTX 5090      $6.34  61%  9:57:48  4 sessions  6,855,500 tokens  $0.92/1M
+  RTX PRO 4000  $1.71  16%  6:06:52  2 sessions  1,906,800 tokens  $0.90/1M
+  RTX 4090      $1.38  13%  2:00:00  1 session   694,100 tokens    $1.99/1M
+  RTX 3090      $0.95  9%   5:00:00  2 sessions  1,153,800 tokens  $0.82/1M
+By provider:
+  Lium    $5.66  55%  12:19:02  3 sessions  6,510,400 tokens  $0.87/1M
+  RunPod  $3.45  33%  5:00:00   2 sessions  2,945,000 tokens  $1.17/1M
+  Vast    $1.27  12%  5:45:38   4 sessions  1,154,800 tokens  $1.10/1M
+By model:
+  Qwen4 Heretic  $6.94  67%  13:04:40  6 sessions  7,697,800 tokens  $0.90/1M
+  Muse Glimmer   $3.44  33%  10:00:00  3 sessions  2,912,400 tokens  $1.18/1M
+Recent sessions:
+  22:32          RTX 5090      Vast, South Korea  Qwen4 Heretic  $0.29  38:46    1,000 tokens      Daily spending limit
+  17:13          RTX 5090      Lium, South Korea  Qwen4 Heretic  $1.46  2:19:02  1,483,200 tokens  Idle
+  22 Dec, 16:32  RTX 5090      RunPod, Czechia    Qwen4 Heretic  $2.07  3:00:00  2,250,900 tokens  Stopped by you
+  21 Dec, 19:32  RTX 3090      Vast, Spain        Muse Glimmer   $0.38  2:00:00  311,500 tokens    Idle
+  20 Dec, 14:32  RTX PRO 4000  Lium, Finland      Muse Glimmer   $1.68  6:00:00  1,906,800 tokens  Time limit
+  19 Dec, 20:25  RTX PRO 4000  Vast, Texas, US    Qwen4 Heretic  $0.03  6:52     0 tokens          Failed
+  19 Dec, 15:32  RTX 4090      RunPod, Romania    Muse Glimmer   $1.38  2:00:00  694,100 tokens    Stopped by you
+  18 Dec, 13:32  RTX 3090      Vast, Spain        Qwen4 Heretic  $0.57  3:00:00  842,300 tokens    Idle
+  17 Dec, 12:32  RTX 5090      Lium, South Korea  Qwen4 Heretic  $2.52  4:00:00  3,120,400 tokens  Stopped by you
+=> 0
+
+$ icepick log
+22:32:11  Renting on Vast, South Korea, $0.45 an hour
+22:32:13  Rented on Vast, South Korea, $0.45 an hour
+22:32:36  Connected
+22:32:41  Downloading the model
+22:34:49  Loading the model onto the GPU
+22:34:56  Ready after 2:46
+23:10:52  Daily spending limit reached ($1.75). Stopping the GPU
+23:10:57  Vast: the GPU is off. $0.29 for 38:46
+=> 0
+
+$ icepick up --yes
+2> Daily spending limit reached ($1.75 / $1.75). Raise or clear the limit in Stats.
+=> 1
+

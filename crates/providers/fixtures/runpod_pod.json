@@ -1,0 +1,36 @@
+{
+ "id": "7h9k2m4n6p",
+ "name": "icepick-0123456789abcdef",
+ "image": "docker.io/library/debian@sha256:abc",
+ "args": "",
+ "disk": 80,
+ "ports": ["2222/tcp"],
+ "env": {"ICEPICK_CTX": "65536"},
+ "registry": null,
+ "status": "RUNNING",
+ "actions": ["stop", "restart", "terminate"],
+ "mounts": {},
+ "gpu": {"id": "NVIDIA GeForce RTX 5090", "count": 1, "vcpuCount": 32, "memory": 62},
+ "cloud": "SECURE",
+ "dataCenterId": "EU-RO-1",
+ "cudaVersion": "12.8",
+ "ssh": {
+  "proxy": {"host": "ssh.runpod.io", "port": 22, "username": "7h9k2m4n6p-64411eb2", "command": "ssh 7h9k2m4n6p-64411eb2@ssh.runpod.io"},
+  "direct": null
+ },
+ "template": null,
+ "cost": 1.39,
+ "locked": false,
+ "globalNetworking": {"enabled": false},
+ "runtime": {
+  "uptime": 12,
+  "ports": [
+   {"private": 22, "public": 12204, "type": "tcp", "ip": "203.0.113.40"},
+   {"private": 2222, "public": 30122, "type": "tcp", "ip": "203.0.113.40"}
+  ]
+ },
+ "createdAt": "2026-12-21T07:51:14.075Z",
+ "startedAt": "2026-12-21T07:51:16.068Z",
+ "stopAt": null,
+ "restarts": {"policy": "ALWAYS", "max": null, "terminateOnExit": false, "count": 0, "lastExitCode": null}
+}

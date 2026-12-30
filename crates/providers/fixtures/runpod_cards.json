@@ -1,0 +1,56 @@
+{
+ "gpus": [
+  {
+   "id": "NVIDIA GeForce RTX 5090",
+   "name": "RTX 5090",
+   "pool": "ADA_32_PRO",
+   "manufacturer": "NVIDIA",
+   "memory": 32,
+   "secure": true,
+   "community": true,
+   "price": {"secure": 1.39, "community": 0.69, "serverless": 1.58},
+   "maxCount": {"secure": 8, "community": 4},
+   "minVcpuCount": 12,
+   "minRam": 62,
+   "availability": "LOW",
+   "dataCenters": [{"id": "EU-RO-1", "name": "EU Romania 1", "availability": "LOW"}],
+   "cudaVersions": [{"version": "12.8", "available": true}]
+  },
+  {
+   "id": "NVIDIA GeForce RTX 4090",
+   "name": "RTX 4090",
+   "pool": "ADA_24",
+   "manufacturer": "NVIDIA",
+   "memory": 24,
+   "secure": true,
+   "community": true,
+   "price": {"secure": 0.44, "community": 0.31, "serverless": 1.1},
+   "maxCount": {"secure": 8, "community": 4},
+   "availability": "NONE"
+  },
+  {
+   "id": "NVIDIA H100 PCIe",
+   "name": "H100 PCIe",
+   "pool": null,
+   "manufacturer": "NVIDIA",
+   "memory": 80,
+   "secure": true,
+   "community": false,
+   "price": {"secure": 2.39, "community": 0},
+   "maxCount": {"secure": 8, "community": 0},
+   "availability": "HIGH"
+  },
+  {
+   "id": "AMD Instinct MI300X OAM",
+   "name": "MI300X",
+   "pool": null,
+   "manufacturer": "AMD",
+   "memory": 192,
+   "secure": true,
+   "community": false,
+   "price": {"secure": 2.49, "community": 0},
+   "maxCount": {"secure": 8, "community": 0},
+   "availability": "HIGH"
+  }
+ ]
+}

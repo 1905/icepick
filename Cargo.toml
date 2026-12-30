@@ -1,0 +1,115 @@
+[workspace]
+members = ["crates/*"]
+exclude = ["engine"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+version = "0.5.1"
+publish = false
+license = "MIT"
+repository = "https://github.com/1905/icepick"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "warn"
+
+[workspace.dependencies]
+icepick-model = { path = "crates/model" }
+icepick-fakes = { path = "crates/fakes" }
+icepick-providers = { path = "crates/providers" }
+icepick-link = { path = "crates/link" }
+icepick-store = { path = "crates/store" }
+icepick-engine = { path = "crates/engine" }
+icepick-owner = { path = "crates/owner" }
+icepick-update = { path = "crates/update" }
+icepick-ui = { path = "crates/ui" }
+icepick-view = { path = "crates/view" }
+icepick-control = { path = "crates/control" }
+icepick-system = { path = "crates/system" }
+async-trait = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+futures = { version = "0.3", default-features = false, features = ["std", "async-await"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "process", "io-util", "net", "fs", "signal", "sync"] }
+tokio-util = "0.7"
+log = { version = "0.4", default-features = false, features = ["release_max_level_warn"] }
+tracing = { version = "0.1", default-features = false, features = ["std", "release_max_level_info"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "registry", "tracing-log"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "http2", "stream", "json"] }
+base64 = "0.22"
+ring = "0.17"
+wiremock = "0.6"
+tempfile = "3"
+getrandom = "0.4"
+flate2 = "1"
+semver = { version = "1", features = ["serde"] }
+tar = { version = "0.4.47", default-features = false }
+zip = { version = "9.10", default-features = false, features = ["deflate-flate2"] }
+zeroize = "1"
+jsonc-parser = { version = "0.34", features = ["cst", "serde_json"] }
+security-framework = "3.7"
+clap = { version = "4.6", default-features = false, features = ["std", "help", "usage", "error-context", "derive"] }
+rmcp = { version = "3.17", default-features = false, features = ["macros", "server", "transport-io"] }
+rustix = { version = "1.1", features = ["fs", "process", "stdio", "termios"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+embed-resource = "3"
+filedescriptor = "0.8.3"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1", "http2", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+interprocess = { version = "2.4", features = ["tokio"] }
+keepawake = "0.6"
+keyring-core = "1"
+widestring = "1"
+winapi-util = "0.1.11"
+windows-native-keyring-store = "1"
+windows-permissions = "0.2.4"
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-foundation = "0.3"
+gpui = { version = "=0.3.0", default-features = false }
+gpui_platform = { version = "=0.3.0", default-features = false }
+
+# Only what writes the pictures of the tests: without this a picture takes a second.
+[profile.dev.package]
+image.opt-level = 3
+png.opt-level = 3
+fdeflate.opt-level = 3
+flate2.opt-level = 3
+miniz_oxide.opt-level = 3
+crc32fast.opt-level = 3
+adler2.opt-level = 3
+
+# Production release builds prioritize the slimmest binaries; panic stays "unwind" because
+# crates/engine/src/worker.rs and crates/app/src/main.rs rely on catch_unwind for crash isolation.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# For Icepick Dev builds: maximize compile and link speed instead of binary size.
+# Keep strip = true: ring compiles C code with -g3, so skipping debuginfo stripping would
+# leak build-machine paths into packaging/check.sh, and stripping symbols has zero link-time cost.
+[profile.quick]
+inherits = "release"
+opt-level = 0
+lto = "off"
+codegen-units = 256
+incremental = true
+debug = 0
+strip = true
+[profile.quick.build-override]
+opt-level = 0
+[profile.quick.package."*"]
+opt-level = 1
+codegen-units = 32

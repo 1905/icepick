@@ -1,0 +1,84 @@
+{
+  "test": "",
+  "release_repo": "1905/icepick",
+  "site_url": "https://1905.github.io/icepick/",
+  "install": "curl -fsSL https://github.com/{release_repo}/releases/latest/download/install-mac.sh | bash",
+  "cli_install": "curl -fsSL https://github.com/{release_repo}/releases/latest/download/install-cli.sh | bash",
+  "latest": "https://github.com/{release_repo}/releases/latest/download/latest.json",
+  "downloads": [
+    {
+      "system": "mac",
+      "name": "Mac",
+      "files": [
+        {
+          "cpu": "arm64",
+          "name": "Download for Apple silicon",
+          "link": "https://github.com/{release_repo}/releases/download/v{version}/Icepick-{version}-mac-arm64.dmg"
+        },
+        {
+          "cpu": "x86_64",
+          "name": "Download for Intel",
+          "link": "https://github.com/{release_repo}/releases/download/v{version}/Icepick-{version}-mac-x86_64.dmg"
+        }
+      ]
+    },
+    {
+      "system": "windows",
+      "name": "Windows",
+      "files": [
+        {
+          "cpu": "x86_64",
+          "name": "Download zip",
+          "link": "https://github.com/{release_repo}/releases/download/v{version}/icepick-{version}-windows-x86_64.zip"
+        }
+      ]
+    },
+    {
+      "system": "linux",
+      "name": "Linux",
+      "files": [
+        {
+          "cpu": "x86_64",
+          "name": "Download tar.gz",
+          "link": "https://github.com/{release_repo}/releases/download/v{version}/icepick-{version}-linux-x86_64.tar.gz"
+        }
+      ]
+    }
+  ],
+  "cli_downloads": [
+    {
+      "system": "mac",
+      "name": "Mac",
+      "files": [
+        {
+          "cpu": "arm64",
+          "link": "https://github.com/{release_repo}/releases/download/v{version}/icepick-cli-{version}-mac-arm64.tar.gz"
+        },
+        {
+          "cpu": "x86_64",
+          "link": "https://github.com/{release_repo}/releases/download/v{version}/icepick-cli-{version}-mac-x86_64.tar.gz"
+        }
+      ]
+    },
+    {
+      "system": "windows",
+      "name": "Windows",
+      "files": [
+        {
+          "cpu": "x86_64",
+          "link": "https://github.com/{release_repo}/releases/download/v{version}/icepick-cli-{version}-windows-x86_64.zip"
+        }
+      ]
+    },
+    {
+      "system": "linux",
+      "name": "Linux",
+      "files": [
+        {
+          "cpu": "x86_64",
+          "link": "https://github.com/{release_repo}/releases/download/v{version}/icepick-cli-{version}-linux-x86_64.tar.gz"
+        }
+      ]
+    }
+  ]
+}

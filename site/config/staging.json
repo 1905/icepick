@@ -1,0 +1,84 @@
+{
+  "test": "Test version",
+  "release_repo": "1905/icepick",
+  "site_url": "",
+  "install": "curl -fsSL https://github.com/{release_repo}/releases/download/icepick-dev/install-mac.sh | bash",
+  "cli_install": "curl -fsSL https://github.com/{release_repo}/releases/download/icepick-dev/install-cli.sh | bash",
+  "latest": "",
+  "downloads": [
+    {
+      "system": "mac",
+      "name": "Mac",
+      "files": [
+        {
+          "cpu": "arm64",
+          "name": "Download for Apple silicon",
+          "link": "https://github.com/{release_repo}/releases/download/icepick-dev/Icepick-Dev-arm64.dmg"
+        },
+        {
+          "cpu": "x86_64",
+          "name": "Download for Intel",
+          "link": "https://github.com/{release_repo}/releases/download/icepick-dev/Icepick-Dev.dmg"
+        }
+      ]
+    },
+    {
+      "system": "windows",
+      "name": "Windows",
+      "files": [
+        {
+          "cpu": "x86_64",
+          "name": "Download zip",
+          "link": "https://github.com/{release_repo}/releases/download/icepick-dev/icepick-dev-windows-x86_64.zip"
+        }
+      ]
+    },
+    {
+      "system": "linux",
+      "name": "Linux",
+      "files": [
+        {
+          "cpu": "x86_64",
+          "name": "Download tar.gz",
+          "link": "https://github.com/{release_repo}/releases/download/icepick-dev/icepick-dev-linux-x86_64.tar.gz"
+        }
+      ]
+    }
+  ],
+  "cli_downloads": [
+    {
+      "system": "mac",
+      "name": "Mac",
+      "files": [
+        {
+          "cpu": "arm64",
+          "link": "https://github.com/{release_repo}/releases/download/icepick-dev/icepick-dev-cli-mac-arm64.tar.gz"
+        },
+        {
+          "cpu": "x86_64",
+          "link": "https://github.com/{release_repo}/releases/download/icepick-dev/icepick-dev-cli-mac-x86_64.tar.gz"
+        }
+      ]
+    },
+    {
+      "system": "windows",
+      "name": "Windows",
+      "files": [
+        {
+          "cpu": "x86_64",
+          "link": "https://github.com/{release_repo}/releases/download/icepick-dev/icepick-dev-cli-windows-x86_64.zip"
+        }
+      ]
+    },
+    {
+      "system": "linux",
+      "name": "Linux",
+      "files": [
+        {
+          "cpu": "x86_64",
+          "link": "https://github.com/{release_repo}/releases/download/icepick-dev/icepick-dev-cli-linux-x86_64.tar.gz"
+        }
+      ]
+    }
+  ]
+}

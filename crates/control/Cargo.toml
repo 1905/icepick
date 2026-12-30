@@ -1,0 +1,26 @@
+[package]
+name = "icepick-control"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+[lints]
+workspace = true
+[dependencies]
+icepick-model.workspace = true
+icepick-system.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util = { workspace = true, features = ["codec"] }
+tracing.workspace = true
+[dev-dependencies]
+icepick-fakes.workspace = true
+tempfile.workspace = true
+[target.'cfg(unix)'.dev-dependencies]
+rustix.workspace = true

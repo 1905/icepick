@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Icepick
+GenericName=Private AI model on a rented GPU
+Exec=icepick-app
+Icon=icepick
+Terminal=false
+Categories=Development;
+StartupWMClass=icepick
+StartupNotify=true

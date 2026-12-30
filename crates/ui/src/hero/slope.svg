@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 12">
+  <defs><filter id="soft"><feGaussianBlur stdDeviation=".27"/></filter></defs>
+  <g filter="url(#soft)">
+    <circle cx="1.5" cy="6" r=".8"/>
+    <circle cx="6" cy="5.7" r=".48"/>
+    <circle cx="10.5" cy="6" r=".75"/>
+    <circle cx="15" cy="6.1" r=".56"/>
+    <circle cx="19.5" cy="5.9" r=".9"/>
+    <g opacity=".59">
+      <circle cx="1.5" cy="1.8" r=".75"/>
+      <circle cx="2" cy="9.4" r=".59"/>
+      <circle cx="7" cy="8" r=".68"/>
+      <circle cx="17" cy="2.5" r=".51"/>
+      <circle cx="22" cy="9" r=".84"/>
+      <circle cx="5.8" cy="3.2" r=".5"/>
+      <circle cx="11.4" cy="2.8" r=".64"/>
+      <circle cx="12" cy="9.2" r=".5"/>
+      <circle cx="16" cy="9.6" r=".73"/>
+      <circle cx="20.5" cy="3" r=".76"/>
+    </g>
+  </g>
+</svg>

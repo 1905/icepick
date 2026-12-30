@@ -1,0 +1,19 @@
+# Rust build outputs
+/target/
+/target-*/
+/engine/target/
+/dist/
+
+# CMake / llama.cpp build outputs
+/engine/llama.cpp/build/
+/engine/llama.cpp/build-*/
+
+# Static site build output
+/site/dist/
+/site/node_modules/
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+*.swp

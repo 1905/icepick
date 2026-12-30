@@ -38,7 +38,7 @@ def build(args, out):
         stop('The site did not build')
 
 
-def stage(out, to, uuid):
+def stage(out, to, uuid, site_url=""):
     """Lay out the Pages directory. Pages compresses by itself, so the .gz and .br files stay behind."""
     rules = json.loads((out / 'headers.json').read_text())
     root = f'/{uuid}/' if uuid else '/'
@@ -61,6 +61,21 @@ def stage(out, to, uuid):
     (to / '404.html').write_text(NOT_FOUND)
     (to / '_headers').write_text('\n'.join(
         f'{path}\n' + ''.join(f'  {key}: {value}\n' for key, value in headers.items()) for path, headers in blocks))
+    if not uuid:
+        config = json.loads((SITE / 'config/production.json').read_text())
+        repo = config['release_repo']
+        worker_config = {
+            'repo': repo,
+            'latestUrl': config['latest'].replace('{release_repo}', repo),
+            'publicKey': config['update_public_key'],
+            'siteUrl': site_url or config['site_url'],
+            'indexHeaders': rules['index.html'],
+        }
+        worker = (SITE / 'pages_worker.js').read_text().replace(
+            '__ICEPICK_WORKER_CONFIG__', json.dumps(worker_config, separators=(',', ':')), 1)
+        (to / '_worker.js').write_text(worker)
+        (to / '_routes.json').write_text(json.dumps(
+            {'version': 1, 'include': ['/', '/index.html'], 'exclude': []}, separators=(',', ':')) + '\n')
 
 
 def check(to, uuid):
@@ -124,7 +139,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='icepick-pages-') as temp:
         out, to = Path(temp) / 'dist', args.stage_only or Path(temp) / 'pages'
         build(args, out)
-        stage(out, to, args.uuid)
+        stage(out, to, args.uuid, args.site_url)
         check(to, args.uuid)
         if args.stage_only:
             print(f'staged {args.site_url} in {to}')

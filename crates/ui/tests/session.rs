@@ -574,6 +574,18 @@ fn trouble_leads_to_the_market_and_to_the_log(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
+fn delayed_dismiss_confirmation_does_not_block_start(cx: &mut TestAppContext) {
+    let mut s = window("failed-gone", cx);
+    s.click_label("Choose another GPU");
+    assert_eq!(s.sent(), [Command::Dismiss]);
+    s.click_label("Dashboard");
+    s.wait(950); // Allow the navigation guard to expire.
+    s.set("off"); // The backend confirms the state already shown.
+    s.click_label("Start GPU");
+    assert_eq!(s.sent(), [Command::Start(None)]);
+}
+
+#[gpui::test]
 fn failed_retry_displays_target_gpu_price_and_download_fee_terms(cx: &mut TestAppContext) {
     let mut snap = scene("off");
     let costly = snap

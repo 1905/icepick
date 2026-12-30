@@ -49,7 +49,7 @@ SCREENSHOTS = {
     'mac.webp': '997b1ef803bc11bf15fb62c3725efe681536c46690cfcd4a953ebf9c60e77376',
     'narrow.avif': '9a8463aa516552dc65e24358ec59ee0f4542f7413cb0fcc5e33e55263beb6c81',
     'narrow-ready.avif': '200311b82d79255b77d1b2e8e3b6a62e3ef4e6bbed49c533255b8b7e5157e5ac',
-    'og.png': '89f0db48e50dc7ddd94e8c8c6e5da323116cf1ea411a48140702df25e85c0fad'
+    'og.png': 'a0430244970af6908d50b9135a0195f890d700f7c154cb1f56bde12edfb7b277'
 }
 
 

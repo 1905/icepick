@@ -5,6 +5,7 @@
 <h1 align="center">Icepick</h1>
 
 <p align="center">
+  <a href="https://geticepick.app/"><img src="https://img.shields.io/badge/website-geticepick.app-6cfcff?style=flat-square&labelColor=0d101d" alt="Website"></a>
   <a href="https://github.com/1905/icepick/actions/workflows/ci.yml"><img src="https://github.com/1905/icepick/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/1905/icepick/releases"><img src="https://img.shields.io/github/v/release/1905/icepick?label=release&color=6cfcff&labelColor=0d101d&style=flat-square" alt="Latest Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a282ff?style=flat-square&labelColor=0d101d" alt="MIT License"></a>
@@ -17,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://geticepick.app/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#supported-gpu-providers">Providers</a> ·
   <a href="#optional-gpu-vpn">GPU VPN</a> ·

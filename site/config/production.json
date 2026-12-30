@@ -1,7 +1,8 @@
 {
   "test": "",
   "release_repo": "1905/icepick",
-  "site_url": "https://1905.github.io/icepick/",
+  "update_public_key": "yZYqR6//2q1RLhBGzvSiG/3RCc19uhFh9DvTeyINH6M=",
+  "site_url": "https://geticepick.app/",
   "install": "curl -fsSL https://github.com/{release_repo}/releases/latest/download/install-mac.sh | bash",
   "cli_install": "curl -fsSL https://github.com/{release_repo}/releases/latest/download/install-cli.sh | bash",
   "latest": "https://github.com/{release_repo}/releases/latest/download/latest.json",

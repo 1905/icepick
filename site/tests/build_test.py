@@ -24,7 +24,7 @@ REPO = '1905/icepick'
 RELEASES = f'https://github.com/{REPO}/releases/'
 API = f'https://api.github.com/repos/{REPO}/releases/'
 UUID = 'f1111111-2222-4333-8444-555555555555'
-HOME = 'https://1905.github.io/icepick/'
+HOME = 'https://geticepick.app/'
 FILES = {'production': RELEASES + 'download/v0.5.0/', 'staging': RELEASES + 'download/icepick-dev/'}
 INSTALLERS = {'production': RELEASES + 'latest/download/', 'staging': RELEASES + 'download/icepick-dev/'}
 PACKAGES = {
@@ -933,7 +933,12 @@ class Pages(unittest.TestCase):
         out, rules = self.stage('--project', 'icepick-web', '--uuid', '', CF_PAGES_UUID=UUID)
         page, assets = self.policy(out, '/', rules)
         self.assertEqual({path.name for path in out.iterdir()},
-                         assets | {'index.html', '404.html', 'robots.txt', 'sitemap.xml', '_headers'})
+                         assets | {'index.html', '404.html', 'robots.txt', 'sitemap.xml', '_headers', '_worker.js', '_routes.json'})
+        routes = json.loads((out / '_routes.json').read_text())
+        self.assertEqual(routes, {'version': 1, 'include': ['/', '/index.html'], 'exclude': []})
+        worker_src = (out / '_worker.js').read_text()
+        self.assertNotIn('__ICEPICK_WORKER_CONFIG__', worker_src)
+        self.assertIn('https://icepick-web.pages.dev/', worker_src)
         self.assertEqual((out / 'robots.txt').read_text(),
                          'User-agent: *\nAllow: /\nSitemap: https://icepick-web.pages.dev/sitemap.xml\n')
         self.assertEqual(ET.parse(out / 'sitemap.xml').getroot()[0][0].text, 'https://icepick-web.pages.dev/')
@@ -1007,6 +1012,18 @@ class Pages(unittest.TestCase):
             verify(HOME, '')
             sleep.assert_not_called()
 
+
+    def test_release_sync_worker(self):
+        cfg = json.loads((SITE / 'config/production.json').read_text())
+        pub_file = SITE.parent / 'crates/update/src/key.pub'
+        if pub_file.exists():
+            self.assertEqual(cfg['update_public_key'], pub_file.read_text().strip())
+        out, rules = self.stage('--project', 'geticepick', '--site-url', 'https://geticepick.app/')
+        res = subprocess.run(
+            ['node', str(SITE / 'tests/worker_test.mjs'), str((out / '_worker.js').resolve()),
+             str((out / 'index.html').resolve()), rules['/']['Content-Security-Policy']],
+            capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
 
 if __name__ == '__main__':
     unittest.main()

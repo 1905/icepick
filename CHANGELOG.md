@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The production landing site points to `https://geticepick.app/` and bundles a Cloudflare Pages Worker (`site/pages_worker.js`) that verifies the Ed25519-signed `latest.json` release manifest and automatically keeps download links, version badge, and JSON-LD synced to the latest GitHub Release.
 - The landing page prepares graphics while generating particles and skips drawing invisible particles.
 
 ## 0.5.1 (2026-12-30)
